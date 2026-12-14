@@ -52,11 +52,18 @@ class SyntheticGenerator:
     def generate_theory(self, theory_index: int, n_examples: int = 6) -> list[SyntheticExample]:
         theory_id = f"theory-{theory_index:06d}"
         entity = f"entity_{theory_index:06d}"
+        auxiliary = f"aux_{theory_index:06d}"
         order = self.rng.sample(self.predicates, 5)
-        facts = (Literal(order[0], entity),)
-        rules = tuple(
-            Rule((Literal(order[i], entity),), Literal(order[i + 1], entity), f"{theory_id}-r{i}")
-            for i in range(3)
+        support = Literal("supported", auxiliary)
+        facts = (
+            Literal(order[0], entity), support,
+            Literal("irrelevant", f"distractor_{theory_index:06d}"),
+        )
+        rules = (
+            Rule((Literal(order[0], entity),), Literal(order[1], entity), f"{theory_id}-r0"),
+            Rule((Literal(order[1], entity),), Literal(order[2], entity), f"{theory_id}-r1"),
+            Rule((Literal(order[2], entity), support), Literal(order[3], entity), f"{theory_id}-r2"),
+            Rule((Literal("irrelevant", entity),), Literal(order[4], entity), f"{theory_id}-rd"),
         )
         queries = [
             Literal(order[0], entity),
@@ -70,7 +77,7 @@ class SyntheticGenerator:
         )
         variants = [(facts, rules, q) for q in queries] + [
             (facts, conflict_rules, Literal(order[3], entity)),
-            (facts + (Literal(order[4], entity, True),), rules, Literal(order[4], entity)),
+            (tuple(fact for fact in facts if fact != support), rules, Literal(order[3], entity)),
         ]
         examples = []
         for j, (fs, rs, query) in enumerate(variants[:n_examples]):
