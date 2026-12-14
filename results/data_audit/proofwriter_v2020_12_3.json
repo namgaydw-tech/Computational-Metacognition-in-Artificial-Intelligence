@@ -1,0 +1,126 @@
+{
+  "dataset": "ProofWriter",
+  "version": "V2020.12.3",
+  "world": "OWA",
+  "source": "https://aristo-data-public.s3-us-west-2.amazonaws.com/proofwriter/proofwriter-dataset-V2020.12.3.zip",
+  "license_note": "Release has no embedded LICENSE; provenance traces to Apache-2.0 RuleTaker. Verify before redistribution.",
+  "files": [
+    {
+      "path": "D:\\IIT\\data\\raw\\proofwriter\\proofwriter-dataset-V2020.12.3\\OWA\\depth-0\\meta-dev.jsonl",
+      "sha256": "1d30894f32e54449e90316e357fa24f77dc02e8627b5d1fd2055ddc7a476d7aa",
+      "theories": 2700,
+      "questions": 10070
+    },
+    {
+      "path": "D:\\IIT\\data\\raw\\proofwriter\\proofwriter-dataset-V2020.12.3\\OWA\\depth-0\\meta-test.jsonl",
+      "sha256": "9e1e6e1ef079a7b5f6477a9c5f318860112ca4331659ee6e0d402d29c2e22198",
+      "theories": 5389,
+      "questions": 20024
+    },
+    {
+      "path": "D:\\IIT\\data\\raw\\proofwriter\\proofwriter-dataset-V2020.12.3\\OWA\\depth-0\\meta-train.jsonl",
+      "sha256": "003130129fdfc0e541c29786f5adc8d15788bb19cc2ee9d160f89180711e44e3",
+      "theories": 18889,
+      "questions": 69906
+    },
+    {
+      "path": "D:\\IIT\\data\\raw\\proofwriter\\proofwriter-dataset-V2020.12.3\\OWA\\depth-1\\meta-dev.jsonl",
+      "sha256": "b3783a1e63075f3c4f51f289096d65dcc3e5c956b73c5049c748549c3f3b6cd4",
+      "theories": 1318,
+      "questions": 10188
+    },
+    {
+      "path": "D:\\IIT\\data\\raw\\proofwriter\\proofwriter-dataset-V2020.12.3\\OWA\\depth-1\\meta-test.jsonl",
+      "sha256": "380bad7c88f5b02ad91b06fbaa4c47a1ea6fe02d6c7841c5bc41f5623a680bab",
+      "theories": 2607,
+      "questions": 20210
+    },
+    {
+      "path": "D:\\IIT\\data\\raw\\proofwriter\\proofwriter-dataset-V2020.12.3\\OWA\\depth-1\\meta-train.jsonl",
+      "sha256": "d3e52e8489fd3b446c2ada4324675378ed26dda320f433e160797f5d7d666f20",
+      "theories": 9008,
+      "questions": 69616
+    },
+    {
+      "path": "D:\\IIT\\data\\raw\\proofwriter\\proofwriter-dataset-V2020.12.3\\OWA\\depth-2\\meta-dev.jsonl",
+      "sha256": "be0eb087a242c137004ff8744e76c91a29b0052d6899a2eaeac5711427fc0b1e",
+      "theories": 909,
+      "questions": 10094
+    },
+    {
+      "path": "D:\\IIT\\data\\raw\\proofwriter\\proofwriter-dataset-V2020.12.3\\OWA\\depth-2\\meta-test.jsonl",
+      "sha256": "579016c5b2aa7f4716ca82a40fe15c50bb5c42ddfa345c3fb307aeba9c01b9f7",
+      "theories": 1794,
+      "questions": 19840
+    },
+    {
+      "path": "D:\\IIT\\data\\raw\\proofwriter\\proofwriter-dataset-V2020.12.3\\OWA\\depth-2\\meta-train.jsonl",
+      "sha256": "8072eb764477a1dd35e16d2cfd095f2e5b3a8e618bc2ad29d40709cb74422452",
+      "theories": 6330,
+      "questions": 70076
+    },
+    {
+      "path": "D:\\IIT\\data\\raw\\proofwriter\\proofwriter-dataset-V2020.12.3\\OWA\\depth-3\\meta-dev.jsonl",
+      "sha256": "37954755dd4048a38f242cad183f32668e11ed1d69bff4aedbb9fad1dd9eca46",
+      "theories": 719,
+      "questions": 10302
+    },
+    {
+      "path": "D:\\IIT\\data\\raw\\proofwriter\\proofwriter-dataset-V2020.12.3\\OWA\\depth-3\\meta-test.jsonl",
+      "sha256": "bec7afffdb4662ce61859acdf397edba12e3ae7bfad1c12ade1629a8bf3b39d6",
+      "theories": 1405,
+      "questions": 20346
+    },
+    {
+      "path": "D:\\IIT\\data\\raw\\proofwriter\\proofwriter-dataset-V2020.12.3\\OWA\\depth-3\\meta-train.jsonl",
+      "sha256": "ff2d6da03a7bec95372dfd057b4665d07e9a342a13f2ee083e4a60a0f43f1a33",
+      "theories": 4816,
+      "questions": 69388
+    },
+    {
+      "path": "D:\\IIT\\data\\raw\\proofwriter\\proofwriter-dataset-V2020.12.3\\OWA\\depth-5\\meta-dev.jsonl",
+      "sha256": "1a2e13c9e57c535da46c22622cc46185fd1a13ce49522660eda1eed38509db98",
+      "theories": 482,
+      "questions": 10190
+    },
+    {
+      "path": "D:\\IIT\\data\\raw\\proofwriter\\proofwriter-dataset-V2020.12.3\\OWA\\depth-5\\meta-test.jsonl",
+      "sha256": "c09fad796aaf546d6fcbfc77ecf91f935ffed3c936c2b0e96f4aa57211fad842",
+      "theories": 948,
+      "questions": 20030
+    },
+    {
+      "path": "D:\\IIT\\data\\raw\\proofwriter\\proofwriter-dataset-V2020.12.3\\OWA\\depth-5\\meta-train.jsonl",
+      "sha256": "d0501d29506159e9b59f3cb9dcff10b4eb44f4d94dd52f9ee0bf93e5054a262f",
+      "theories": 3322,
+      "questions": 69810
+    }
+  ],
+  "totals": {
+    "theories": 60636,
+    "questions": 500090
+  },
+  "label_distribution": {
+    "true": 136215,
+    "false": 136215,
+    "unknown": 227660
+  },
+  "reasoning_depth_distribution": {
+    "0": 261084,
+    "1": 134054,
+    "4": 11144,
+    "2": 55603,
+    "3": 28134,
+    "5": 9947,
+    "6": 107,
+    "7": 16,
+    "8": 1
+  },
+  "theory_overlap": {
+    "dev:test": 0,
+    "dev:train": 0,
+    "test:train": 0
+  },
+  "exact_duplicate_samples": 0,
+  "questions_with_explicit_not": 250058
+}

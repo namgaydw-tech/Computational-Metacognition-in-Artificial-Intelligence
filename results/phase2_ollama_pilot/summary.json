@@ -1,0 +1,89 @@
+{
+  "stage": "preliminary_contingency_pilot",
+  "scientific_significance_claimed": false,
+  "model": "qwen2.5:1.5b-instruct-q4_K_M",
+  "model_revision": "sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+  "frozen": true,
+  "quantization": "Q4_K_M",
+  "exact_hf_baseline": false,
+  "examples": 13,
+  "proofwriter_examples": 9,
+  "synthetic_examples": 4,
+  "agreement_samples_per_example": 3,
+  "elapsed_seconds": 128.28327989578247,
+  "metrics_excluding_conflict": {
+    "accuracy": 0.5833333333333334,
+    "macro_f1": 0.4908424908424909,
+    "brier": 0.3056259558102671,
+    "ece": 0.38441800101738494,
+    "auroc": 0.7714285714285715,
+    "auprc": 0.8909090909090909
+  },
+  "correctness_class_counts": {
+    "0": 5,
+    "1": 7
+  },
+  "risk_coverage": [
+    {
+      "coverage": 0.08333333333333333,
+      "risk": 0.0,
+      "threshold": 0.9988117328006552
+    },
+    {
+      "coverage": 0.16666666666666666,
+      "risk": 0.0,
+      "threshold": 0.9967600362954442
+    },
+    {
+      "coverage": 0.25,
+      "risk": 0.0,
+      "threshold": 0.9940424776785272
+    },
+    {
+      "coverage": 0.3333333333333333,
+      "risk": 0.0,
+      "threshold": 0.9626729349849238
+    },
+    {
+      "coverage": 0.4166666666666667,
+      "risk": 0.0,
+      "threshold": 0.9347019149897713
+    },
+    {
+      "coverage": 0.5,
+      "risk": 0.16666666666666663,
+      "threshold": 0.9328078316327941
+    },
+    {
+      "coverage": 0.5833333333333334,
+      "risk": 0.2857142857142857,
+      "threshold": 0.9211757863605357
+    },
+    {
+      "coverage": 0.6666666666666666,
+      "risk": 0.375,
+      "threshold": 0.8613594875555454
+    },
+    {
+      "coverage": 0.75,
+      "risk": 0.4444444444444444,
+      "threshold": 0.8275228114196524
+    },
+    {
+      "coverage": 0.8333333333333334,
+      "risk": 0.4,
+      "threshold": 0.7262802472232428
+    },
+    {
+      "coverage": 0.9166666666666666,
+      "risk": 0.36363636363636365,
+      "threshold": 0.6634175917503851
+    },
+    {
+      "coverage": 1.0,
+      "risk": 0.41666666666666663,
+      "threshold": 0.5728588374644
+    }
+  ],
+  "warning": "Small stratified quantized pilot; no significance or exact-baseline claim."
+}
