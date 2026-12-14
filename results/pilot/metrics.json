@@ -1,0 +1,20 @@
+{
+  "stage": "pilot",
+  "scientific_claim": false,
+  "run_id": "pilot-20261208",
+  "timestamp_utc": "2026-12-14T12:29:51.695049+00:00",
+  "seed": 20261208,
+  "git_commit": "6328bcbef8943f62a8ab148cc100c65d301654f3",
+  "git_status": "?? results/pilot/",
+  "python": "3.13.11",
+  "n_examples": 720,
+  "train_n": 372,
+  "development_n": 120,
+  "features_include_verifier": false,
+  "metrics": {
+    "brier": 0.00013601764474602206,
+    "auroc": 1.0,
+    "auprc": 1.0
+  },
+  "warning": "Synthetic first-order outputs validate training plumbing only; not a model result."
+}

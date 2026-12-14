@@ -22,6 +22,13 @@ The nine-slide proposal is absent. Qwen weights and ProofWriter raw data have no
 
 Contradictions use a non-explosive `CONFLICT` state. Dataset splits are theory-level. Gold proof traces remain outside inference packets. The trainable monitor has an explicit verifier-free feature path. Python 3.11 is specified for the local ML environment.
 
+## Local Git commits
+
+- `4a15b6c` — research protocol, philosophical foundations, reproducibility scaffold.
+- `6328bcb` — reasoning, data, monitoring, Qwen/QLoRA scripts, and CPU tests.
+
+Both commits are on `research/development`. They have not been pushed or merged.
+
 ## Next phase
 
 Obtain the presentation, reconcile every slide with the protocol, create a Python 3.11 environment, acquire and hash ProofWriter, run the frozen-Qwen smoke test, implement fixed-corpus BM25 and regulation, then profile a small QLoRA pilot before choosing full-scale sample sizes.

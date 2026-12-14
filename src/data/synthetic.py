@@ -8,7 +8,6 @@ from dataclasses import asdict, dataclass
 
 from verification import ForwardChainer, Literal, Rule
 
-
 SPLITS = (("train", 0.60), ("calibration", 0.15), ("development", 0.15), ("test", 0.10))
 
 
