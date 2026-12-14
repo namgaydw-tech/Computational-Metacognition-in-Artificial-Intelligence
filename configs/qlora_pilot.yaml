@@ -1,0 +1,13 @@
+model: Qwen/Qwen2.5-1.5B-Instruct
+revision: main
+sequence_length: 512
+micro_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 0.0002
+epochs: 1
+lora_rank: 8
+lora_alpha: 16
+lora_dropout: 0.05
+seed: 20261208
+status: pilot
+

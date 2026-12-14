@@ -1,0 +1,10 @@
+run_name: synthetic_logistic_pilot
+seed: 20261208
+n_theories: 120
+examples_per_theory: 6
+split_fractions: [0.60, 0.15, 0.15, 0.10]
+contradiction_policy: conflict
+monitor: logistic
+calibration: sigmoid
+status: pilot
+

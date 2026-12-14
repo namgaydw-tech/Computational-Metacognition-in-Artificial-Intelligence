@@ -1,0 +1,48 @@
+# Computational Metacognition in Artificial Intelligence
+
+Research repository for the IIT Kanpur RISE Winter Research Internship 2026.
+
+The project asks whether an artificial system can estimate the reliability of its own first-order reasoning and use that estimate to choose among `ANSWER`, `RETRIEVE`, `REVISE`, and `ABSTAIN`. The operational target is **functional computational metacognition**—not consciousness, subjective awareness, or genuine understanding.
+
+## Current scope
+
+This initial research slice provides:
+
+- a research charter, protocol, traceability matrix, risk register, and decision log;
+- a critical philosophical foundation and theory-to-mechanism mapping;
+- a mathematical formulation tied to the implementation;
+- an open-world forward-chaining verifier with explicit negation and conflict states;
+- a theory-level synthetic dataset generator with proof traces;
+- ProofWriter JSONL ingestion and provenance hashing;
+- a lazy-loading frozen Qwen2.5-1.5B-Instruct baseline;
+- metacognitive features and a trainable logistic correctness estimator;
+- CPU-compatible unit tests and a deterministic pilot command.
+
+The original nine-slide presentation was not present in the supplied attachment or empty upstream repository. This is recorded as blocker `R-001`; no claim is made that slide-specific details beyond the execution prompt were recovered.
+
+## Quick start (CPU)
+
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -U pip
+pip install -e ".[dev]"
+pytest -q
+python scripts/run_pilot.py --output results/pilot
+```
+
+## Local GPU environment and frozen baseline
+
+Use Python 3.11. On Windows, install a PyTorch build compatible with the locally supported CUDA runtime, then:
+
+```powershell
+pip install -r requirements/gpu.txt
+python scripts/run_qwen_smoke.py --model Qwen/Qwen2.5-1.5B-Instruct --device cuda
+```
+
+The Qwen command downloads model weights and is therefore not run automatically. QLoRA is an extension (E09), not a replacement for the frozen baseline (E01–E06). See [hardware feasibility](docs/research_protocol/hardware_feasibility.md) and [protocol](docs/research_protocol/protocol.md).
+
+## Scientific integrity
+
+Generated pilot artifacts are labeled as pilot results. Test labels and evaluation-only proof traces are not exposed to inference components. All final thresholds must be selected on development data and frozen before the final test. Negative and inconclusive outcomes are retained.
+
