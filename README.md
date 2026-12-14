@@ -31,6 +31,17 @@ pytest -q
 python scripts/run_pilot.py --output results/pilot
 ```
 
+After acquiring ProofWriter V2020.12.3, reproduce the real data audit and local Ollama contingency pilot with:
+
+```powershell
+python scripts/audit_proofwriter.py --root data/raw/proofwriter/proofwriter-dataset-V2020.12.3 --output results/data_audit/proofwriter_v2020_12_3.json
+python scripts/prepare_proofwriter_manifests.py --root data/raw/proofwriter/proofwriter-dataset-V2020.12.3 --output data/processed/proofwriter_manifests --seed 20261208
+$env:PYTHONPATH='src'
+python scripts/run_ollama_real_pilot.py --proofwriter-root data/raw/proofwriter/proofwriter-dataset-V2020.12.3 --output results/phase2_ollama_pilot --agreement-samples 3
+```
+
+The Ollama run is explicitly a quantized contingency configuration, not the exact Hugging Face E01 baseline.
+
 ## Local GPU environment and frozen baseline
 
 Use Python 3.11. On Windows, install a PyTorch build compatible with the locally supported CUDA runtime, then:

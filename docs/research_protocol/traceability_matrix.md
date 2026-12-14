@@ -8,16 +8,18 @@
 | Symbolic forward chaining | Architecture; contradiction policy | `verification/engine.py`; verifier tests | CPU verified |
 | Open-world True/False/Unknown | Mathematical framework §3 | verifier and synthetic generator tests | CPU verified |
 | Explicit contradiction handling | Decision D-003 | `TruthStatus.CONFLICT` tests | CPU verified |
-| BM25 fixed-corpus retrieval | Protocol E05 | planned `retrieval/` module | Not yet implemented |
-| Four regulation actions | Protocol E05/E08 | action enum/policy planned | Not yet implemented |
-| ProofWriter ingestion | Data protocol | `data/proofwriter.py`; tests | Implemented against fixtures |
+| BM25 fixed-corpus retrieval | Protocol E05 | `retrieval/bm25.py`; provenance/budget tests | Implemented, E05 integration pending |
+| Four regulation actions | Protocol E05/E08 | `controller/policy.py`; retry-limit tests | Threshold policy implemented |
+| ProofWriter ingestion | Data protocol | real V2020.12.3 audit and schema test | Validated on official data |
 | Theory-level split | Data protocol | `data/synthetic.py`; leakage tests | CPU verified |
 | E01–E06 preserved | Experimental protocol | configuration registry planned | Specified, not executed |
 | E07 monitor training | Experimental protocol | pilot script | Lightweight CPU pilot |
 | E08 controller training | Experimental protocol | planned | Not yet implemented |
 | E09 QLoRA extension | Experimental protocol | exact GPU plan | Blocked pending environment/model run |
 | Philosophical analysis | Foundations review/matrix | literature documents | Draft with verified bibliography |
-| Original nine slides read | Proposal requirement | access check | Blocked: file absent |
+| Original nine slides read | Proposal requirement | recursive attachment/repository access check | Blocked: file absent |
+| Actual Qwen outputs | Phase II | quantized Ollama pilot logs | Contingency executed; exact HF baseline blocked |
+| Genuine monitor data | E07 prerequisite | 13 actual-output feature rows | Too small for defensible training |
 
 Status language distinguishes implementation from execution and final scientific validation.
 
