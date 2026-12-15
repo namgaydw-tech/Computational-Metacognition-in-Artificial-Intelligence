@@ -1,4 +1,6 @@
 .venv/
+.venv-gpu/
+/results/phase3_candidates/
 __pycache__/
 *.py[cod]
 .pytest_cache/
