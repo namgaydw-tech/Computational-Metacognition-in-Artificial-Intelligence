@@ -73,21 +73,30 @@ def metrics(targets: np.ndarray, scores: np.ndarray) -> dict:
     }
 
 
-def clustered_bootstrap(rows: list[dict], scores: np.ndarray, seed: int, draws: int = 500) -> dict:
+def clustered_bootstrap(rows: list[dict], scores: np.ndarray, seed: int, draws: int = 500,
+                        reference: np.ndarray | None = None) -> dict:
     rng = np.random.default_rng(seed)
     theories = sorted({row["theory_id"] for row in rows})
     indices = {theory: [i for i, row in enumerate(rows) if row["theory_id"] == theory]
                for theory in theories}
     targets = np.asarray([row["correct"] for row in rows])
     values = []
+    brier_deltas = []
     for _ in range(draws):
         sampled = rng.choice(theories, size=len(theories), replace=True)
         chosen = [index for theory in sampled for index in indices[theory]]
         if len(np.unique(targets[chosen])) < 2:
             continue
-        values.append(roc_auc_score(targets[chosen], scores[chosen]))
-    return {"draws": len(values), "auroc_ci95": [float(np.quantile(values, 0.025)),
-                                                    float(np.quantile(values, 0.975))]}
+        y = targets[chosen]
+        auc = roc_auc_score(y, scores[chosen])
+        if reference is not None:
+            auc -= roc_auc_score(y, reference[chosen])
+            brier_deltas.append(brier_score_loss(y, scores[chosen]) - brier_score_loss(y, reference[chosen]))
+        values.append(auc)
+    result = {"draws": len(values), "auroc_ci95": np.quantile(values, (0.025, 0.975)).tolist()}
+    if reference is not None:
+        result["brier_ci95"] = np.quantile(brier_deltas, (0.025, 0.975)).tolist()
+    return result
 
 
 def reliability_plot(results: dict[str, tuple[np.ndarray, np.ndarray]], output: Path) -> None:
@@ -153,6 +162,8 @@ def main() -> None:
     parser.add_argument("--output", type=Path, default=Path("results/phase3_monitors"))
     parser.add_argument("--checkpoints", type=Path, default=Path("checkpoints/phase3_monitors"))
     parser.add_argument("--seed", type=int, default=20261208)
+    parser.add_argument("--run-id", default="phase3-mc01-mc06-ollama-development")
+    parser.add_argument("--paired-development", action="store_true")
     args = parser.parse_args()
     rows = load_rows(args.features)
     splits = {name: [row for row in rows if row["split"] == name]
@@ -206,7 +217,7 @@ def main() -> None:
         joblib.dump({"model": model, "features": feature_names, "seed": args.seed}, destination)
         model_hashes[name] = hashlib.sha256(destination.read_bytes()).hexdigest()
     report = {
-        "run_id": "phase3-mc01-mc06-ollama-development",
+        "run_id": args.run_id,
         "source_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         "python": platform.python_version(), "os": platform.platform(),
         "warnings": fit_warnings,
@@ -221,6 +232,16 @@ def main() -> None:
         report["models"][name]["clustered_bootstrap"] = clustered_bootstrap(
             splits["development"], model_scores, args.seed
         )
+    if args.paired_development:
+        pairs = (("MC02_calibrated_confidence", "MC01_confidence"),
+                 ("MC03_logistic_internal", "MC02_calibrated_confidence"),
+                 ("MC04_mlp_internal", "MC02_calibrated_confidence"),
+                 ("MC06_combined", "MC05_verifier_only"))
+        report["paired_theory_bootstrap_model_minus_reference"] = {
+            f"{model}_minus_{reference}": clustered_bootstrap(
+                splits["development"], scores[model], args.seed, reference=scores[reference])
+            for model, reference in pairs
+        }
     reliability_plot(
         {name: (y["development"], model_scores) for name, model_scores in scores.items()},
         args.output / "reliability_diagram.png",

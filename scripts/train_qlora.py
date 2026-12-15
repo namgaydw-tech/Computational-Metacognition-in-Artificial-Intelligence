@@ -28,9 +28,35 @@ def main() -> None:
     parser.add_argument("--max-length", type=int, default=512)
     parser.add_argument("--accumulation", type=int, default=16)
     parser.add_argument("--max-eval-examples", type=int, default=0)
+    parser.add_argument("--validation-steps", type=int, default=0)
+    parser.add_argument("--resume-from-checkpoint", type=Path)
     parser.add_argument("--epochs", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=20261208)
     args = parser.parse_args()
+    contract = {key: value for key, value in vars(args).items()
+                if key not in {"train", "validation", "output", "resume_from_checkpoint"}}
+    contract["train_sha256"] = file_hash(args.train)
+    contract["validation_sha256"] = file_hash(args.validation)
+    contract_path = args.output / "resume_contract.json"
+    checkpoint = args.resume_from_checkpoint
+    if checkpoint is not None:
+        if checkpoint.resolve().parent != args.output.resolve() or (
+            not contract_path.is_file() or json.loads(contract_path.read_text(encoding="utf-8")) != contract
+        ):
+            raise ValueError("Checkpoint output directory, configuration or data hashes differ")
+        for name in ("adapter_model.safetensors", "optimizer.pt", "scheduler.pt", "trainer_state.json",
+                     "rng_state.pth"):
+            if not (checkpoint / name).is_file():
+                raise ValueError(f"Checkpoint is missing {name}")
+        if args.max_steps > 0:
+            state = json.loads((checkpoint / "trainer_state.json").read_text(encoding="utf-8"))
+            if state["global_step"] >= args.max_steps:
+                raise ValueError("Checkpoint already reached the training step cap")
+    elif contract_path.exists():
+        raise ValueError("A run contract already exists. Use its saved checkpoint or a new output directory.")
+    args.output.mkdir(parents=True, exist_ok=True)
+    if checkpoint is None:
+        contract_path.write_text(json.dumps(contract, indent=2), encoding="utf-8")
     git_environment = {key: value for key, value in os.environ.items()
                        if not key.upper().startswith("GIT_CONFIG_")}
     source_commit = subprocess.check_output(
@@ -52,6 +78,7 @@ def main() -> None:
         AutoTokenizer,
         BitsAndBytesConfig,
         DataCollatorForSeq2Seq,
+        EarlyStoppingCallback,
         Trainer,
         TrainingArguments,
     )
@@ -107,20 +134,26 @@ def main() -> None:
     probe = tokenized["validation"][0]
     prompt_ids = torch.tensor([[token for token, label in zip(probe["input_ids"], probe["labels"])
                                 if label == -100]], device="cuda")
+    schedule = ({"eval_strategy": "steps", "save_strategy": "steps",
+                 "eval_steps": args.validation_steps, "save_steps": args.validation_steps,
+                 "load_best_model_at_end": True, "metric_for_best_model": "eval_loss",
+                 "save_total_limit": 3} if args.validation_steps else
+                {"eval_strategy": "epoch", "save_strategy": "epoch"})
     training_args = TrainingArguments(
         output_dir=str(args.output), num_train_epochs=args.epochs, max_steps=args.max_steps,
         per_device_train_batch_size=1, per_device_eval_batch_size=1,
         gradient_accumulation_steps=args.accumulation, learning_rate=2e-4,
         bf16=amp_dtype == torch.bfloat16, fp16=amp_dtype == torch.float16,
-        gradient_checkpointing=True, logging_steps=1, eval_strategy="epoch",
-        save_strategy="epoch", report_to="none", seed=args.seed, include_num_input_tokens_seen=True,
+        gradient_checkpointing=True, logging_steps=1,
+        report_to="none", seed=args.seed, include_num_input_tokens_seen=True, **schedule,
     )
     trainer = Trainer(
         model=model, args=training_args, train_dataset=tokenized["train"],
         eval_dataset=tokenized["validation"],
         data_collator=DataCollatorForSeq2Seq(tokenizer, padding=True),
+        callbacks=[EarlyStoppingCallback(early_stopping_patience=2)] if args.validation_steps else None,
     )
-    train_result = trainer.train()
+    train_result = trainer.train(resume_from_checkpoint=str(checkpoint) if checkpoint else None)
     validation = trainer.evaluate()
     if not math.isfinite(validation["eval_loss"]) or not math.isfinite(train_result.training_loss):
         raise RuntimeError("Non-finite training or validation loss")
@@ -160,6 +193,10 @@ def main() -> None:
                     "git_commit": source_commit,
                     "model": args.model, "revision": args.revision,
                     "seed": args.seed, "metrics": train_result.metrics, "validation": validation,
+                    "optimizer_steps": trainer.state.global_step,
+                    "best_checkpoint": trainer.state.best_model_checkpoint,
+                    "training_examples": len(tokenized["train"]),
+                    "validation_examples": len(tokenized["validation"]),
                     "peak_allocated_bytes": peak, "max_length": args.max_length,
                     "peak_reserved_bytes": torch.cuda.max_memory_reserved(),
                     "free_before_bytes": free_before, "total_gpu_bytes": total_memory,
