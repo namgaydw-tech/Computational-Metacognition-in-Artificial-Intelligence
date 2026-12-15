@@ -1,0 +1,52 @@
+{
+  "stage": "controlled_action_model_training",
+  "seed": 20261208,
+  "train_states": 6000,
+  "development_states": 1500,
+  "test_states": 1500,
+  "features": [
+    "estimated_correctness",
+    "evidence_available",
+    "verifier_supports",
+    "verifier_conflicts",
+    "retrievals_remaining",
+    "revisions_remaining",
+    "previous_action"
+  ],
+  "checkpoint_sha256": "1a9d4536153312ad636ca1969aac139d155f73453375e34fc6c5dfcbbd2dacfa",
+  "learned": {
+    "oracle_action_accuracy": 0.99,
+    "mean_utility_regret": 5.8107967893939426e-05,
+    "confusion_matrix": [
+      [
+        89,
+        0,
+        0,
+        4
+      ],
+      [
+        0,
+        201,
+        0,
+        3
+      ],
+      [
+        0,
+        0,
+        89,
+        4
+      ],
+      [
+        1,
+        3,
+        0,
+        1106
+      ]
+    ]
+  },
+  "fixed_threshold": {
+    "oracle_action_accuracy": 0.5546666666666666,
+    "mean_utility_regret": 0.12047204638723069
+  },
+  "interpretation": "Supervision derives from the disclosed cost environment, not hidden test labels."
+}

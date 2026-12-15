@@ -1,0 +1,73 @@
+{
+  "model_revision": "sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+  "seed": 20261208,
+  "corpus_sha256": "87cb290300788a19385f498034d599f6347e20b0fc90aab7e13df780d3854640",
+  "stage": "controlled_evidence_development_pilot",
+  "metrics": {
+    "E05_fixed": {
+      "coverage": 0.0,
+      "correct_answers": 0,
+      "actions": {
+        "RETRIEVE": 4,
+        "ABSTAIN": 4
+      },
+      "retrieval_hits": 2
+    },
+    "E06_no_calibration": {
+      "coverage": 0.75,
+      "correct_answers": 3,
+      "actions": {
+        "RETRIEVE": 4,
+        "ANSWER": 3,
+        "REVISE": 1,
+        "ABSTAIN": 1
+      },
+      "retrieval_hits": 2
+    },
+    "E06_no_verifier": {
+      "coverage": 0.0,
+      "correct_answers": 0,
+      "actions": {
+        "ABSTAIN": 4
+      },
+      "retrieval_hits": 0
+    },
+    "E06_no_revision": {
+      "coverage": 0.0,
+      "correct_answers": 0,
+      "actions": {
+        "RETRIEVE": 4,
+        "ABSTAIN": 4
+      },
+      "retrieval_hits": 2
+    },
+    "E08_learned": {
+      "coverage": 0.0,
+      "correct_answers": 0,
+      "actions": {
+        "RETRIEVE": 4,
+        "ABSTAIN": 4
+      },
+      "retrieval_hits": 2
+    },
+    "intervention_low": {
+      "coverage": 0.0,
+      "correct_answers": 0,
+      "actions": {
+        "RETRIEVE": 4,
+        "REVISE": 4,
+        "ABSTAIN": 4
+      },
+      "retrieval_hits": 2
+    },
+    "intervention_high": {
+      "coverage": 1.0,
+      "correct_answers": 3,
+      "actions": {
+        "RETRIEVE": 4,
+        "ANSWER": 4
+      },
+      "retrieval_hits": 2
+    }
+  }
+}

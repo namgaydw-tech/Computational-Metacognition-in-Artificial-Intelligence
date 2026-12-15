@@ -1,0 +1,21 @@
+{
+  "stage": "phase3_candidate_collection",
+  "model": "qwen2.5:1.5b-instruct-q4_K_M",
+  "model_revision": "sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+  "quantization": "Q4_K_M",
+  "exact_hf_baseline": false,
+  "seed": 20261208,
+  "agreement_samples": 2,
+  "planned_examples": 213,
+  "split_counts": {
+    "calibration": 51,
+    "train": 126,
+    "development": 36
+  },
+  "config_sha256": "e4e7b275b8314bb0c306eee7db5ae15b852113e559ccb7c649257f5d15e9fedf",
+  "exclude_synthetic": true,
+  "selected_ids_sha256": "735d003e7eff59b074bbe5a34aac10a4a985a32089cfdddb25cff1964afcbc19",
+  "completed": 213,
+  "elapsed_seconds": 35.678805112838745,
+  "failures": 0
+}

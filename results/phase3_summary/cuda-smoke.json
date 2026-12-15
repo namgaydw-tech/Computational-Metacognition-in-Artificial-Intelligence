@@ -1,0 +1,17 @@
+{
+  "stage": "hardware_smoke",
+  "python": "3.13.11",
+  "os": "Windows-11-10.0.26320-SP0",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "cuda_runtime": "13.0",
+  "torch": "2.14.1+cu130",
+  "transformers": "4.57.6",
+  "peft": "0.18.1",
+  "accelerate": "1.12.0",
+  "bitsandbytes": "0.49.2",
+  "free_bytes": 5326766080,
+  "total_bytes": 6438780928,
+  "peak_allocated_bytes": 17062400,
+  "fp16_forward_backward": true,
+  "nf4_forward_backward": true
+}

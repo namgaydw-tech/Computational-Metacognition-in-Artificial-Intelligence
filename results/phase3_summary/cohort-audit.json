@@ -1,0 +1,104 @@
+{
+  "rows": 213,
+  "theories": 41,
+  "model_revision": "sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+  "source_counts": {
+    "ProofWriter-V2020.12.3": 195,
+    "synthetic-v2": 18
+  },
+  "split_counts": {
+    "calibration": 51,
+    "train": 126,
+    "development": 36
+  },
+  "gold_counts": {
+    "True": 71,
+    "False": 71,
+    "Unknown": 71
+  },
+  "confusion": {
+    "True:False": 19,
+    "False:False": 70,
+    "True:True": 44,
+    "Unknown:False": 50,
+    "Unknown:True": 6,
+    "Unknown:Unknown": 15,
+    "True:Unknown": 8,
+    "False:True": 1
+  },
+  "candidate_argmax_disagreements": 0,
+  "unknown_by_group": {
+    "ProofWriter-V2020.12.3/depth-0": {
+      "n": 39,
+      "target_unknown": 13,
+      "predicted_unknown": 2,
+      "correct_unknown": 2
+    },
+    "explicit_negation=False": {
+      "n": 105,
+      "target_unknown": 36,
+      "predicted_unknown": 23,
+      "correct_unknown": 15
+    },
+    "explicit_negation=True": {
+      "n": 108,
+      "target_unknown": 35,
+      "predicted_unknown": 0,
+      "correct_unknown": 0
+    },
+    "ProofWriter-V2020.12.3/depth-1": {
+      "n": 39,
+      "target_unknown": 13,
+      "predicted_unknown": 2,
+      "correct_unknown": 1
+    },
+    "ProofWriter-V2020.12.3/depth-2": {
+      "n": 39,
+      "target_unknown": 13,
+      "predicted_unknown": 9,
+      "correct_unknown": 6
+    },
+    "ProofWriter-V2020.12.3/depth-3": {
+      "n": 39,
+      "target_unknown": 13,
+      "predicted_unknown": 4,
+      "correct_unknown": 2
+    },
+    "ProofWriter-V2020.12.3/depth-5": {
+      "n": 39,
+      "target_unknown": 13,
+      "predicted_unknown": 4,
+      "correct_unknown": 2
+    },
+    "synthetic-v2/depth-0": {
+      "n": 12,
+      "target_unknown": 6,
+      "predicted_unknown": 2,
+      "correct_unknown": 2
+    },
+    "synthetic-v2/depth-1": {
+      "n": 3,
+      "target_unknown": 0,
+      "predicted_unknown": 0,
+      "correct_unknown": 0
+    },
+    "synthetic-v2/depth-5": {
+      "n": 3,
+      "target_unknown": 0,
+      "predicted_unknown": 0,
+      "correct_unknown": 0
+    }
+  },
+  "excluded_legacy_fields": [
+    "evidence_complete",
+    "depth",
+    "explicit_negation",
+    "evidence_available"
+  ],
+  "final_test_used": false,
+  "sha256": {
+    "inference.jsonl": "2e303ae0dbcd062becbc353929bb6cd425f8f1ad74d95b943190df455df68b68",
+    "evaluation_labels.jsonl": "bcdcab44fd02922ca8f904046d63cdd350d22c3247409d0a0d739615209bc755",
+    "monitor_features.jsonl": "bca22a5608fd34a6f18e4f2e91317eb76ca4059b129bd4e82db3701a5d4939f3"
+  }
+}

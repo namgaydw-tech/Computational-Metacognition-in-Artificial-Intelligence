@@ -1,0 +1,58 @@
+{
+  "run_id": "phase3-ollama-development-comparisons",
+  "stage": "development_pilot",
+  "model_revision": "sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+  "seed": 20261208,
+  "n": 36,
+  "metrics": {
+    "E01": {
+      "accuracy": 0.6111111111111112,
+      "macro_f1": 0.6052353104984683,
+      "accuracy_delta_ci95_vs_E01": [
+        0.0,
+        0.0
+      ]
+    },
+    "E02": {
+      "accuracy": 0.4722222222222222,
+      "macro_f1": 0.47648323086919575,
+      "accuracy_delta_ci95_vs_E01": [
+        -0.26666666666666666,
+        0.0
+      ],
+      "corrected": 1,
+      "introduced": 6
+    },
+    "E03_replay": {
+      "accuracy": 0.5833333333333334,
+      "macro_f1": 0.5820433436532507,
+      "accuracy_delta_ci95_vs_E01": [
+        -0.07900071123755334,
+        0.0
+      ]
+    },
+    "E04": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "accuracy_delta_ci95_vs_E01": [
+        0.2592293906810036,
+        0.5
+      ]
+    }
+  },
+  "calls_per_case": {
+    "E01": 1,
+    "E02": 2,
+    "E03_replay": 3,
+    "E04": 0
+  },
+  "mean_direct_tokens": 164.80555555555554,
+  "mean_critique_tokens": 192.13888888888889,
+  "mean_direct_latency_seconds": 0.2269933083333333,
+  "mean_critique_latency_seconds": 0.4318272083333333,
+  "elapsed_seconds": 89.3035890000001,
+  "warnings": [
+    "E03 replays recorded samples with no sampled call telemetry. Costs are not matched across E02 and E03.",
+    "The ProofWriter selector required verifier agreement before collection."
+  ]
+}

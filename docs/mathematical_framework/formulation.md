@@ -1,5 +1,13 @@
 # Mathematical formulation draft
 
+## Phase III information and policy estimands
+
+Let I contain the probability assigned to the emitted candidate, top-two margin, entropy and sampled agreement. Let V contain verifier agreement and conflict. MC03 and MC04 estimate correctness from I, MC05 from V, and MC06 from both. The confidence feature uses the probability of the emitted label, with zero assigned to an unparsed outcome. The audit checks for disagreements between that label and the canonical-label argmax. Gold-derived completeness and proof depth are excluded from all fitted features.
+
+The controlled action model estimates a distribution over actions given the observed state. Supervision minimizes disclosed simulated loss L(a,s) over feasible actions. The deployment mask depends only on remaining budgets. Simulated regret is L(predicted action,s) minus the minimum feasible loss. On reasoning trajectories, report selective risk, coverage and observed compute separately using paired instances.
+
+An intervention on a monitor value holds the candidate, verifier, accessible evidence and budget fixed. A change in action measures causal sensitivity of the implementation. Reliability improvement requires a separate outcome contrast at comparable coverage and cost. Paired bootstrap resampling draws theories and keeps every question in each drawn theory together.
+
 ## 1. First-order system
 
 Let an instance be (x=(q,E,F,R)): query (q), accessible evidence (E), facts (F), and rules (R). A frozen reasoner (f_\theta) returns candidate (\hat y\), class distribution (p_\theta(y\mid x)) over (\mathcal Y=\{T,F,U\}), optional rationale (r), and observable metadata (z). The rationale is not assumed faithful.

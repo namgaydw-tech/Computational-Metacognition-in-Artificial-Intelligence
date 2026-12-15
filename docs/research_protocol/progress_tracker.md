@@ -1,5 +1,19 @@
 # Persistent research progress tracker
 
+## Phase III recovery
+
+The [execution report](../../reports/phase3_execution.md) records the audited 213-candidate development pilot, the MC01–MC06 training run, controlled controller reproduction, regulation trials and the state of CUDA and exact model access. The final evaluation partition stays sealed.
+
+| Workstream | Phase III state |
+|---|---|
+| Proposal | Reconciled to transcription. Direct PPTX access pending |
+| Q4_K_M cohort | Executed and validated for theory exclusion, paired logs and probabilities |
+| MC01–MC06 | Executed and validated as development pilots. Verifier-based estimates are conditional on selection |
+| E01–E04 | Executed on development. Repeated-vote compute matching pending |
+| E05, E06, E08 | Executed on four constructed evidence cases. Shared-suite validation pending |
+| CUDA | FP16 and NF4 forward/backward tested |
+| Exact Qwen and QLoRA | Pinned weights transferring. FT01 and FT02 inputs prepared. E09 and E10 pending |
+
 Updated: 14 December 2026, Phase II active.
 
 | Workstream | Evidence/status | Next gate |
