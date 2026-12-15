@@ -94,6 +94,7 @@ def main():
         candidates[variant] = [(r["candidate"], max(r["probabilities"])) for r in payload]
     for variant in variants:
         producers = ("archived_frozen",) if args.shared_only else tuple(candidates)
+        cached_scores = {}
         for producer in producers:
             path = destination / f"review-{variant}--{producer}.jsonl"
             if path.is_file():
@@ -104,7 +105,9 @@ def main():
             ]
             prompts = [review_prompt(row) for row in trial]
             with active(variant):
-                probabilities = classify(prompts, REVIEW)
+                missing = list(dict.fromkeys(prompt for prompt in prompts if prompt not in cached_scores))
+                cached_scores.update(zip(missing, classify(missing, REVIEW)))
+                probabilities = [cached_scores[prompt] for prompt in prompts]
                 parsed = iter(generate([p for i, p in enumerate(prompts) if i in sample], REVIEW)
                               if producer == "archived_frozen" else ())
                 write(path, [{"example_id": case["example_id"], "candidate": answer, "label_confidence": confidence,

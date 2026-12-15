@@ -1,4 +1,5 @@
 """Collect alternative actions on structurally held-out development trajectories."""
+import hashlib
 import json
 import time
 from pathlib import Path
@@ -104,14 +105,15 @@ def main():
 
     def cached(name, prompts, labels=LABELS):
         path = OUT / f"{name}.json"
+        fingerprint = hashlib.sha256(json.dumps([REVISION, WIDTH, labels, prompts]).encode()).hexdigest()
         if path.is_file():
             saved = json.loads(path.read_text(encoding="utf-8"))
-            if len(saved) != len(prompts):
-                raise ValueError(f"Wrong cached row count for {name}")
-            return saved
+            if saved["inference_sha256"] != fingerprint or len(saved["rows"]) != len(prompts):
+                raise ValueError(f"Wrong cached run contract for {name}")
+            return saved["rows"]
         values = infer(prompts, labels)
         temporary = path.with_suffix(".tmp")
-        temporary.write_text(json.dumps(values), encoding="utf-8")
+        temporary.write_text(json.dumps({"inference_sha256": fingerprint, "rows": values}), encoding="utf-8")
         temporary.replace(path)
         return values
 

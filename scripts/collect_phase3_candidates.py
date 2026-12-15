@@ -55,7 +55,6 @@ def proofwriter_selection(root: Path, excluded: set[str], seed: int) -> list[dic
                             "evidence": item["theory"], "question": question["question"],
                             "gold": label.title(), "verifier": verifier,
                             "explicit_negation": " not " in f" {question['question'].lower()} ",
-                            "evidence_complete": label != "unknown",
                         })
                         counts[key] += 1
                     required_splits = ("train", "calibration") if official == "train" else ("development",)
@@ -96,7 +95,6 @@ def synthetic_selection(seed: int, excluded: set[str] | None = None) -> list[dic
             "question": literal_text(example.query), "gold": example.label.title(),
             "verifier": ForwardChainer(example.facts, example.rules).verify(example.query).status.value,
             "explicit_negation": example.query.negated or any(fact.negated for fact in example.facts),
-            "evidence_complete": example.label != "unknown",
         })
         counts[key] += 1
         if all(counts[(split, label)] >= 2 for split in QUOTAS
@@ -177,7 +175,6 @@ def main() -> None:
                 "predictive_entropy": result["predictive_entropy"],
                 "sample_agreement": result["sampled_answer_agreement"],
                 "evidence_available": int(bool(example["evidence"])),
-                "evidence_complete": int(example["evidence_complete"]),
                 "explicit_negation": int(example["explicit_negation"]),
                 "verifier_supports": int(example["verifier"] == candidate.lower()),
                 "verifier_conflicts": int(example["verifier"] == "conflict"),

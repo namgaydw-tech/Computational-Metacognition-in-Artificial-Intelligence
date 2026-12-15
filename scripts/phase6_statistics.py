@@ -28,6 +28,8 @@ def binary(y, p):
     return {
         "n": len(y), "correct": int((pred == y).sum()), "prevalence": float(y.mean()),
         "majority_accuracy": float(max(y.mean(), 1 - y.mean())),
+        "predicted_correct_fraction_at_0_5": float(pred.mean()),
+        "mean_estimated_correctness": float(p.mean()),
         "balanced_accuracy": (sensitivity + specificity) / 2 if positive and negative else None,
         "sensitivity": sensitivity, "specificity": specificity,
         "auroc": float(roc_auc_score(y, p)) if positive and negative else None,
@@ -138,10 +140,16 @@ def main():
         seed_draws = rng.integers(len(seeds), size=(2000, len(seeds)))
         x = {v: np.asarray([outcomes[seed][v] for seed in seeds], dtype=float) for v in ("FT00", *VARIANTS)}
         for variant, values in x.items():
+            review = [runs[seed]["model_metrics"][variant]["review"]["archived_frozen"] for seed in seeds]
             descriptive[variant] = {"seed_by_task_accuracy": values.mean(axis=2).tolist(),
                                     "mean_accuracy_by_task": values.mean(axis=(0, 2)).tolist(),
                                     "seed_sd_by_task": values.mean(axis=2).std(axis=0, ddof=1).tolist()
-                                    if len(seeds) > 1 else None}
+                                    if len(seeds) > 1 else None,
+                                    "mean_review_metrics": {
+                                        key: float(np.mean([row[key] for row in review]))
+                                        for key in ("balanced_accuracy", "sensitivity", "specificity",
+                                                    "auroc", "auprc", "brier", "ece_10")
+                                    }}
         for name, delta in (
             ("reasoning_specialist_minus_review_specialist", x["FT01-V2"][:, 0] - x["FT02-V2"][:, 0]),
             ("review_specialist_minus_reasoning_specialist", x["FT02-V2"][:, 1] - x["FT01-V2"][:, 1]),
@@ -157,6 +165,15 @@ def main():
                 "within_seed_exact_mcnemar_p": [
                     float(binomtest(int((d == 1).sum()), int((d != 0).sum()), 0.5).pvalue)
                     if (d != 0).any() else 1.0 for d in delta] if name != "specialization_interaction" else None}
+        families = [part for part in paired.values() if part["within_seed_exact_mcnemar_p"] is not None]
+        for part in families:
+            part["within_seed_holm_mcnemar_p"] = [None] * len(seeds)
+        for i in range(len(seeds)):
+            ordered = sorted(families, key=lambda item: item["within_seed_exact_mcnemar_p"][i])
+            adjusted = 0.0
+            for rank, part in enumerate(ordered):
+                adjusted = min(1.0, max(adjusted, (len(ordered) - rank) * part["within_seed_exact_mcnemar_p"][i]))
+                part["within_seed_holm_mcnemar_p"][i] = adjusted
         figure, axis = plt.subplots(figsize=(6, 5), layout="constrained")
         for variant, values in calibration.items():
             y, p = (np.concatenate(array) for array in zip(*values))

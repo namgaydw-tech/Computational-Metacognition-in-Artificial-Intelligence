@@ -72,6 +72,19 @@ def main():
         trajectory = load(OUTPUT / "regulation.json")
         if trajectory["development"] != 96 or trajectory["train"] != 144 or trajectory["inputs"]["test_opened"]:
             raise ValueError("Unexpected trajectory counts or confirmatory state")
+        budgets = trajectory["budgets"]
+        for comparison in budgets.values():
+            if "matched_repeat" not in comparison:
+                continue
+            for field in ("optional_padded_input_slots", "optional_forward_passes", "coverage"):
+                if comparison["intact"][field] != comparison["matched_repeat"][field]:
+                    raise ValueError(f"Unequal matched-control {field}")
+        paired = load(OUTPUT / "paired_development.json")
+        reference = {"FT00": (62, 62), "FT01-V2": (103, 83), "FT02-V2": (85, 107), "FT03": (100, 108)}
+        for name, expected in reference.items():
+            actual = paired["runs"]["historical"]["model_metrics"][name]
+            if (actual["reasoning_correct"], actual["review"]["archived_frozen"]["correct"]) != expected:
+                raise ValueError(f"Historical paired count differed for {name}")
     (OUTPUT / "run_registry.json").write_text(json.dumps({
         "run_id": "phase6-verification", "protocol_canonical_text_sha256": actual, "test_opened": False,
         "historical_monitor_refits": remediated, "trained_adapters": training,

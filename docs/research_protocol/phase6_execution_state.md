@@ -23,6 +23,10 @@ foreach($seed in 20261218,20261219,20261220){
     if($LASTEXITCODE){ throw "Scoring failed for seed $seed." }
 }
 .\.venv-gpu\Scripts\python.exe -m scripts.phase6_trajectories
+python -m scripts.phase6_regulation
+python -m scripts.phase6_statistics
+.\.venv-gpu\Scripts\python.exe -m scripts.phase6_reproduce_collection
+python -m scripts.phase6_verify --require-all
 ```
 
 The confirmatory partition remains sealed. Confirmatory authorization applies only to the proposed frozen protocol after readiness review.

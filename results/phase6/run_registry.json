@@ -1,0 +1,394 @@
+{
+  "run_id": "phase6-verification",
+  "protocol_canonical_text_sha256": "ff5a5d3815e5e6a3f5dc02e437af59dffda064ebfd145feb88c6392e44a0a938",
+  "test_opened": false,
+  "historical_monitor_refits": {
+    "phase3": {
+      "verified_exact": [
+        "models",
+        "model_hashes",
+        "learning_curves"
+      ],
+      "refit_metrics_sha256": "7258d7da6a3f9cbd2cbf73bf8d0f3f5b91d132b94d5628afd78f017c4c9b7e2d"
+    },
+    "phase4": {
+      "verified_exact": [
+        "models",
+        "model_hashes",
+        "learning_curves"
+      ],
+      "refit_metrics_sha256": "849a610fb27b0870eecf4ee2b215b127c392ab2732d6a5519a1078a0ba6010e7"
+    }
+  },
+  "trained_adapters": {
+    "FT01-V2/20261218": {
+      "git_commit": "fcd72d9ca18d12a2f433d5f8ce1e10b60ec98cb6",
+      "seed": 20261218,
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "optimizer_steps": 24,
+      "best_checkpoint": "checkpoints\\qwen-phase6\\FT01-V2\\20261218\\checkpoint-24",
+      "metrics": {
+        "train_runtime": 81.0973,
+        "train_samples_per_second": 1.184,
+        "train_steps_per_second": 0.296,
+        "total_flos": 123694479682560.0,
+        "train_loss": 0.5928417357305685,
+        "epoch": 0.3137254901960784,
+        "num_input_tokens_seen": 15707
+      },
+      "validation": {
+        "eval_loss": 0.5079484581947327,
+        "eval_runtime": 4.6115,
+        "eval_samples_per_second": 5.204,
+        "eval_steps_per_second": 5.204,
+        "epoch": 0.3137254901960784,
+        "num_input_tokens_seen": 15707
+      },
+      "peak_allocated_bytes": 2650233856,
+      "elapsed_seconds": 102.46343340000021,
+      "processed_input_tokens": 15707,
+      "compute_dtype": "torch.bfloat16",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "train_sha256": "d60908ba0c94cf270fbad4a362e37399251f920baa4feac9c689b6be2a14507d",
+      "validation_sha256": "00635559e4f9cd420042cec73d3766a1529f9596e466374e994805b98013e5d8",
+      "adapter_sha256": "c23ae4e9579230f9c053624ef0b8ebec2347636a0e92f1724730b933bc6e48de",
+      "reloaded_probe": {
+        "token_id": 2514,
+        "before_token_id": 2514,
+        "exact_adapter_tensor_match": true,
+        "max_absolute_logit_difference": 0.0,
+        "absolute_tolerance": 0.005,
+        "relative_tolerance": 0.01
+      },
+      "run_summary_sha256": "6d3ddb1c076b2b1ade0f97a4d38977e42a0dee9918a4d49743dfce2e1abdb15e"
+    },
+    "FT01-V2/20261219": {
+      "git_commit": "fcd72d9ca18d12a2f433d5f8ce1e10b60ec98cb6",
+      "seed": 20261219,
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "optimizer_steps": 24,
+      "best_checkpoint": "checkpoints\\qwen-phase6\\FT01-V2\\20261219\\checkpoint-8",
+      "metrics": {
+        "train_runtime": 84.071,
+        "train_samples_per_second": 1.142,
+        "train_steps_per_second": 0.285,
+        "total_flos": 124088235586560.0,
+        "train_loss": 0.48335341302057105,
+        "epoch": 0.3137254901960784,
+        "num_input_tokens_seen": 15757
+      },
+      "validation": {
+        "eval_loss": 0.5604184865951538,
+        "eval_runtime": 5.9946,
+        "eval_samples_per_second": 4.004,
+        "eval_steps_per_second": 4.004,
+        "epoch": 0.3137254901960784,
+        "num_input_tokens_seen": 15757
+      },
+      "peak_allocated_bytes": 2683374592,
+      "elapsed_seconds": 101.97043329999724,
+      "processed_input_tokens": 15757,
+      "compute_dtype": "torch.bfloat16",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "train_sha256": "d60908ba0c94cf270fbad4a362e37399251f920baa4feac9c689b6be2a14507d",
+      "validation_sha256": "00635559e4f9cd420042cec73d3766a1529f9596e466374e994805b98013e5d8",
+      "adapter_sha256": "aa7e3d530deec8a6dd118914018b9663ea1bb3c077449bddd4c7fd97f1a93b01",
+      "reloaded_probe": {
+        "token_id": 2514,
+        "before_token_id": 2514,
+        "exact_adapter_tensor_match": true,
+        "max_absolute_logit_difference": 0.0,
+        "absolute_tolerance": 0.005,
+        "relative_tolerance": 0.01
+      },
+      "run_summary_sha256": "1bec0474cad638b4d412ad482751096fbce379d8a396a52ab175c6a8c66258ff"
+    },
+    "FT01-V2/20261220": {
+      "git_commit": "f6eada4f930e0ca420cabb37cbfd5166d8c3bbd1",
+      "seed": 20261220,
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "optimizer_steps": 24,
+      "best_checkpoint": "checkpoints\\qwen-phase6\\FT01-V2\\20261220\\checkpoint-8",
+      "metrics": {
+        "train_runtime": 81.1386,
+        "train_samples_per_second": 1.183,
+        "train_steps_per_second": 0.296,
+        "total_flos": 123741730391040.0,
+        "train_loss": 0.47513488431771594,
+        "epoch": 0.3137254901960784,
+        "num_input_tokens_seen": 15713
+      },
+      "validation": {
+        "eval_loss": 0.5320801138877869,
+        "eval_runtime": 4.4975,
+        "eval_samples_per_second": 5.336,
+        "eval_steps_per_second": 5.336,
+        "epoch": 0.3137254901960784,
+        "num_input_tokens_seen": 15713
+      },
+      "peak_allocated_bytes": 2674902016,
+      "elapsed_seconds": 102.27035049999904,
+      "processed_input_tokens": 15713,
+      "compute_dtype": "torch.bfloat16",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "train_sha256": "d60908ba0c94cf270fbad4a362e37399251f920baa4feac9c689b6be2a14507d",
+      "validation_sha256": "00635559e4f9cd420042cec73d3766a1529f9596e466374e994805b98013e5d8",
+      "adapter_sha256": "8fe1e9134c64e36b5c2060946092c6ab4002a3f7da33fdbb56b6f95d76ad0540",
+      "reloaded_probe": {
+        "token_id": 2514,
+        "before_token_id": 2514,
+        "exact_adapter_tensor_match": true,
+        "max_absolute_logit_difference": 0.0,
+        "absolute_tolerance": 0.005,
+        "relative_tolerance": 0.01
+      },
+      "run_summary_sha256": "5f34532288680318c9512b34052777eb25b4156e159dd1fef5c96944d5b45213"
+    },
+    "FT02-V2/20261218": {
+      "git_commit": "fcd72d9ca18d12a2f433d5f8ce1e10b60ec98cb6",
+      "seed": 20261218,
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "optimizer_steps": 24,
+      "best_checkpoint": "checkpoints\\qwen-phase6\\FT02-V2\\20261218\\checkpoint-24",
+      "metrics": {
+        "train_runtime": 84.1071,
+        "train_samples_per_second": 1.141,
+        "train_steps_per_second": 0.285,
+        "total_flos": 148020719431680.0,
+        "train_loss": 0.5008699418976903,
+        "epoch": 0.6075949367088608,
+        "num_input_tokens_seen": 18796
+      },
+      "validation": {
+        "eval_loss": 0.13995510339736938,
+        "eval_runtime": 5.3035,
+        "eval_samples_per_second": 4.525,
+        "eval_steps_per_second": 4.525,
+        "epoch": 0.6075949367088608,
+        "num_input_tokens_seen": 18796
+      },
+      "peak_allocated_bytes": 2735919104,
+      "elapsed_seconds": 105.79236949999904,
+      "processed_input_tokens": 18796,
+      "compute_dtype": "torch.bfloat16",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "train_sha256": "1b38708483fe7a62235bd1028ad86000b9e39d52cbcd63611b3ffc19b6dbe416",
+      "validation_sha256": "d415732b9d60063dd41078976adf1fd1dfd0a7fa33f22a0700ae24087034a031",
+      "adapter_sha256": "7e26d9a06397935fe427f409eb01558bab1aac99dafe83ebae1503da941f40c7",
+      "reloaded_probe": {
+        "token_id": 33092,
+        "before_token_id": 33092,
+        "exact_adapter_tensor_match": true,
+        "max_absolute_logit_difference": 0.0,
+        "absolute_tolerance": 0.005,
+        "relative_tolerance": 0.01
+      },
+      "run_summary_sha256": "7e7a880bd99028c08c117e64c156f2721b02f14ef806a3f8bb53d00bc5895078"
+    },
+    "FT02-V2/20261219": {
+      "git_commit": "fcd72d9ca18d12a2f433d5f8ce1e10b60ec98cb6",
+      "seed": 20261219,
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "optimizer_steps": 24,
+      "best_checkpoint": "checkpoints\\qwen-phase6\\FT02-V2\\20261219\\checkpoint-16",
+      "metrics": {
+        "train_runtime": 85.4926,
+        "train_samples_per_second": 1.123,
+        "train_steps_per_second": 0.281,
+        "total_flos": 143831156613120.0,
+        "train_loss": 0.5326687653238574,
+        "epoch": 0.6075949367088608,
+        "num_input_tokens_seen": 18264
+      },
+      "validation": {
+        "eval_loss": 0.17021684348583221,
+        "eval_runtime": 4.5937,
+        "eval_samples_per_second": 5.225,
+        "eval_steps_per_second": 5.225,
+        "epoch": 0.6075949367088608,
+        "num_input_tokens_seen": 18264
+      },
+      "peak_allocated_bytes": 2736673792,
+      "elapsed_seconds": 102.16317459999846,
+      "processed_input_tokens": 18264,
+      "compute_dtype": "torch.bfloat16",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "train_sha256": "1b38708483fe7a62235bd1028ad86000b9e39d52cbcd63611b3ffc19b6dbe416",
+      "validation_sha256": "d415732b9d60063dd41078976adf1fd1dfd0a7fa33f22a0700ae24087034a031",
+      "adapter_sha256": "e05d7d8fc669976112be7fe507829c14745990418cd3466eb84507a24429ef8e",
+      "reloaded_probe": {
+        "token_id": 33092,
+        "before_token_id": 33092,
+        "exact_adapter_tensor_match": true,
+        "max_absolute_logit_difference": 0.0,
+        "absolute_tolerance": 0.005,
+        "relative_tolerance": 0.01
+      },
+      "run_summary_sha256": "8cb95ea1aa1acf21db48758d4965785acebc0cd932853a4f3fb58edc74fd87b8"
+    },
+    "FT02-V2/20261220": {
+      "git_commit": "f6eada4f930e0ca420cabb37cbfd5166d8c3bbd1",
+      "seed": 20261220,
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "optimizer_steps": 24,
+      "best_checkpoint": "checkpoints\\qwen-phase6\\FT02-V2\\20261220\\checkpoint-24",
+      "metrics": {
+        "train_runtime": 79.3869,
+        "train_samples_per_second": 1.209,
+        "train_steps_per_second": 0.302,
+        "total_flos": 147107205734400.0,
+        "train_loss": 0.5638822532879809,
+        "epoch": 0.6075949367088608,
+        "num_input_tokens_seen": 18680
+      },
+      "validation": {
+        "eval_loss": 0.1544979065656662,
+        "eval_runtime": 4.6515,
+        "eval_samples_per_second": 5.16,
+        "eval_steps_per_second": 5.16,
+        "epoch": 0.6075949367088608,
+        "num_input_tokens_seen": 18680
+      },
+      "peak_allocated_bytes": 2737279488,
+      "elapsed_seconds": 95.41750189999948,
+      "processed_input_tokens": 18680,
+      "compute_dtype": "torch.bfloat16",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "train_sha256": "1b38708483fe7a62235bd1028ad86000b9e39d52cbcd63611b3ffc19b6dbe416",
+      "validation_sha256": "d415732b9d60063dd41078976adf1fd1dfd0a7fa33f22a0700ae24087034a031",
+      "adapter_sha256": "0e18c2403dc538a2c727f7d1b40bd567a9c220c1dcadc7eb461430c6c22038bb",
+      "reloaded_probe": {
+        "token_id": 33092,
+        "before_token_id": 33092,
+        "exact_adapter_tensor_match": true,
+        "max_absolute_logit_difference": 0.0,
+        "absolute_tolerance": 0.005,
+        "relative_tolerance": 0.01
+      },
+      "run_summary_sha256": "48daaf5170a6690c4adf350876fa7aef68b893720d049c36d3e37d33a6cd90fa"
+    },
+    "FT03/20261218": {
+      "git_commit": "fcd72d9ca18d12a2f433d5f8ce1e10b60ec98cb6",
+      "seed": 20261218,
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "optimizer_steps": 24,
+      "best_checkpoint": "checkpoints\\qwen-phase6\\FT03\\20261218\\checkpoint-24",
+      "metrics": {
+        "train_runtime": 86.3193,
+        "train_samples_per_second": 1.112,
+        "train_steps_per_second": 0.278,
+        "total_flos": 142886142443520.0,
+        "train_loss": 0.613932630357643,
+        "epoch": 0.3037974683544304,
+        "num_input_tokens_seen": 18144
+      },
+      "validation": {
+        "eval_loss": 0.340803861618042,
+        "eval_runtime": 4.7317,
+        "eval_samples_per_second": 5.072,
+        "eval_steps_per_second": 5.072,
+        "epoch": 0.3037974683544304,
+        "num_input_tokens_seen": 18144
+      },
+      "peak_allocated_bytes": 2735757312,
+      "elapsed_seconds": 102.34626670000216,
+      "processed_input_tokens": 18144,
+      "compute_dtype": "torch.bfloat16",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "train_sha256": "9194295c9912246c42e4abb26b8d52d614945cf079dd80c3b8e0de175e208c54",
+      "validation_sha256": "0d3e64d3015027684c73b3cfcdcc4f1ef330a46a745aa19cbc9fb19a2b8d661c",
+      "adapter_sha256": "69b9aa55a6c6f3a25aaafce9f1e6d83b5c43f23106834530764bf9301db5e867",
+      "reloaded_probe": {
+        "token_id": 13790,
+        "before_token_id": 13790,
+        "exact_adapter_tensor_match": true,
+        "max_absolute_logit_difference": 0.0,
+        "absolute_tolerance": 0.005,
+        "relative_tolerance": 0.01
+      },
+      "run_summary_sha256": "60db684f0dc9730e4f8c0afd9d9ed2891c9bb5c22c3e5f4b135805a2d3016cfb"
+    },
+    "FT03/20261219": {
+      "git_commit": "fcd72d9ca18d12a2f433d5f8ce1e10b60ec98cb6",
+      "seed": 20261219,
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "optimizer_steps": 24,
+      "best_checkpoint": "checkpoints\\qwen-phase6\\FT03\\20261219\\checkpoint-24",
+      "metrics": {
+        "train_runtime": 79.1498,
+        "train_samples_per_second": 1.213,
+        "train_steps_per_second": 0.303,
+        "total_flos": 134900772710400.0,
+        "train_loss": 0.6788222355147203,
+        "epoch": 0.3037974683544304,
+        "num_input_tokens_seen": 17130
+      },
+      "validation": {
+        "eval_loss": 0.24815033376216888,
+        "eval_runtime": 4.9817,
+        "eval_samples_per_second": 4.818,
+        "eval_steps_per_second": 4.818,
+        "epoch": 0.3037974683544304,
+        "num_input_tokens_seen": 17130
+      },
+      "peak_allocated_bytes": 2735918080,
+      "elapsed_seconds": 96.86030260000189,
+      "processed_input_tokens": 17130,
+      "compute_dtype": "torch.bfloat16",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "train_sha256": "9194295c9912246c42e4abb26b8d52d614945cf079dd80c3b8e0de175e208c54",
+      "validation_sha256": "0d3e64d3015027684c73b3cfcdcc4f1ef330a46a745aa19cbc9fb19a2b8d661c",
+      "adapter_sha256": "633ef3434fb96624a0dd8cbe9a0d9ee19a7ff6b44d1239e4d97bd6a0f04f5579",
+      "reloaded_probe": {
+        "token_id": 13790,
+        "before_token_id": 13790,
+        "exact_adapter_tensor_match": true,
+        "max_absolute_logit_difference": 0.0,
+        "absolute_tolerance": 0.005,
+        "relative_tolerance": 0.01
+      },
+      "run_summary_sha256": "5e216e16c1a93a74d9ddc171093425934b2c12ac3a4b84fc4d14c53a274402fb"
+    },
+    "FT03/20261220": {
+      "git_commit": "f6eada4f930e0ca420cabb37cbfd5166d8c3bbd1",
+      "seed": 20261220,
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "optimizer_steps": 24,
+      "best_checkpoint": "checkpoints\\qwen-phase6\\FT03\\20261220\\checkpoint-24",
+      "metrics": {
+        "train_runtime": 81.6138,
+        "train_samples_per_second": 1.176,
+        "train_steps_per_second": 0.294,
+        "total_flos": 140933113159680.0,
+        "train_loss": 0.701400623191148,
+        "epoch": 0.3037974683544304,
+        "num_input_tokens_seen": 17896
+      },
+      "validation": {
+        "eval_loss": 0.31369712948799133,
+        "eval_runtime": 5.0775,
+        "eval_samples_per_second": 4.727,
+        "eval_steps_per_second": 4.727,
+        "epoch": 0.3037974683544304,
+        "num_input_tokens_seen": 17896
+      },
+      "peak_allocated_bytes": 2735919616,
+      "elapsed_seconds": 99.25494450000042,
+      "processed_input_tokens": 17896,
+      "compute_dtype": "torch.bfloat16",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "train_sha256": "9194295c9912246c42e4abb26b8d52d614945cf079dd80c3b8e0de175e208c54",
+      "validation_sha256": "0d3e64d3015027684c73b3cfcdcc4f1ef330a46a745aa19cbc9fb19a2b8d661c",
+      "adapter_sha256": "7c408d6357281c5bacf8fdfb0b2ecf913f841338d5910f0660234899888da9f2",
+      "reloaded_probe": {
+        "token_id": 13790,
+        "before_token_id": 13790,
+        "exact_adapter_tensor_match": true,
+        "max_absolute_logit_difference": 0.0,
+        "absolute_tolerance": 0.005,
+        "relative_tolerance": 0.01
+      },
+      "run_summary_sha256": "08cb53eef9a3b3ef07d029712d3107745ba7cfe11714bb7adcc43199df7ebb94"
+    }
+  }
+}
