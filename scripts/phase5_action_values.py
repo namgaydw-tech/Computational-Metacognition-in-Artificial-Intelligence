@@ -129,6 +129,15 @@ def main():
                         "constant": [decide([0.5, *v[1:]], "review") for v in review],
                         "perturbed": [decide([1 - v[0], *v[1:]], "review") for v in review]}
             intact = variants["intact"]
+            if setting == "primary":
+                schedule = {row["example_id"]: {
+                    "review_tokens": row["review_cost"]["input_tokens"],
+                    "extra_tokens": row.get(f"{ACTIONS[action].lower()}_cost", {}).get("input_tokens", 0),
+                } for row, action in zip(dev, intact)}
+                (root / "matched_compute_schedule.json").write_text(
+                    json.dumps({"per_case": schedule, "token_cost": token_cost, "time_cost": time_cost}, indent=2),
+                    encoding="utf-8",
+                )
             for name, actions in variants.items():
                 report[setting][f"integrated_{name}"] = {
                     **score(actions, use_review=True),

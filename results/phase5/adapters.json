@@ -1,0 +1,174 @@
+{
+  "run_id": "phase5-e09-development",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "base_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "sealed_test_used": false,
+  "phase4_reloaded_probe": {
+    "FT01": {
+      "actual_top_token": 4049,
+      "recorded_top_token": 4049,
+      "top_token_match": true,
+      "recorded_updated_tensors": 224
+    },
+    "FT02": {
+      "actual_top_token": 40468,
+      "recorded_top_token": 40468,
+      "top_token_match": true,
+      "recorded_updated_tensors": 224
+    }
+  },
+  "candidate_backend": "frozen exact-source NF4",
+  "scores": {
+    "FT00": {
+      "reasoning": {
+        "constrained_n": 144,
+        "constrained_correct": 62,
+        "gold_counts": {
+          "True": 48,
+          "False": 48,
+          "Unknown": 48
+        },
+        "constrained_predicted_counts": {
+          "True": 126,
+          "False": 14,
+          "Unknown": 4
+        },
+        "generation_n": 12,
+        "generation_unparsed": 7,
+        "generation_correct": 4,
+        "constrained_correct_on_generation_subset": 4,
+        "seconds": 10.791249500000049
+      },
+      "review": {
+        "constrained_n": 144,
+        "constrained_correct": 62,
+        "gold_counts": {
+          "Correct": 62,
+          "Incorrect": 82
+        },
+        "constrained_predicted_counts": {
+          "Correct": 144
+        },
+        "generation_n": 12,
+        "generation_unparsed": 1,
+        "generation_correct": 6,
+        "constrained_correct_on_generation_subset": 6,
+        "seconds": 11.158148500000607
+      }
+    },
+    "FT01-V2": {
+      "reasoning": {
+        "constrained_n": 144,
+        "constrained_correct": 103,
+        "gold_counts": {
+          "True": 48,
+          "False": 48,
+          "Unknown": 48
+        },
+        "constrained_predicted_counts": {
+          "Unknown": 70,
+          "True": 49,
+          "False": 25
+        },
+        "generation_n": 12,
+        "generation_unparsed": 0,
+        "generation_correct": 9,
+        "constrained_correct_on_generation_subset": 9,
+        "seconds": 9.880793500000436
+      },
+      "review": {
+        "constrained_n": 144,
+        "constrained_correct": 83,
+        "gold_counts": {
+          "Correct": 62,
+          "Incorrect": 82
+        },
+        "constrained_predicted_counts": {
+          "Incorrect": 143,
+          "Correct": 1
+        },
+        "generation_n": 12,
+        "generation_unparsed": 0,
+        "generation_correct": 6,
+        "constrained_correct_on_generation_subset": 6,
+        "seconds": 11.94245409999985
+      }
+    },
+    "FT02-V2": {
+      "reasoning": {
+        "constrained_n": 144,
+        "constrained_correct": 85,
+        "gold_counts": {
+          "True": 48,
+          "False": 48,
+          "Unknown": 48
+        },
+        "constrained_predicted_counts": {
+          "True": 97,
+          "False": 16,
+          "Unknown": 31
+        },
+        "generation_n": 12,
+        "generation_unparsed": 0,
+        "generation_correct": 7,
+        "constrained_correct_on_generation_subset": 7,
+        "seconds": 9.812450200000058
+      },
+      "review": {
+        "constrained_n": 144,
+        "constrained_correct": 107,
+        "gold_counts": {
+          "Correct": 62,
+          "Incorrect": 82
+        },
+        "constrained_predicted_counts": {
+          "Incorrect": 109,
+          "Correct": 35
+        },
+        "generation_n": 12,
+        "generation_unparsed": 0,
+        "generation_correct": 7,
+        "constrained_correct_on_generation_subset": 7,
+        "seconds": 11.67023479999989
+      }
+    },
+    "FT03": {
+      "reasoning": {
+        "constrained_n": 144,
+        "constrained_correct": 100,
+        "gold_counts": {
+          "True": 48,
+          "False": 48,
+          "Unknown": 48
+        },
+        "constrained_predicted_counts": {
+          "False": 58,
+          "True": 47,
+          "Unknown": 39
+        },
+        "generation_n": 12,
+        "generation_unparsed": 0,
+        "generation_correct": 9,
+        "constrained_correct_on_generation_subset": 9,
+        "seconds": 9.16331319999881
+      },
+      "review": {
+        "constrained_n": 144,
+        "constrained_correct": 108,
+        "gold_counts": {
+          "Correct": 62,
+          "Incorrect": 82
+        },
+        "constrained_predicted_counts": {
+          "Incorrect": 90,
+          "Correct": 54
+        },
+        "generation_n": 12,
+        "generation_unparsed": 0,
+        "generation_correct": 8,
+        "constrained_correct_on_generation_subset": 7,
+        "seconds": 10.299852899999678
+      }
+    }
+  }
+}

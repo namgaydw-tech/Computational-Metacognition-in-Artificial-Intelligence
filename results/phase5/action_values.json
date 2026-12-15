@@ -1,0 +1,757 @@
+{
+  "run_id": "phase5-action-value-replay",
+  "seed": 20261216,
+  "costs": {
+    "primary": [
+      0.3,
+      0.08,
+      0.12,
+      0.0001,
+      0.005
+    ],
+    "cheap_search": [
+      0.3,
+      0.02,
+      0.12,
+      0.0001,
+      0.005
+    ],
+    "costly_errors": [
+      0.15,
+      0.08,
+      0.12,
+      0.0001,
+      0.005
+    ]
+  },
+  "train": 16,
+  "development": 8,
+  "settings": {
+    "primary": {
+      "original_fixed": {
+        "mean_utility": -0.192490933875,
+        "coverage": 0.5,
+        "correct": 2,
+        "accuracy": 0.25,
+        "selective_risk": 0.5,
+        "actions": {
+          "ABSTAIN": 4,
+          "RETRIEVE": 4
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 2,
+        "optional_tokens": 188,
+        "optional_seconds_batch_amortized": 0.2254942
+      },
+      "original_simulated": {
+        "mean_utility": -0.192490933875,
+        "coverage": 0.5,
+        "correct": 2,
+        "accuracy": 0.25,
+        "selective_risk": 0.5,
+        "actions": {
+          "ABSTAIN": 4,
+          "RETRIEVE": 4
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 2,
+        "optional_tokens": 188,
+        "optional_seconds_batch_amortized": 0.2254942
+      },
+      "retrieval_first": {
+        "mean_utility": 0.45750906612500003,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 4,
+          "RETRIEVE": 4
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 2,
+        "optional_tokens": 188,
+        "optional_seconds_batch_amortized": 0.2254942
+      },
+      "confidence_only": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "verifier_only_gate": {
+        "mean_utility": 0.35,
+        "coverage": 0.5,
+        "correct": 4,
+        "accuracy": 0.5,
+        "selective_risk": 0.0,
+        "actions": {
+          "ANSWER": 4,
+          "ABSTAIN": 4
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 0,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "no_revision_direct": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "unconditional_revision": {
+        "mean_utility": -0.6304575763750001,
+        "coverage": 1.0,
+        "correct": 2,
+        "accuracy": 0.25,
+        "selective_risk": 0.75,
+        "actions": {
+          "REVISE": 8
+        },
+        "introduced": 4,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 6,
+        "retrieval_misses": 0,
+        "optional_tokens": 774,
+        "optional_seconds_batch_amortized": 1.2521222
+      },
+      "confidence_gated_revision": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "evidence_gated_revision": {
+        "mean_utility": -0.06527850556250009,
+        "coverage": 1.0,
+        "correct": 4,
+        "accuracy": 0.5,
+        "selective_risk": 0.5,
+        "actions": {
+          "ANSWER": 4,
+          "REVISE": 4
+        },
+        "introduced": 2,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 2,
+        "retrieval_misses": 0,
+        "optional_tokens": 384,
+        "optional_seconds_batch_amortized": 0.7656089
+      },
+      "action_value": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "removed_refit": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "constant_signal": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "inverted_signal": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "verifier_only_visible_label": {
+        "correct": 6,
+        "coverage": 1.0,
+        "selective_risk": 0.25,
+        "mean_utility": 0.5
+      },
+      "shuffled_mean_utility": 0.5
+    },
+    "cheap_search": {
+      "original_fixed": {
+        "mean_utility": -0.162490933875,
+        "coverage": 0.5,
+        "correct": 2,
+        "accuracy": 0.25,
+        "selective_risk": 0.5,
+        "actions": {
+          "ABSTAIN": 4,
+          "RETRIEVE": 4
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 2,
+        "optional_tokens": 188,
+        "optional_seconds_batch_amortized": 0.2254942
+      },
+      "original_simulated": {
+        "mean_utility": -0.162490933875,
+        "coverage": 0.5,
+        "correct": 2,
+        "accuracy": 0.25,
+        "selective_risk": 0.5,
+        "actions": {
+          "ABSTAIN": 4,
+          "RETRIEVE": 4
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 2,
+        "optional_tokens": 188,
+        "optional_seconds_batch_amortized": 0.2254942
+      },
+      "retrieval_first": {
+        "mean_utility": 0.487509066125,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 4,
+          "RETRIEVE": 4
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 2,
+        "optional_tokens": 188,
+        "optional_seconds_batch_amortized": 0.2254942
+      },
+      "confidence_only": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "verifier_only_gate": {
+        "mean_utility": 0.35,
+        "coverage": 0.5,
+        "correct": 4,
+        "accuracy": 0.5,
+        "selective_risk": 0.0,
+        "actions": {
+          "ANSWER": 4,
+          "ABSTAIN": 4
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 0,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "no_revision_direct": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "unconditional_revision": {
+        "mean_utility": -0.6304575763750001,
+        "coverage": 1.0,
+        "correct": 2,
+        "accuracy": 0.25,
+        "selective_risk": 0.75,
+        "actions": {
+          "REVISE": 8
+        },
+        "introduced": 4,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 6,
+        "retrieval_misses": 0,
+        "optional_tokens": 774,
+        "optional_seconds_batch_amortized": 1.2521222
+      },
+      "confidence_gated_revision": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "evidence_gated_revision": {
+        "mean_utility": -0.06527850556250009,
+        "coverage": 1.0,
+        "correct": 4,
+        "accuracy": 0.5,
+        "selective_risk": 0.5,
+        "actions": {
+          "ANSWER": 4,
+          "REVISE": 4
+        },
+        "introduced": 2,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 2,
+        "retrieval_misses": 0,
+        "optional_tokens": 384,
+        "optional_seconds_batch_amortized": 0.7656089
+      },
+      "action_value": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "removed_refit": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "constant_signal": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "inverted_signal": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "verifier_only_visible_label": {
+        "correct": 6,
+        "coverage": 1.0,
+        "selective_risk": 0.25,
+        "mean_utility": 0.5
+      },
+      "shuffled_mean_utility": 0.5
+    },
+    "costly_errors": {
+      "original_fixed": {
+        "mean_utility": -0.117490933875,
+        "coverage": 0.5,
+        "correct": 2,
+        "accuracy": 0.25,
+        "selective_risk": 0.5,
+        "actions": {
+          "ABSTAIN": 4,
+          "RETRIEVE": 4
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 2,
+        "optional_tokens": 188,
+        "optional_seconds_batch_amortized": 0.2254942
+      },
+      "original_simulated": {
+        "mean_utility": -0.117490933875,
+        "coverage": 0.5,
+        "correct": 2,
+        "accuracy": 0.25,
+        "selective_risk": 0.5,
+        "actions": {
+          "ABSTAIN": 4,
+          "RETRIEVE": 4
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 2,
+        "optional_tokens": 188,
+        "optional_seconds_batch_amortized": 0.2254942
+      },
+      "retrieval_first": {
+        "mean_utility": 0.45750906612500003,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 4,
+          "RETRIEVE": 4
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 2,
+        "optional_tokens": 188,
+        "optional_seconds_batch_amortized": 0.2254942
+      },
+      "confidence_only": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "verifier_only_gate": {
+        "mean_utility": 0.425,
+        "coverage": 0.5,
+        "correct": 4,
+        "accuracy": 0.5,
+        "selective_risk": 0.0,
+        "actions": {
+          "ANSWER": 4,
+          "ABSTAIN": 4
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 0,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "no_revision_direct": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "unconditional_revision": {
+        "mean_utility": -0.6304575763750001,
+        "coverage": 1.0,
+        "correct": 2,
+        "accuracy": 0.25,
+        "selective_risk": 0.75,
+        "actions": {
+          "REVISE": 8
+        },
+        "introduced": 4,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 6,
+        "retrieval_misses": 0,
+        "optional_tokens": 774,
+        "optional_seconds_batch_amortized": 1.2521222
+      },
+      "confidence_gated_revision": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "evidence_gated_revision": {
+        "mean_utility": -0.06527850556250009,
+        "coverage": 1.0,
+        "correct": 4,
+        "accuracy": 0.5,
+        "selective_risk": 0.5,
+        "actions": {
+          "ANSWER": 4,
+          "REVISE": 4
+        },
+        "introduced": 2,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 2,
+        "retrieval_misses": 0,
+        "optional_tokens": 384,
+        "optional_seconds_batch_amortized": 0.7656089
+      },
+      "action_value": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "removed_refit": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "constant_signal": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "inverted_signal": {
+        "mean_utility": 0.5,
+        "coverage": 1.0,
+        "correct": 6,
+        "accuracy": 0.75,
+        "selective_risk": 0.25,
+        "actions": {
+          "ANSWER": 8
+        },
+        "introduced": 0,
+        "corrected": 0,
+        "unchanged_incorrect": 2,
+        "unnecessary_revision": 0,
+        "retrieval_misses": 0,
+        "optional_tokens": 0,
+        "optional_seconds_batch_amortized": 0.0
+      },
+      "verifier_only_visible_label": {
+        "correct": 6,
+        "coverage": 1.0,
+        "selective_risk": 0.25,
+        "mean_utility": 0.5
+      },
+      "shuffled_mean_utility": 0.5
+    }
+  },
+  "stage": "constructed trajectory development replay",
+  "test_opened": false,
+  "model_revision": "sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+  "outcomes_sha256": "2b4524a2348d8f58ab55abda7390c52c7f17499704c0726fc9110cb6a79570d5",
+  "evaluation_sha256": "01bf17744417cc67341464d809ec04378c42763aef2f83876a7554fdfebc3a79",
+  "controller_sha256": "e040f6d1a66900223ab80fef1005f0feaf3c0d765f15326aa611aed281faa589",
+  "development_signal_diagnostics": {
+    "confidence_direct_correct": {
+      "events": 6,
+      "auroc": 0.16666666666666666
+    },
+    "confidence_retrieve_corrects": {
+      "events": 0,
+      "auroc": null
+    },
+    "confidence_revise_corrects": {
+      "events": 0,
+      "auroc": null
+    }
+  },
+  "development_evidence_modes": {}
+}

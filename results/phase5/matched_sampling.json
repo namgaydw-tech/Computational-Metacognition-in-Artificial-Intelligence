@@ -1,0 +1,18 @@
+{
+  "run_id": "phase5-call-matched-categorical-sampling-development",
+  "stage": "development diagnostic",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "seed": 20261216,
+  "temperature": 0.7,
+  "schedule_sha256": "8bd91c0ab19acec5958772020f70a28bb0645c2ced30b962553f8ff01140d4b3",
+  "development": 24,
+  "test_opened": false,
+  "extra_calls": 30,
+  "correct": 14,
+  "coverage": 1.0,
+  "selective_risk": 0.41666666666666663,
+  "mean_utility": 0.15407387058333305,
+  "optional_input_tokens": 2918,
+  "optional_batch_amortized_seconds": 2.085421200001292,
+  "integrated_scheduled_optional_tokens": 3611
+}

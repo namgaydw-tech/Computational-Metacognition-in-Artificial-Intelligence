@@ -1,0 +1,63 @@
+{
+  "run_id": "phase5-data-audit",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "seed": 20261216,
+  "cases": 432,
+  "splits": {
+    "train": 144,
+    "calibration": 144,
+    "development": 144
+  },
+  "sources": {
+    "ProofWriter-V2020.12.3": 360,
+    "synthetic-v2": 72
+  },
+  "test_opened": false,
+  "inference_packet_sha256": "85fe03706bbf4d44e16b9237b404ec9bc2df312b60eeecfb12cc05cd0cf4d4ff",
+  "gold_sha256": "1a767c89461e7333dc8926cd11e0b9026770b49664758248fd1563492c8deffb",
+  "evidence_verification_sha256": "ef17edee7389539898f760434ee8eacbe98a6d1f6522c5bd359b57e8c19aa4ed",
+  "verifier_disagreements": 0,
+  "confident_errors_train": 17,
+  "outputs": {
+    "FT01-V2_train.jsonl": {
+      "n": 306,
+      "labels": {
+        "True": 102,
+        "False": 102,
+        "Unknown": 102
+      },
+      "sha256": "d60908ba0c94cf270fbad4a362e37399251f920baa4feac9c689b6be2a14507d"
+    },
+    "FT01-V2_development.jsonl": {
+      "n": 144,
+      "labels": {
+        "False": 48,
+        "True": 48,
+        "Unknown": 48
+      },
+      "sha256": "00635559e4f9cd420042cec73d3766a1529f9596e466374e994805b98013e5d8"
+    },
+    "FT02-V2_train.jsonl": {
+      "n": 158,
+      "labels": {
+        "Incorrect; Sufficient; False": 38,
+        "Incorrect; Insufficient; Unknown": 41,
+        "Correct; Sufficient; True": 61,
+        "Correct; Insufficient; Unknown": 7,
+        "Correct; Sufficient; False": 11
+      },
+      "sha256": "1b38708483fe7a62235bd1028ad86000b9e39d52cbcd63611b3ffc19b6dbe416"
+    },
+    "FT02-V2_development.jsonl": {
+      "n": 144,
+      "labels": {
+        "Correct; Sufficient; True": 48,
+        "Incorrect; Sufficient; False": 37,
+        "Incorrect; Insufficient; Unknown": 45,
+        "Correct; Insufficient; Unknown": 3,
+        "Correct; Sufficient; False": 11
+      },
+      "sha256": "d415732b9d60063dd41078976adf1fd1dfd0a7fa33f22a0700ae24087034a031"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+# Confirmatory evaluation readiness
+
+**Decision · Defer confirmatory execution.** Phase V completed its recovery and a set of development experiments. The hold remains in effect until the experimental contract is frozen and explicit authorization is provided. Development findings may be adverse or null. Readiness depends on the quality of the test design.
+
+| Gate | State and remaining work |
+| --- | --- |
+| Data integrity | The 432 exact-source development-stage predictions passed theory and prompt checks. ProofWriter is represented across five release depth strata. Synthetic candidate theories share an inherited grammar. Independently freeze a template-level sampling and contamination audit for the final benchmark without inspecting sealed outcomes. |
+| Artifact integrity | Exact Qwen and all five saved LoRA adapters passed hash and reload checks. Archive tokenizer and software versions and record hashes of the final inference image, inherited controller state and normalizers. Specify planned random seeds. |
+| Prompts and probability scoring | Phase V recorded constrained first-token, free generation and three-field review. Freeze chat formatting, class token IDs, sequence length and truncation, parse rules, calibration cohorts and target event definitions. Preselect whether accuracy on reasoned conclusions or proof validity is the claimed construct. |
+| Regulation and budgets | Freeze retrieval and revision prompts, corpus hashes, observation timing, action penalties, thresholds and default budgets. The new sampling diagnostic matches E10's extra model calls per theory. It uses different prompt lengths and retains a different decoding protocol from the original E03. The confirmatory comparison needs matching token budgets and a common latency protocol. |
+| Intervention validity | Repeat intact, removed, shuffled, constant and perturbed monitoring on cases with imperfect verifier signals and where retrieval succeeds, fails or misleads. Use the same outcome and evidence per intervention. Establish a slice where internal and external reliability signals vary independently. |
+| Adequacy and reproducibility | Run a larger development trajectory cohort with new structural templates, new answer and review training seeds, and log the individual training seed, initial state hash, selection and processed-token budget. The current trajectory replay has four held-out templates and only one revision correction. Distinguish sampling uncertainty across theories from training uncertainty across seeds. |
+
+## Statistical contract to freeze
+
+Primary reasoning contrasts should pair constrained label accuracy on identical cases. The monitor contrasts should use paired Brier and AUROC, with calibration fit on independent calibration theories. The regulation contrasts should use paired terminal utility under the primary predeclared reward and cost, followed by risk at fixed coverage and cost. Group by the largest shared theory or template and pair outcomes across all variants. Use clustered resampling for uncertainty, with a stratified template randomization or a suitable exact paired analysis when there are too few clusters. Choose one primary outcome per claim, predetermined multiplicity handling, a minimum useful effect for each primary contrast and a sample size justified by prospective simulations across template-level variance and rare intervention events.
+
+Resolve eligibility and recomputation rules, freeze manifests by hash and pin evaluators before seeking access. The full test run should be a one-pass execution under the frozen contract. Report deviations and negative findings with the same visibility as positive findings.

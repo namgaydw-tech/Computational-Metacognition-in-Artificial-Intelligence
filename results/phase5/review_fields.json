@@ -1,0 +1,42 @@
+{
+  "run_id": "phase5-e09-free-generation-review-fields",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "development_classes": {
+    "True": 12,
+    "False": 12,
+    "Unknown": 12
+  },
+  "test_opened": false,
+  "variants": {
+    "FT00": {
+      "unparsed": 36,
+      "correctness_field_correct": 0,
+      "sufficiency_field_correct": 0,
+      "label_field_correct": 0,
+      "initially_incorrect_corrected": 0,
+      "n": 36,
+      "initially_incorrect": 22,
+      "seconds": 14.324755499997991
+    },
+    "FT02-V2": {
+      "unparsed": 0,
+      "correctness_field_correct": 24,
+      "sufficiency_field_correct": 18,
+      "label_field_correct": 16,
+      "initially_incorrect_corrected": 11,
+      "n": 36,
+      "initially_incorrect": 22,
+      "seconds": 6.856760999999096
+    },
+    "FT03": {
+      "unparsed": 0,
+      "correctness_field_correct": 25,
+      "sufficiency_field_correct": 21,
+      "label_field_correct": 17,
+      "initially_incorrect_corrected": 8,
+      "n": 36,
+      "initially_incorrect": 22,
+      "seconds": 6.709881900002074
+    }
+  }
+}

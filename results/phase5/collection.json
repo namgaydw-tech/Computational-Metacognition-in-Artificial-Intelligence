@@ -1,0 +1,16 @@
+{
+  "run_id": "phase5-exact-nf4",
+  "git_commit": "fd35e348d2d635076f4a7aab67f3048419d29682",
+  "n": 432,
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "checkpoint_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "packet_sha256": "78a85a47d672b80f4fd9808450162c62c437f2f56389ebf1505eda0d7e6cc188",
+  "candidates_sha256": "abd80f6a10d6be39c5dfa2906915a30047b0d93bdff4010d54b8a394baf8f73c",
+  "prompt_protocol": "single canonical first token per class",
+  "seed": 20261216,
+  "batch_size": 8,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "seconds": 23.86220090000006,
+  "allocated_peak_bytes": 1390290944,
+  "agreement": "two categorical draws from the same three canonical logits at temperature 0.7"
+}

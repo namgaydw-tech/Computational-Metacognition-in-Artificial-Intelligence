@@ -1,5 +1,9 @@
 # Persistent research progress tracker
 
+## Phase V recovery
+
+Recovered 432 frozen exact-source NF4 candidates and verified the Phase IV reproduction. FT01-V2, FT02-V2 and FT03 completed 24 optimizer steps each. MC01–MC06 used audited, separate inference and evidence-verification streams. The action-value and integrated controllers were evaluated on real held-out trajectories, with retrieval-first achieving the strongest utility in the new pilot. The confirmatory partition is sealed. See the [execution state](phase5_execution_state.md), [development evidence](phase5_development_results.md), [readiness assessment](phase5_confirmatory_readiness.md) and [supervisor briefing](../../reports/phase5_supervisor_briefing_2026-12-18.md).
+
 ## Phase IV
 
 The exact official Qwen checkpoint passed size and SHA-256 verification. CUDA FP16 and bitsandbytes NF4 checks reproduced. Phase IV also completed a 108-case verifier-independent Q4_K_M cohort, a matched revision-call replay and a constructed retrieval study. See the [Phase IV supervisor report](../../reports/phase4_execution.md) for training status and empirical limitations. The final confirmatory split stays sealed.
