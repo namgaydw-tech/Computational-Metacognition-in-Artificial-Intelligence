@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import math
 from collections import Counter
 from pathlib import Path
 
@@ -12,7 +13,7 @@ from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_s
 
 from evaluation import expected_calibration_error
 from scripts.audit_phase3_candidates import keyed
-from scripts.collect_phase4 import PRIOR
+from scripts.collect_phase4 import PRIOR, ROOT, sample, sha
 from scripts.run_ollama_real_pilot import LABELS, MODEL_BLOB
 from scripts.train_phase3_monitors import INTERNAL, matrix
 
@@ -77,10 +78,35 @@ def monitor_transfer(rows, targets):
     return report
 
 
+def verify_completed_cohort(directory, fresh, targets, old_rows):
+    manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8"))
+    planned = sample(ROOT, old_rows, manifest["per_cell"])
+    if sha(" ".join(case["example_id"] for case, *_ in planned)) != manifest["selection_sha256"]:
+        raise ValueError("Candidate selection does not reproduce")
+    planned_by_id = {case["example_id"]: (case, gold) for case, gold, *_ in planned}
+    if set(fresh) != set(planned_by_id) or set(fresh) != set(targets):
+        raise ValueError("Finish the planned cohort before refitting the monitors")
+    for key, row in fresh.items():
+        case, gold = planned_by_id[key]
+        if any(row[field] != value for field, value in case.items()) or targets[key]["gold"] != gold:
+            raise ValueError(f"Unexpected candidate or target {key}")
+        prompt = ("Answer with exactly one word: True, False, or Unknown.\n"
+                  f"Evidence: {case['evidence']}\nQuestion: {case['question']}")
+        if sha(prompt) != row["prompt_sha256"]:
+            raise ValueError(f"Unexpected inference prompt {key}")
+        raw = {label: math.exp(row["label_log_probabilities"][label]) for label in LABELS}
+        total = sum(raw.values())
+        if any(not math.isclose(raw[label], row["raw_label_probabilities"][label])
+               or not math.isclose(raw[label] / total, row["normalized_label_probabilities"][label])
+               for label in LABELS):
+            raise ValueError(f"Unexpected label normalization {key}")
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--fresh", type=Path, default=Path("results/runs/phase4_cohort"))
     parser.add_argument("--output", type=Path, default=Path("results/phase4"))
+    parser.add_argument("--feature-output", type=Path)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
     inference = keyed(PHASE3 / "inference.jsonl")
@@ -164,13 +190,14 @@ def main():
         fresh = keyed(args.fresh / "inference.jsonl")
         fresh_targets = keyed(args.fresh / "labels.jsonl")
         holdout = [row for row in fresh.values() if row["split"] == "development"]
-        prior = {row["theory_id"] for path in PRIOR for row in keyed(path).values()}
+        old_rows = [row for path in PRIOR for row in keyed(path).values()]
+        prior = {row["theory_id"] for row in old_rows}
         if len({row["theory_id"] for row in fresh.values()}) != len(fresh) or any(
             row["theory_id"] in prior or row["split"] == "test" or row["revision"] != MODEL_BLOB
             for row in fresh.values()
         ):
             raise ValueError("Fresh cohort contains overlapping or repeated theories")
-        pilot_features(list(fresh.values()), fresh_targets)
+        checked_features = pilot_features(list(fresh.values()), fresh_targets)
         report["fresh"] = {
             "completed": len(fresh), "labeled": len(fresh_targets),
             "splits": dict(Counter(row["split"] for row in fresh.values())),
@@ -184,6 +211,14 @@ def main():
                        for name in ("inference.jsonl", "labels.jsonl", "manifest.json")},
             "transfer": monitor_transfer(holdout, fresh_targets) if holdout else None,
         }
+        if args.feature_output:
+            verify_completed_cohort(args.fresh, fresh, fresh_targets, old_rows)
+            report["fresh"]["complete_audit_passed"] = True
+            args.feature_output.parent.mkdir(parents=True, exist_ok=True)
+            with args.feature_output.open("w", encoding="utf-8") as output:
+                for row, features in zip(fresh.values(), checked_features):
+                    identifiers = {key: row[key] for key in ("example_id", "theory_id", "source", "split")}
+                    output.write(json.dumps({**identifiers, **features}, sort_keys=True) + "\n")
     (args.output / "analysis.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
     print(json.dumps(report, indent=2))
 

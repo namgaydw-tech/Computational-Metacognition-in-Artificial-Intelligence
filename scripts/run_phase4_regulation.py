@@ -117,12 +117,19 @@ def evaluate(rows, evaluation, output):
         for policy, action in actions(row).items():
             decisions.setdefault(policy, []).append((key, row, action))
     metrics = {}
+    common = set.intersection(*[
+        {key for key, _, action in items if action in fields} for items in decisions.values()
+    ])
     for policy, items in decisions.items():
         covered = [(key, row, action) for key, row, action in items if action in fields]
         correct = sum(row[fields[action]] == gold[key] for key, row, action in covered)
         metrics[policy] = {
             "coverage": len(covered) / len(items), "correct": correct,
             "accuracy_given_answer": correct / len(covered) if covered else None,
+            "accuracy_on_shared_answers": (
+                sum(row[fields[action]] == gold[key] for key, row, action in covered if key in common)
+                / len(common) if common else None
+            ),
             "actions": dict(Counter(action for _, _, action in items)),
             "retrieval_hits": sum(action == "RETRIEVE" and row["retrieval_hit"] for _, row, action in items),
             "introduced_errors": sum(row["direct"] == gold[key] != row[fields[action]]
@@ -141,6 +148,7 @@ def evaluate(rows, evaluation, output):
     (output / "evaluation.json").write_text(json.dumps(gold, indent=2), encoding="utf-8")
     return {"run_id": "phase4-real-trajectory-pilot", "stage": "development_pilot",
             "model_revision": MODEL_BLOB, "seed": SEED, "train": len(train), "development": len(dev),
+            "shared_answer_cases": len(common),
             "loss_costs": costs, "max_optional_actions": 1, "metrics": metrics,
             "controller_sha256": hashlib.sha256(checkpoint.read_bytes()).hexdigest()}
 

@@ -1,5 +1,6 @@
 """Paired E09 development evaluation using the exact revision loaded in NF4."""
 import argparse
+import gc
 import json
 import re
 import time
@@ -35,16 +36,27 @@ def main():
     if root_hash != SHA256:
         raise ValueError("Unexpected base checkpoint hash")
     dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
-    model = AutoModelForCausalLM.from_pretrained(args.model, device_map={"": 0},
-        quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
-            bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=dtype)).eval()
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     tasks = {task: read(args.data / f"{task}_development.jsonl")[:args.limit]
              for task in ("FT01", "FT02")}
     traces = []
     device = torch.device("cuda")
-    for name in ("FT00", "FT01", "FT02"):
-        if name == "FT01":
+    variants = ("FT00_bf16", "FT00", "FT01", "FT02")
+    for name in variants:
+        if name == "FT00_bf16":
+            model = AutoModelForCausalLM.from_pretrained(
+                args.model, device_map={"": 0}, dtype=torch.bfloat16,
+            ).eval()
+        elif name == "FT00":
+            del model
+            gc.collect()
+            torch.cuda.empty_cache()
+            model = AutoModelForCausalLM.from_pretrained(
+                args.model, device_map={"": 0},
+                quantization_config=BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                    bnb_4bit_use_double_quant=True, bnb_4bit_compute_dtype=dtype),
+            ).eval()
+        elif name == "FT01":
             model = PeftModel.from_pretrained(model, args.adapters / name, adapter_name=name).eval()
         elif name == "FT02":
             model.load_adapter(args.adapters / name, adapter_name=name)
@@ -71,7 +83,7 @@ def main():
                                "input_tokens": input_tokens, "output_tokens": len(new_tokens),
                                "latency_seconds": time.perf_counter() - started})
     metrics = {}
-    for name in ("FT00", "FT01", "FT02"):
+    for name in variants:
         metrics[name] = {}
         for task, cases in tasks.items():
             selected = [row for row in traces if row["variant"] == name and row["task"] == task]
@@ -86,7 +98,8 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "inference.json").write_text(json.dumps(traces, indent=2), encoding="utf-8")
     (args.out / "metrics.json").write_text(json.dumps({"run_id": "phase4-e09-development",
-        "base_revision": REVISION, "base_sha256": root_hash, "quantization": "NF4 for all arms",
+        "base_revision": REVISION, "base_sha256": root_hash,
+        "quantization": "NF4 in the matched adapter comparison, separate unquantized BF16 arm",
         "test_opened": False, "metrics": metrics}, indent=2), encoding="utf-8")
     print(json.dumps(metrics, indent=2))
 
