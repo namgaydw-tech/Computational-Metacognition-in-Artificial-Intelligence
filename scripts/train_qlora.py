@@ -5,7 +5,15 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
+import subprocess
+import time
 from pathlib import Path
+
+
+def file_hash(path: Path) -> str:
+    with path.open("rb") as data:
+        return hashlib.file_digest(data, "sha256").hexdigest()
 
 
 def main() -> None:
@@ -17,13 +25,15 @@ def main() -> None:
     parser.add_argument("--revision", default="main")
     parser.add_argument("--max-steps", type=int, default=-1)
     parser.add_argument("--max-length", type=int, default=512)
+    parser.add_argument("--accumulation", type=int, default=16)
+    parser.add_argument("--max-eval-examples", type=int, default=0)
     parser.add_argument("--epochs", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=20261208)
     args = parser.parse_args()
 
     import torch
     from datasets import load_dataset
-    from peft import LoraConfig, prepare_model_for_kbit_training
+    from peft import LoraConfig, PeftModel, get_peft_model, prepare_model_for_kbit_training
     from transformers import (
         AutoModelForCausalLM,
         AutoTokenizer,
@@ -35,6 +45,10 @@ def main() -> None:
 
     if not torch.cuda.is_available():
         raise RuntimeError("QLoRA pilot requires CUDA; CPU execution is intentionally refused")
+    free_before, total_memory = torch.cuda.mem_get_info()
+    torch.cuda.reset_peak_memory_stats()
+    started = time.perf_counter()
+    amp_dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
     tokenizer = AutoTokenizer.from_pretrained(args.model, revision=args.revision)
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
@@ -42,19 +56,20 @@ def main() -> None:
         load_in_4bit=True,
         bnb_4bit_quant_type="nf4",
         bnb_4bit_use_double_quant=True,
-        bnb_4bit_compute_dtype=torch.float16,
+        bnb_4bit_compute_dtype=amp_dtype,
     )
     model = AutoModelForCausalLM.from_pretrained(
         args.model, revision=args.revision, quantization_config=quantization, device_map={"": 0}
     )
     model = prepare_model_for_kbit_training(model, use_gradient_checkpointing=True)
+    model.config.use_cache = False
     lora = LoraConfig(
         r=8, lora_alpha=16, lora_dropout=0.05, bias="none", task_type="CAUSAL_LM",
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
     )
-    from peft import get_peft_model
-
     model = get_peft_model(model, lora)
+    initial = {name: p.detach().cpu().clone() for name, p in model.named_parameters()
+               if p.requires_grad}
     dataset = load_dataset(
         "json", data_files={"train": str(args.train), "validation": str(args.validation)}
     )
@@ -71,30 +86,68 @@ def main() -> None:
         return {"input_ids": prefix + completion, "labels": [-100] * len(prefix) + completion}
 
     tokenized = dataset.map(tokenize, remove_columns=dataset["train"].column_names)
+    if args.max_eval_examples:
+        tokenized["validation"] = tokenized["validation"].select(
+            range(min(args.max_eval_examples, len(tokenized["validation"])))
+        )
+    # Retain only prompt tokens to compare the two separately instantiated adapters.
+    probe = tokenized["validation"][0]
+    prompt_ids = torch.tensor([[token for token, label in zip(probe["input_ids"], probe["labels"])
+                                if label == -100]], device="cuda")
     training_args = TrainingArguments(
         output_dir=str(args.output), num_train_epochs=args.epochs, max_steps=args.max_steps,
         per_device_train_batch_size=1, per_device_eval_batch_size=1,
-        gradient_accumulation_steps=16, learning_rate=2e-4, fp16=True,
+        gradient_accumulation_steps=args.accumulation, learning_rate=2e-4,
+        bf16=amp_dtype == torch.bfloat16, fp16=amp_dtype == torch.float16,
         gradient_checkpointing=True, logging_steps=1, eval_strategy="epoch",
-        save_strategy="epoch", report_to="none", seed=args.seed,
+        save_strategy="epoch", report_to="none", seed=args.seed, include_num_input_tokens_seen=True,
     )
     trainer = Trainer(
         model=model, args=training_args, train_dataset=tokenized["train"],
         eval_dataset=tokenized["validation"],
         data_collator=DataCollatorForSeq2Seq(tokenizer, padding=True),
     )
-    torch.cuda.reset_peak_memory_stats()
     train_result = trainer.train()
     validation = trainer.evaluate()
+    if not math.isfinite(validation["eval_loss"]) or not math.isfinite(train_result.training_loss):
+        raise RuntimeError("Non-finite training or validation loss")
+    changed = [name for name, p in model.named_parameters() if name in initial
+               and not torch.equal(p.detach().cpu(), initial[name])]
+    if not changed:
+        raise RuntimeError("No trainable parameter changed")
+    model.eval()
+    with torch.inference_mode():
+        probe_before_save = model(prompt_ids).logits[0, -1].float().cpu()
     peak = torch.cuda.max_memory_allocated()
     trainer.save_model()
+    adapter_weights = args.output / "adapter_model.safetensors"
+    base = model.unload()
+    reloaded = PeftModel.from_pretrained(base, args.output).eval()
+    with torch.inference_mode():
+        probe_after_reload = reloaded(prompt_ids).logits[0, -1].float().cpu()
+    torch.testing.assert_close(probe_before_save, probe_after_reload, rtol=1e-4, atol=1e-4)
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "run_summary.json").write_text(
-        json.dumps({"stage": "qlora_training_pilot", "model": args.model, "revision": args.revision,
+        json.dumps({"stage": "qlora_training_pilot", "run_id": args.output.name,
+                    "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                    "model": args.model, "revision": args.revision,
                     "seed": args.seed, "metrics": train_result.metrics, "validation": validation,
                     "peak_allocated_bytes": peak, "max_length": args.max_length,
-                    "effective_batch_size": 16, "quantization": "NF4 double quantization",
-                    "trainable_parameters": sum(p.numel() for p in model.parameters() if p.requires_grad),
+                    "peak_reserved_bytes": torch.cuda.max_memory_reserved(),
+                    "free_before_bytes": free_before, "total_gpu_bytes": total_memory,
+                    "gpu": torch.cuda.get_device_name(), "torch": torch.__version__,
+                    "elapsed_seconds": time.perf_counter() - started,
+                    "effective_batch_size": args.accumulation, "quantization": "NF4 double quantization",
+                    "compute_dtype": str(amp_dtype), "optimizer": str(training_args.optim),
+                    "lora": {"rank": 8, "alpha": 16, "dropout": 0.05,
+                             "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj"]},
+                    "trainable_parameters": sum(p.numel() for p in initial.values()),
+                    "updated_parameter_tensors": len(changed),
+                    "processed_input_tokens": trainer.state.num_input_tokens_seen,
+                    "adapter_sha256": file_hash(adapter_weights),
+                    "base_sha256": file_hash(Path(args.model) / "model.safetensors")
+                    if (Path(args.model) / "model.safetensors").is_file() else None,
+                    "reloaded_probe": {"token_id": int(probe_after_reload.argmax()), "logits_match": True},
                     "train_sha256": hashlib.sha256(args.train.read_bytes()).hexdigest(),
                     "validation_sha256": hashlib.sha256(args.validation.read_bytes()).hexdigest(),
                     "history": trainer.state.log_history}, indent=2), encoding="utf-8"

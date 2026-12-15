@@ -1,5 +1,13 @@
 # Mathematical formulation draft
 
+## Phase IV estimands and adapter objectives
+
+For a fixed evidence and candidate state, compare two policies by evaluating actual branch outcomes with identical resource limits. If S is a monitor score, rank by S, a constant, a permutation of S or 1−S, holding the first-order outputs fixed. With k answers selected from n cases, coverage is k/n and selective risk is the fraction of selected answers that are incorrect. A separate intervention grants revision to the k lowest scores and retains the direct output elsewhere. The first estimates usefulness for selection at fixed coverage and the second estimates usefulness for allocating a fixed number of revision calls. Token budgets can still differ.
+
+For the constructed trajectories, action utility uses the observed terminal label paired with a complete-environment logical target. Loss equals unit misclassification loss plus the action cost. Abstention has its own loss. The policy sees confidence, observable evidence availability and the verifier summary before acting. Outcome targets and evidence obtained after retrieval enter evaluation and training supervision only.
+
+For QLoRA, each selected attention projection uses the frozen NF4 base weight Wq and a trainable update (alpha/r)BA. In this pilot r=8 and alpha=16 for query, key, value and output projections. The supervised objective is mean token cross-entropy over response tokens only. FT01 answers a claim from evidence. FT02 judges a displayed candidate, assesses sufficiency and gives a revised label. FT02 includes correctness outcomes derived from actual Qwen candidates. E09 uses a frozen NF4 arm from the exact checkpoint to hold the loading configuration fixed across adapters.
+
 ## Phase III information and policy estimands
 
 Let I contain the probability assigned to the emitted candidate, top-two margin, entropy and sampled agreement. Let V contain verifier agreement and conflict. MC03 and MC04 estimate correctness from I, MC05 from V, and MC06 from both. The confidence feature uses the probability of the emitted label, with zero assigned to an unparsed outcome. The audit checks for disagreements between that label and the canonical-label argmax. Gold-derived completeness and proof depth are excluded from all fitted features.
