@@ -1,0 +1,133 @@
+{
+  "stage": "qlora_training_pilot",
+  "run_id": "FT02",
+  "git_commit": "a08c66cc50cb70ae86cfbc8eb4eb274da8288430",
+  "model": "data/cache/models/Qwen2.5-1.5B-Instruct",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "seed": 20261208,
+  "metrics": {
+    "train_runtime": 16.5918,
+    "train_samples_per_second": 0.964,
+    "train_steps_per_second": 0.241,
+    "total_flos": 24987749667840.0,
+    "train_loss": 1.553995281457901,
+    "epoch": 0.0898876404494382,
+    "num_input_tokens_seen": 3173
+  },
+  "validation": {
+    "eval_loss": 0.742474377155304,
+    "eval_runtime": 2.8881,
+    "eval_samples_per_second": 4.155,
+    "eval_steps_per_second": 4.155,
+    "epoch": 0.0898876404494382,
+    "num_input_tokens_seen": 3173
+  },
+  "peak_allocated_bytes": 2694619648,
+  "max_length": 640,
+  "peak_reserved_bytes": 3051356160,
+  "free_before_bytes": 5326766080,
+  "total_gpu_bytes": 6438780928,
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "torch": "2.14.1+cu130",
+  "elapsed_seconds": 31.96012569999948,
+  "effective_batch_size": 4,
+  "quantization": "NF4 double quantization",
+  "compute_dtype": "torch.bfloat16",
+  "optimizer": "OptimizerNames.ADAMW_TORCH_FUSED",
+  "lora": {
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj"
+    ]
+  },
+  "trainable_parameters": 2179072,
+  "updated_parameter_tensors": 224,
+  "processed_input_tokens": 3173,
+  "adapter_sha256": "8cdca71be88b8365b8cb2f980bb8bac2ffac771f658e41257e094527a7ca4996",
+  "base_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "reloaded_probe": {
+    "token_id": 40468,
+    "before_token_id": 40468,
+    "exact_adapter_tensor_match": true,
+    "max_absolute_logit_difference": 0.0,
+    "absolute_tolerance": 0.005,
+    "relative_tolerance": 0.01
+  },
+  "train_sha256": "88157fe3cd88018106d946a54309777319ae2490f05ec0d3e1c13671ceda4a03",
+  "validation_sha256": "7a2049bdf6928bb5bfdbcaecc4958f3def2af90c58acf03e15a6780c8cfbaf43",
+  "history": [
+    {
+      "loss": 2.0273,
+      "grad_norm": 9.60437297821045,
+      "learning_rate": 0.0002,
+      "epoch": 0.02247191011235955,
+      "num_input_tokens_seen": 893,
+      "train_runtime": 4.1887,
+      "train_tokens_per_second": 213.191,
+      "step": 1
+    },
+    {
+      "loss": 1.9987,
+      "grad_norm": 9.878965377807617,
+      "learning_rate": 0.00015000000000000001,
+      "epoch": 0.0449438202247191,
+      "num_input_tokens_seen": 1643,
+      "train_runtime": 7.1633,
+      "train_tokens_per_second": 229.364,
+      "step": 2
+    },
+    {
+      "loss": 1.2663,
+      "grad_norm": 6.9976630210876465,
+      "learning_rate": 0.0001,
+      "epoch": 0.06741573033707865,
+      "num_input_tokens_seen": 2302,
+      "train_runtime": 10.0397,
+      "train_tokens_per_second": 229.289,
+      "step": 3
+    },
+    {
+      "loss": 0.9236,
+      "grad_norm": 5.214975833892822,
+      "learning_rate": 5e-05,
+      "epoch": 0.0898876404494382,
+      "num_input_tokens_seen": 3173,
+      "train_runtime": 13.0076,
+      "train_tokens_per_second": 243.935,
+      "step": 4
+    },
+    {
+      "eval_loss": 0.742474377155304,
+      "eval_runtime": 2.9762,
+      "eval_samples_per_second": 4.032,
+      "eval_steps_per_second": 4.032,
+      "epoch": 0.0898876404494382,
+      "num_input_tokens_seen": 3173,
+      "step": 4
+    },
+    {
+      "train_runtime": 16.5918,
+      "train_samples_per_second": 0.964,
+      "train_steps_per_second": 0.241,
+      "total_flos": 24987749667840.0,
+      "train_loss": 1.553995281457901,
+      "epoch": 0.0898876404494382,
+      "num_input_tokens_seen": 3173,
+      "step": 4
+    },
+    {
+      "eval_loss": 0.742474377155304,
+      "eval_runtime": 2.8881,
+      "eval_samples_per_second": 4.155,
+      "eval_steps_per_second": 4.155,
+      "epoch": 0.0898876404494382,
+      "num_input_tokens_seen": 3173,
+      "step": 4
+    }
+  ]
+}

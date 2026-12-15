@@ -1,0 +1,83 @@
+{
+  "run_id": "phase4-real-trajectory-pilot",
+  "stage": "development_pilot",
+  "model_revision": "sha256-183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+  "seed": 20261215,
+  "train": 16,
+  "development": 8,
+  "shared_answer_cases": 3,
+  "loss_costs": {
+    "ANSWER": 0.0,
+    "RETRIEVE": 0.08,
+    "REVISE": 0.12,
+    "ABSTAIN": 0.3
+  },
+  "max_optional_actions": 1,
+  "metrics": {
+    "fixed": {
+      "coverage": 0.5,
+      "correct": 2,
+      "accuracy_given_answer": 0.5,
+      "accuracy_on_shared_answers": 0.3333333333333333,
+      "actions": {
+        "ABSTAIN": 4,
+        "RETRIEVE": 4
+      },
+      "retrieval_hits": 2,
+      "introduced_errors": 0,
+      "corrected_errors": 0,
+      "abstained_despite_correct_direct": 4,
+      "tokens": 882,
+      "mean_loss": 0.44000000000000006
+    },
+    "phase3_learned": {
+      "coverage": 0.5,
+      "correct": 2,
+      "accuracy_given_answer": 0.5,
+      "accuracy_on_shared_answers": 0.3333333333333333,
+      "actions": {
+        "ABSTAIN": 4,
+        "RETRIEVE": 4
+      },
+      "retrieval_hits": 2,
+      "introduced_errors": 0,
+      "corrected_errors": 0,
+      "abstained_despite_correct_direct": 4,
+      "tokens": 882,
+      "mean_loss": 0.44000000000000006
+    },
+    "retrieval_first": {
+      "coverage": 1.0,
+      "correct": 6,
+      "accuracy_given_answer": 0.75,
+      "accuracy_on_shared_answers": 0.3333333333333333,
+      "actions": {
+        "ANSWER": 4,
+        "RETRIEVE": 4
+      },
+      "retrieval_hits": 2,
+      "introduced_errors": 0,
+      "corrected_errors": 0,
+      "abstained_despite_correct_direct": 0,
+      "tokens": 882,
+      "mean_loss": 0.29000000000000004
+    },
+    "trajectory_trained": {
+      "coverage": 0.875,
+      "correct": 5,
+      "accuracy_given_answer": 0.7142857142857143,
+      "accuracy_on_shared_answers": 0.3333333333333333,
+      "actions": {
+        "ANSWER": 7,
+        "ABSTAIN": 1
+      },
+      "retrieval_hits": 0,
+      "introduced_errors": 0,
+      "corrected_errors": 0,
+      "abstained_despite_correct_direct": 1,
+      "tokens": 694,
+      "mean_loss": 0.2875
+    }
+  },
+  "controller_sha256": "d8d166c01ee548ee4d61529c979c3cbec554a18600155aeeeb77769eadb18064"
+}

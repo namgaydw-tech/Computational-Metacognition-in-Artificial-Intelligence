@@ -1,0 +1,197 @@
+{
+  "run_id": "phase4-phase3-development-replay",
+  "seed": 20261215,
+  "n": 36,
+  "theories": 8,
+  "fixed_coverage_cases": 18,
+  "fixed_revision_calls": 18,
+  "comparisons": {
+    "internal": {
+      "selective_error": 0.2222222222222222,
+      "accuracy_with_revision": 0.5277777777777778,
+      "corrected": 0,
+      "introduced": 3,
+      "revision_tokens": 3256
+    },
+    "confidence": {
+      "selective_error": 0.2777777777777778,
+      "accuracy_with_revision": 0.5,
+      "corrected": 0,
+      "introduced": 4,
+      "revision_tokens": 3257
+    },
+    "removed": {
+      "selective_error": 0.4444444444444444,
+      "accuracy_with_revision": 0.5555555555555556,
+      "corrected": 1,
+      "introduced": 3,
+      "revision_tokens": 2851
+    },
+    "inverted": {
+      "selective_error": 0.5555555555555556,
+      "accuracy_with_revision": 0.5555555555555556,
+      "corrected": 1,
+      "introduced": 3,
+      "revision_tokens": 3661
+    },
+    "verifier_only": {
+      "selective_error": 0.0,
+      "accuracy_with_revision": 0.6388888888888888,
+      "corrected": 1,
+      "introduced": 0,
+      "revision_tokens": 3396
+    },
+    "shuffled": {
+      "selective_error": {
+        "mean": 0.38405555555555554,
+        "central_95_percent": [
+          0.2222222222222222,
+          0.5555555555555556
+        ]
+      },
+      "accuracy_with_revision": {
+        "mean": 0.5418055555555554,
+        "central_95_percent": [
+          0.4722222222222222,
+          0.6111111111111112
+        ]
+      },
+      "corrected": {
+        "mean": 0.483,
+        "central_95_percent": [
+          0.0,
+          1.0
+        ]
+      },
+      "introduced": {
+        "mean": 2.978,
+        "central_95_percent": [
+          1.0,
+          5.0
+        ]
+      },
+      "revision_tokens": {
+        "mean": 3453.059,
+        "central_95_percent": [
+          3142.925,
+          3757.05
+        ]
+      }
+    }
+  },
+  "paired_theory_bootstrap_internal_minus_confidence_error_ci95": [
+    -0.16666666666666663,
+    0.0
+  ],
+  "unconditional_revision": {
+    "introduced": 6,
+    "corrected": 1,
+    "unchanged_wrong": 11,
+    "unchanged_correct": 16,
+    "wrong_to_different_wrong": 2,
+    "lost_correct_unknown": 0
+  },
+  "internal_feature_correlations": {
+    "varying": [
+      "max_confidence",
+      "confidence_margin",
+      "predictive_entropy"
+    ],
+    "constant": [
+      "sample_agreement"
+    ],
+    "matrix": [
+      [
+        1.0,
+        0.9886425235696354,
+        -0.9557381505643665
+      ],
+      [
+        0.9886425235696354,
+        1.0,
+        -0.9331954907523685
+      ],
+      [
+        -0.9557381505643664,
+        -0.9331954907523685,
+        0.9999999999999998
+      ]
+    ]
+  },
+  "limitations": [
+    "Shared replay on previously inspected development outcomes",
+    "Verifier-selected Phase III cohort",
+    "Equal call counts, measured tokens differ",
+    "Missing rationale and post-revision confidence prevent coding those categories"
+  ],
+  "source_hashes": {
+    "inference.jsonl": "2e303ae0dbcd062becbc353929bb6cd425f8f1ad74d95b943190df455df68b68",
+    "evaluation_labels.jsonl": "bcdcab44fd02922ca8f904046d63cdd350d22c3247409d0a0d739615209bc755",
+    "critiques.jsonl": "afdb97b4889c8e2996cf70a677d34a8d507e63b46bdbdd50caa2eb5f731ad669"
+  },
+  "fresh": {
+    "completed": 108,
+    "labeled": 108,
+    "splits": {
+      "calibration": 36,
+      "train": 36,
+      "development": 36
+    },
+    "sources": {
+      "ProofWriter-V2020.12.3": 90,
+      "synthetic-v2": 18
+    },
+    "verifier_disagrees": 0,
+    "verifier_unavailable": 0,
+    "verifier_unknown": 36,
+    "completed_gold_counts": {
+      "True": 36,
+      "False": 36,
+      "Unknown": 36
+    },
+    "hashes": {
+      "inference.jsonl": "4aef400e54886228dee3f4c7e7e444989c8a6aa3544fa64e4f460edf0fb611d9",
+      "labels.jsonl": "16ffa0f3c1bfbf10ca4850ffd9b97ffce091282ca93a00f55e7740785967040b",
+      "manifest.json": "057c1f8feac1f846fb2031f259f493bb8d06caabd84c48a649a03d6493895c05"
+    },
+    "transfer": {
+      "MC01_confidence": {
+        "auroc": 0.8093645484949833,
+        "auprc": 0.9018690336599879,
+        "brier": 0.2554916295908757,
+        "ece_10": 0.2339161022673923
+      },
+      "MC02_calibrated_confidence": {
+        "auroc": 0.8093645484949833,
+        "auprc": 0.9018690336599879,
+        "brier": 0.22584537943403568,
+        "ece_10": 0.0005654298458923623
+      },
+      "MC03_logistic_internal": {
+        "auroc": 0.8093645484949833,
+        "auprc": 0.8992594879929388,
+        "brier": 0.18631980026894487,
+        "ece_10": 0.16640921030938374
+      },
+      "MC04_mlp_internal": {
+        "auroc": 0.7959866220735786,
+        "auprc": 0.8927475778212451,
+        "brier": 0.20592092668969883,
+        "ece_10": 0.18535352940875144
+      },
+      "MC05_verifier_only": {
+        "auroc": 1.0,
+        "auprc": 1.0,
+        "brier": 0.000748072403606065,
+        "ece_10": 0.027350820836568823
+      },
+      "MC06_combined": {
+        "auroc": 1.0,
+        "auprc": 0.9999999999999999,
+        "brier": 0.0008617287130551652,
+        "ece_10": 0.026032442157836455
+      }
+    },
+    "complete_audit_passed": true
+  }
+}

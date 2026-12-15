@@ -1,0 +1,52 @@
+{
+  "run_id": "phase4-ft-pilot-v1",
+  "files": {
+    "FT01_train.jsonl": {
+      "rows": 162,
+      "targets": {
+        "False": 54,
+        "Unknown": 54,
+        "True": 54
+      },
+      "sha256": "d175ab93bf496de0efe1e20bb72ef4ffcca9b2bfc9787b2a639ab29272ccb290"
+    },
+    "FT01_development.jsonl": {
+      "rows": 72,
+      "targets": {
+        "False": 24,
+        "True": 24,
+        "Unknown": 24
+      },
+      "sha256": "a111a90819de32c8f47832267e0612e6d402abf349f0d2baf7bc5b71a04e027f"
+    },
+    "FT02_train.jsonl": {
+      "rows": 178,
+      "targets": {
+        "Correct; Sufficient; False": 53,
+        "Incorrect; Insufficient; Unknown": 45,
+        "Incorrect; Sufficient; True": 19,
+        "Correct; Insufficient; Unknown": 9,
+        "Correct; Sufficient; True": 35,
+        "Incorrect; Sufficient; False": 1,
+        "ANSWER": 12,
+        "ABSTAIN": 4
+      },
+      "sha256": "88157fe3cd88018106d946a54309777319ae2490f05ec0d3e1c13671ceda4a03"
+    },
+    "FT02_development.jsonl": {
+      "rows": 72,
+      "targets": {
+        "Correct; Sufficient; False": 23,
+        "Incorrect; Sufficient; True": 8,
+        "Correct; Insufficient; Unknown": 6,
+        "Incorrect; Insufficient; Unknown": 18,
+        "Correct; Sufficient; True": 16,
+        "Incorrect; Sufficient; False": 1
+      },
+      "sha256": "7a2049bdf6928bb5bfdbcaecc4958f3def2af90c58acf03e15a6780c8cfbaf43"
+    }
+  },
+  "training_theories": 57,
+  "development_theories": 44,
+  "sealed_test_used": false
+}

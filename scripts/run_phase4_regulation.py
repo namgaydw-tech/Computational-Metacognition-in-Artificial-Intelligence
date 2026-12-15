@@ -9,33 +9,17 @@ import joblib
 import numpy as np
 from sklearn.tree import DecisionTreeClassifier
 
+from data.phase4_cases import inputs
 from retrieval import BM25Index, EvidenceDocument
 from scripts.audit_phase3_candidates import keyed
 from scripts.collect_phase3_candidates import append
 from scripts.run_ollama_real_pilot import MODEL_BLOB
 from scripts.run_phase3_regulation import reason
 from scripts.train_phase3_controller import ControlledState, masked_predictions, threshold_action
-from verification import ForwardChainer, Literal, Rule
+from verification import ForwardChainer, Rule
 
 ACTIONS = ("ANSWER", "RETRIEVE", "REVISE", "ABSTAIN")
 SEED = 20261215
-
-
-def inputs(index):
-    entity = f"Neril{index}"
-    base = Literal("dax", entity)
-    query = Literal("wug", entity)
-    mode = index % 4
-    prefix = f"If {entity} is dax, then {entity} is wug."
-    available = mode in (0, 1)
-    known = [base if mode == 0 else query.complement()] if available else []
-    if mode == 0:
-        prefix += f" {entity} is dax."
-    elif mode == 1:
-        prefix += f" {entity} is not wug."
-    else:
-        prefix += f" {entity} is quiet."
-    return entity, base, query, prefix, known, available
 
 
 def execute(count, out):
@@ -99,6 +83,12 @@ def evaluate(rows, evaluation, output):
     checkpoint = Path("checkpoints/phase4/trajectory_controller.joblib")
     checkpoint.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(tree, checkpoint)
+    nodes = tree.tree_
+    portable = {"classes": tree.classes_.tolist(), "left": nodes.children_left.tolist(),
+                "right": nodes.children_right.tolist(), "features": nodes.feature.tolist(),
+                "thresholds": nodes.threshold.tolist(),
+                "prediction": nodes.value[:, 0, :].argmax(axis=1).tolist()}
+    (output / "policy_tree.json").write_text(json.dumps(portable, indent=2), encoding="utf-8")
     calibrator = joblib.load("checkpoints/phase3_monitors/MC02_calibrated_confidence.joblib")["model"]
     previous = joblib.load("checkpoints/phase3_controller/learned_controller.joblib")["model"]
 

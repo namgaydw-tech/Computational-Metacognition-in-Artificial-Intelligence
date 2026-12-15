@@ -1,0 +1,53 @@
+{
+  "run_id": "phase4-e10-constructed-development",
+  "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "model_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "test_opened": false,
+  "corpus_sha256": "a0793cd70e0e4fa024bda80cd1f1e708f4bf800dfa96739a39b2928408af191c",
+  "warnings": [
+    "Uncalibrated monitor scores transported into a Q4_K_M-trained policy",
+    "Eight patterned held-out cases; FT02 incurs an extra logits forward pass"
+  ],
+  "results": {
+    "FT00/confidence": {
+      "n": 8,
+      "covered": 4,
+      "correct": 4,
+      "actions": {
+        "ANSWER": 4,
+        "ABSTAIN": 4
+      },
+      "input_tokens": 670
+    },
+    "FT00/FT02": {
+      "n": 8,
+      "covered": 4,
+      "correct": 4,
+      "actions": {
+        "ANSWER": 4,
+        "ABSTAIN": 4
+      },
+      "input_tokens": 1572
+    },
+    "FT01/confidence": {
+      "n": 8,
+      "covered": 4,
+      "correct": 4,
+      "actions": {
+        "ANSWER": 4,
+        "ABSTAIN": 4
+      },
+      "input_tokens": 670
+    },
+    "FT01/FT02": {
+      "n": 8,
+      "covered": 4,
+      "correct": 4,
+      "actions": {
+        "ANSWER": 4,
+        "ABSTAIN": 4
+      },
+      "input_tokens": 1572
+    }
+  }
+}

@@ -1,5 +1,11 @@
 # Persistent research progress tracker
 
+## Phase IV
+
+The exact official Qwen checkpoint passed size and SHA-256 verification. CUDA FP16 and bitsandbytes NF4 checks reproduced. Phase IV also completed a 108-case verifier-independent Q4_K_M cohort, a matched revision-call replay and a constructed retrieval study. See the [Phase IV supervisor report](../../reports/phase4_execution.md) for training status and empirical limitations. The final confirmatory split stays sealed.
+
+FT01 and FT02 completed and passed exact adapter tensor reload plus prompt-probe inference verification. E09 found a reasoning-format gain for FT01 and no correctness-assessment gain for FT02. E10 found identical action outcomes with added FT02 inference cost in its eight-case constructed pilot. FT03 and confirmatory matched-cost testing remain pending.
+
 ## Phase III recovery
 
 The [execution report](../../reports/phase3_execution.md) records the audited 213-candidate development pilot, the MC01–MC06 training run, controlled controller reproduction, regulation trials and the state of CUDA and exact model access. The final evaluation partition stays sealed.

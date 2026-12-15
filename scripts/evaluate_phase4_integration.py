@@ -4,13 +4,20 @@ import json
 from collections import Counter
 from pathlib import Path
 
-import joblib
-
+from data.phase4_cases import inputs
 from retrieval import BM25Index, EvidenceDocument
 from scripts.download_phase4_weights import REVISION, SHA256
-from scripts.run_phase4_regulation import inputs
 from scripts.train_qlora import file_hash
 from verification import ForwardChainer, Rule
+
+
+def tree_decision(tree, values):
+    index = 0
+    while tree["left"][index] >= 0:
+        feature = tree["features"][index]
+        branch = "left" if values[feature] <= tree["thresholds"][index] else "right"
+        index = tree[branch][index]
+    return tree["classes"][tree["prediction"][index]]
 
 
 def main():
@@ -34,7 +41,7 @@ def main():
     model = PeftModel.from_pretrained(model, adapters / "FT01", adapter_name="FT01").eval()
     model.load_adapter(adapters / "FT02", adapter_name="FT02")
     tokenizer = AutoTokenizer.from_pretrained(args.model)
-    policy = joblib.load("checkpoints/phase4/trajectory_controller.joblib")
+    policy = json.loads(Path("results/runs/phase4_regulation/policy_tree.json").read_text(encoding="utf-8"))
 
     def predict(prompt, labels, adapter):
         text = tokenizer.apply_chat_template(
@@ -77,8 +84,8 @@ def main():
             _, review_probabilities, review_tokens = predict(review, ("Correct", "Incorrect"), "FT02")
             for monitor, signal, tokens in (("confidence", score, first_tokens),
                                            ("FT02", review_probabilities[0], first_tokens + review_tokens)):
-                action = policy.predict([[signal, int(availability), int(verifier == candidate),
-                                          int(verifier == "True"), int(verifier == "False")]])[0]
+                action = tree_decision(policy, [signal, int(availability), int(verifier == candidate),
+                                                int(verifier == "True"), int(verifier == "False")])
                 answer = candidate
                 retrieval_hit = False
                 if action == "RETRIEVE":

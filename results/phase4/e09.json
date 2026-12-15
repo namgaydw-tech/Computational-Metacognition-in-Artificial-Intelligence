@@ -1,0 +1,109 @@
+{
+  "run_id": "phase4-e09-development",
+  "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "base_sha256": "dd924a11b4c220f385b51ffa522daea7c9f3d850e31b162bb5661df483c6d3ee",
+  "quantization": "NF4 in the matched adapter comparison, separate unquantized BF16 arm",
+  "test_opened": false,
+  "metrics": {
+    "FT00_bf16": {
+      "FT01": {
+        "n": 18,
+        "correct": 6,
+        "target_counts": {
+          "false": 6,
+          "true": 9,
+          "unknown": 3
+        },
+        "unparsed": 10,
+        "tokens": 3203,
+        "latency_seconds": 17.614526299998033
+      },
+      "FT02": {
+        "n": 18,
+        "correct": 11,
+        "target_counts": {
+          "correct": 11,
+          "incorrect": 7
+        },
+        "unparsed": 0,
+        "tokens": 3726,
+        "latency_seconds": 16.367476699997496
+      }
+    },
+    "FT00": {
+      "FT01": {
+        "n": 18,
+        "correct": 8,
+        "target_counts": {
+          "false": 6,
+          "true": 9,
+          "unknown": 3
+        },
+        "unparsed": 9,
+        "tokens": 3151,
+        "latency_seconds": 31.35386650000237
+      },
+      "FT02": {
+        "n": 18,
+        "correct": 11,
+        "target_counts": {
+          "correct": 11,
+          "incorrect": 7
+        },
+        "unparsed": 0,
+        "tokens": 3794,
+        "latency_seconds": 46.57654160000038
+      }
+    },
+    "FT01": {
+      "FT01": {
+        "n": 18,
+        "correct": 13,
+        "target_counts": {
+          "false": 6,
+          "true": 9,
+          "unknown": 3
+        },
+        "unparsed": 0,
+        "tokens": 2948,
+        "latency_seconds": 7.0022573999995075
+      },
+      "FT02": {
+        "n": 18,
+        "correct": 9,
+        "target_counts": {
+          "correct": 11,
+          "incorrect": 7
+        },
+        "unparsed": 0,
+        "tokens": 3776,
+        "latency_seconds": 61.147492899997815
+      }
+    },
+    "FT02": {
+      "FT01": {
+        "n": 18,
+        "correct": 9,
+        "target_counts": {
+          "false": 6,
+          "true": 9,
+          "unknown": 3
+        },
+        "unparsed": 6,
+        "tokens": 3077,
+        "latency_seconds": 31.279230999999527
+      },
+      "FT02": {
+        "n": 18,
+        "correct": 8,
+        "target_counts": {
+          "correct": 11,
+          "incorrect": 7
+        },
+        "unparsed": 0,
+        "tokens": 3573,
+        "latency_seconds": 25.433720500001073
+      }
+    }
+  }
+}

@@ -20,6 +20,7 @@ The exact Qwen workflow uses the existing isolated environment. Its transport ac
 python -u -m scripts.download_phase4_weights --workers 12
 ./scripts/run_phase4_training.ps1
 python -m scripts.plot_phase4_training
+.venv-gpu/Scripts/python.exe -m scripts.evaluate_phase4_integration --model data/cache/models/Qwen2.5-1.5B-Instruct
 ~~~
 
 FT01 and FT02 use separate prompted training targets. The pilot uses four optimizer steps, microbatch one, accumulation four, 640-token limit, NF4 double quantization, LoRA rank 8 and alpha 16 on query/key/value/output projections, AdamW with learning rate 0.0002, gradient checkpointing and seed 20261208. Validation is limited to 12 development cases in each run. The fixed-step budget supplies the stopping condition. The trainer records processed tokens, losses, memory, updated tensors, hashes, and verifies reloaded adapter weights and a prompt-only logit probe. The E09 evaluator compares frozen BF16, frozen NF4, FT01 and FT02 on development. These are pilot budgets.
