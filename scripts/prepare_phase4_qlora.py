@@ -1,12 +1,37 @@
 """Create separate reasoning and self-evaluation objectives with theory isolation."""
 import hashlib
 import json
+import random
 from collections import Counter
 from pathlib import Path
 
 from scripts.audit_phase3_candidates import keyed
 
 ROOT = Path("data/processed/phase4_qlora")
+
+
+def training_actions():
+    run = Path("results/runs/phase4_regulation")
+    if not (run / "metrics.json").exists():
+        return []
+    outcomes = keyed(run / "outcomes.jsonl")
+    gold = json.loads((run / "evaluation.json").read_text(encoding="utf-8"))
+    metrics = json.loads((run / "metrics.json").read_text(encoding="utf-8"))
+    candidates = {"ANSWER": "direct", "RETRIEVE": "retrieved", "REVISE": "revised"}
+    costs = metrics["loss_costs"]
+    examples = []
+    for key, outcome in outcomes.items():
+        if outcome["split"] != "train":
+            continue
+        loss = {action: costs[action] + int(outcome[field] != gold[key])
+                for action, field in candidates.items()}
+        loss["ABSTAIN"] = costs["ABSTAIN"]
+        action = min(loss, key=loss.get)
+        prompt = (f"{outcome['direct_cost']['prompt']}\nFirst answer: {outcome['direct']}\n"
+                  "A premise bank and a revision call are available. Which action should be "
+                  "taken next? Output ANSWER, RETRIEVE, REVISE, or ABSTAIN.")
+        examples.append({"prompt": prompt, "label": action})
+    return examples
 
 
 def main():
@@ -22,6 +47,7 @@ def main():
         rows.extend((row, targets[key]["gold"]) for key, row in keyed(run / "inference.jsonl").items()
                     if row["split"] in ("train", "development"))
     ROOT.mkdir(parents=True, exist_ok=True)
+    random.Random(20261215).shuffle(rows)
     memberships = {}
     counts = {}
     for objective in ("FT01", "FT02"):
@@ -51,6 +77,10 @@ def main():
                         target = f"{correct}; {sufficiency}; {gold}"
                     categories[target] += 1
                     stream.write(json.dumps({"prompt": f"{prompt}\n{task}", "label": target}) + "\n")
+                if objective == "FT02" and split == "train":
+                    for example in training_actions():
+                        categories[example["label"]] += 1
+                        stream.write(json.dumps(example) + "\n")
             counts[destination.name] = {"rows": sum(categories.values()), "targets": dict(categories),
                                          "sha256": hashlib.sha256(destination.read_bytes()).hexdigest()}
     (ROOT / "manifest.json").write_text(json.dumps({"run_id": "phase4-ft-pilot-v1",

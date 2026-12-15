@@ -12,6 +12,8 @@ from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_s
 
 from evaluation import expected_calibration_error
 from scripts.audit_phase3_candidates import keyed
+from scripts.collect_phase4 import PRIOR
+from scripts.run_ollama_real_pilot import LABELS, MODEL_BLOB
 from scripts.train_phase3_monitors import INTERNAL, matrix
 
 PHASE3 = Path("results/runs/phase3_exclusion_corrected")
@@ -36,7 +38,9 @@ def pilot_features(rows, targets):
     output = []
     for row in rows:
         probabilities = row["normalized_label_probabilities"]
-        if len(row["sampled_answers"]) != 2 or not np.isclose(sum(probabilities.values()), 1):
+        if (len(row["sampled_answers"]) != 2 or set(probabilities) != set(LABELS)
+                or not np.isclose(sum(probabilities.values()), 1)
+                or any(not 0 <= p <= 1 for p in probabilities.values())):
             raise ValueError(f"Invalid probability record {row['example_id']}")
         if {"gold", "proof", "ground_truth"} & row.keys():
             raise ValueError("Inference contains evaluation-only data")
@@ -160,11 +164,13 @@ def main():
         fresh = keyed(args.fresh / "inference.jsonl")
         fresh_targets = keyed(args.fresh / "labels.jsonl")
         holdout = [row for row in fresh.values() if row["split"] == "development"]
-        prior = {row["theory_id"] for row in inference.values()}
+        prior = {row["theory_id"] for path in PRIOR for row in keyed(path).values()}
         if len({row["theory_id"] for row in fresh.values()}) != len(fresh) or any(
-            row["theory_id"] in prior or row["split"] == "test" for row in fresh.values()
+            row["theory_id"] in prior or row["split"] == "test" or row["revision"] != MODEL_BLOB
+            for row in fresh.values()
         ):
             raise ValueError("Fresh cohort contains overlapping or repeated theories")
+        pilot_features(list(fresh.values()), fresh_targets)
         report["fresh"] = {
             "completed": len(fresh), "labeled": len(fresh_targets),
             "splits": dict(Counter(row["split"] for row in fresh.values())),
@@ -172,6 +178,10 @@ def main():
             "verifier_disagrees": sum(row["verifier"] not in ("Unavailable", fresh_targets[key]["gold"])
                                       for key, row in fresh.items()),
             "verifier_unavailable": sum(row["verifier"] == "Unavailable" for row in fresh.values()),
+            "verifier_unknown": sum(row["verifier"] == "Unknown" for row in fresh.values()),
+            "completed_gold_counts": dict(Counter(fresh_targets[key]["gold"] for key in fresh)),
+            "hashes": {name: hashlib.sha256((args.fresh / name).read_bytes()).hexdigest()
+                       for name in ("inference.jsonl", "labels.jsonl", "manifest.json")},
             "transfer": monitor_transfer(holdout, fresh_targets) if holdout else None,
         }
     (args.output / "analysis.json").write_text(json.dumps(report, indent=2), encoding="utf-8")

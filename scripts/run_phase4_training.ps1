@@ -1,6 +1,7 @@
 param([int]$DownloadProcessId = 0)
 
 $ErrorActionPreference = 'Stop'
+Remove-Item Env:GIT_CONFIG_COUNT -ErrorAction SilentlyContinue
 if ($DownloadProcessId) {
     $download = Get-Process -Id $DownloadProcessId -ErrorAction SilentlyContinue
     if ($download) { $download.WaitForExit() }

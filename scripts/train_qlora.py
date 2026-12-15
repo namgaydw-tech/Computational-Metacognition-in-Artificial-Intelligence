@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import json
 import math
+import os
 import subprocess
 import time
 from pathlib import Path
@@ -30,10 +31,22 @@ def main() -> None:
     parser.add_argument("--epochs", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=20261208)
     args = parser.parse_args()
+    git_environment = {key: value for key, value in os.environ.items()
+                       if not key.upper().startswith("GIT_CONFIG_")}
+    source_commit = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], text=True, env=git_environment,
+    ).strip()
 
     import torch
+    from accelerate.utils import extract_model_from_parallel
     from datasets import load_dataset
-    from peft import LoraConfig, PeftModel, get_peft_model, prepare_model_for_kbit_training
+    from peft import (
+        LoraConfig,
+        PeftModel,
+        get_peft_model,
+        get_peft_model_state_dict,
+        prepare_model_for_kbit_training,
+    )
     from transformers import (
         AutoModelForCausalLM,
         AutoTokenizer,
@@ -115,21 +128,36 @@ def main() -> None:
                and not torch.equal(p.detach().cpu(), initial[name])]
     if not changed:
         raise RuntimeError("No trainable parameter changed")
-    model.eval()
+    model = extract_model_from_parallel(model, keep_fp32_wrapper=False).eval()
+    expected_adapter = {key: value.detach().cpu().clone()
+                        for key, value in get_peft_model_state_dict(model).items()}
     with torch.inference_mode():
         probe_before_save = model(prompt_ids).logits[0, -1].float().cpu()
     peak = torch.cuda.max_memory_allocated()
     trainer.save_model()
     adapter_weights = args.output / "adapter_model.safetensors"
     base = model.unload()
+    if hasattr(base, "peft_config"):
+        del base.peft_config
     reloaded = PeftModel.from_pretrained(base, args.output).eval()
+    loaded_adapter = get_peft_model_state_dict(reloaded)
+    if set(loaded_adapter) != set(expected_adapter) or any(
+        not torch.equal(expected_adapter[key], value.detach().cpu())
+        for key, value in loaded_adapter.items()
+    ):
+        raise RuntimeError("Reloaded adapter tensor values differ from the trained adapter")
     with torch.inference_mode():
         probe_after_reload = reloaded(prompt_ids).logits[0, -1].float().cpu()
-    torch.testing.assert_close(probe_before_save, probe_after_reload, rtol=1e-4, atol=1e-4)
+    # Quantized inference permits small rounding differences, adapter tensor equality is exact.
+    torch.testing.assert_close(probe_before_save, probe_after_reload, rtol=0.01, atol=0.005)
+    max_difference = (probe_before_save - probe_after_reload).abs().max().item()
+    top_two = probe_before_save.topk(2).values
+    if (top_two[0] - top_two[1]).item() > 2 * max_difference:
+        assert probe_before_save.argmax() == probe_after_reload.argmax()
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / "run_summary.json").write_text(
         json.dumps({"stage": "qlora_training_pilot", "run_id": args.output.name,
-                    "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+                    "git_commit": source_commit,
                     "model": args.model, "revision": args.revision,
                     "seed": args.seed, "metrics": train_result.metrics, "validation": validation,
                     "peak_allocated_bytes": peak, "max_length": args.max_length,
@@ -147,7 +175,11 @@ def main() -> None:
                     "adapter_sha256": file_hash(adapter_weights),
                     "base_sha256": file_hash(Path(args.model) / "model.safetensors")
                     if (Path(args.model) / "model.safetensors").is_file() else None,
-                    "reloaded_probe": {"token_id": int(probe_after_reload.argmax()), "logits_match": True},
+                    "reloaded_probe": {"token_id": int(probe_after_reload.argmax()),
+                                       "before_token_id": int(probe_before_save.argmax()),
+                                       "exact_adapter_tensor_match": True,
+                                       "max_absolute_logit_difference": max_difference,
+                                       "absolute_tolerance": 0.005, "relative_tolerance": 0.01},
                     "train_sha256": hashlib.sha256(args.train.read_bytes()).hexdigest(),
                     "validation_sha256": hashlib.sha256(args.validation.read_bytes()).hexdigest(),
                     "history": trainer.state.log_history}, indent=2), encoding="utf-8"
