@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from scripts.phase5_exact import REVISION, SHA256
+from scripts.phase5_exact import REVISION, SHA256, read
 from scripts.phase6_score import VARIANTS
 from scripts.phase6_statistics import SEEDS
 from scripts.train_qlora import file_hash
@@ -15,6 +15,50 @@ OUTPUT = Path("results/phase6")
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def replay_phase5_regulation():
+    import joblib
+    import numpy as np
+
+    from scripts.phase5_action_values import ACTIONS, COSTS
+    from scripts.run_phase4_regulation import action_input
+    from scripts.train_phase3_controller import (
+        ControlledState,
+        masked_predictions,
+        threshold_action,
+    )
+
+    directory = Path("results/runs/phase5_trajectories_v2")
+    source = [row for row in read(directory / "outcomes.jsonl") if row["split"] == "development"]
+    targets = load(directory / "evaluation.json")
+    old_fixed = joblib.load("checkpoints/phase3_monitors/MC02_calibrated_confidence.joblib")["model"]
+    old_policy = joblib.load("checkpoints/phase3_controller/learned_controller.joblib")["model"]
+    new_models = joblib.load("checkpoints/phase5/exact_action_values.joblib")["models"]["confidence"]
+    features = np.asarray([action_input(row) for row in source])
+    confidences = old_fixed.transform(features[:, 0])
+    states = [ControlledState(float(c), int(f[1]), int(f[2]), 0, 1, 1, 0)
+              for f, c in zip(features, confidences)]
+    abstain, retrieve, revise, token_cost, latency_cost = COSTS["primary"]
+    values = []
+    for model, base in zip(new_models, (0, retrieve, revise)):
+        correctness, tokens, delay = model.predict(features).T
+        utility = (2 * np.clip(correctness, 0, 1) - 1 - base - token_cost * np.maximum(0, tokens)
+                   - latency_cost * np.maximum(0, delay))
+        values.append(utility)
+    values.append(np.full(len(features), -abstain))
+    actions = {
+        "retrieval_first": ["ANSWER" if row["evidence_available"] else "RETRIEVE" for row in source],
+        "action_value": [ACTIONS[i] for i in np.argmax(values, axis=0)],
+        "original_fixed": [threshold_action(state) for state in states],
+        "original_simulated": masked_predictions(old_policy, states),
+    }
+    fields = dict(zip(ACTIONS, ("direct", "retrieved", "revised", "abstained")))
+    correct = {name: sum(row.get(fields[action]) == targets[row["example_id"]]
+                         for row, action in zip(source, policy)) for name, policy in actions.items()}
+    if correct != {"retrieval_first": 20, "action_value": 18, "original_fixed": 9, "original_simulated": 9}:
+        raise ValueError(f"Unexpected Phase V regulation reproduction {correct}")
+    return correct
 
 
 def main():
@@ -85,8 +129,16 @@ def main():
             actual = paired["runs"]["historical"]["model_metrics"][name]
             if (actual["reasoning_correct"], actual["review"]["archived_frozen"]["correct"]) != expected:
                 raise ValueError(f"Historical paired count differed for {name}")
+        frozen = load(OUTPUT / "phase5_reproduction.json")
+        if frozen["cases"] != 432 or frozen["candidate_agreement"] != 432 or frozen["test_opened"]:
+            raise ValueError("Historical candidate collection did not reproduce")
+        latency = load(OUTPUT / "latency_rehearsal.json")
+        if (latency["test_opened"] or latency["padded_width"] != 224 or latency["batch_size"] != 8
+            or any(len(latency[phase]["serial_seconds"]) != 8 for phase in ("reasoning", "review"))):
+            raise ValueError("Incomplete development timing rehearsal")
     (OUTPUT / "run_registry.json").write_text(json.dumps({
         "run_id": "phase6-verification", "protocol_canonical_text_sha256": actual, "test_opened": False,
+        "phase5_regulation_replay_correct_out_of_24": replay_phase5_regulation(),
         "historical_monitor_refits": remediated, "trained_adapters": training,
     }, indent=2), encoding="utf-8")
     print(f"Verified Phase VI protocol, two historical monitor refits, and {len(training)} independent adapters.")

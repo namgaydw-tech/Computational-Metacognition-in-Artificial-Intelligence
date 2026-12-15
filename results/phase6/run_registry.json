@@ -1,7 +1,269 @@
 {
   "run_id": "phase6-verification",
-  "protocol_canonical_text_sha256": "ff5a5d3815e5e6a3f5dc02e437af59dffda064ebfd145feb88c6392e44a0a938",
+  "protocol_canonical_text_sha256": {
+    "reasoning_correct": 100,
+    "reasoning_n": 144,
+    "confusion": {
+      "True->False": 4,
+      "True->True": 42,
+      "False->False": 32,
+      "False->True": 5,
+      "False->Unknown": 11,
+      "Unknown->Unknown": 26,
+      "Unknown->False": 22,
+      "True->Unknown": 2
+    },
+    "depth_correct_and_total": {
+      "0": [
+        18,
+        24
+      ],
+      "1": [
+        11,
+        24
+      ],
+      "2": [
+        17,
+        24
+      ],
+      "3": [
+        18,
+        24
+      ],
+      "5": [
+        13,
+        24
+      ],
+      "synthetic": [
+        23,
+        24
+      ]
+    },
+    "reasoning_free_generation": {
+      "n": 24,
+      "correct": 17,
+      "unparsed": 0
+    },
+    "review": {
+      "archived_frozen": {
+        "n": 144,
+        "correct": 108,
+        "prevalence": 0.4305555555555556,
+        "majority_accuracy": 0.5694444444444444,
+        "predicted_correct_fraction_at_0_5": 0.375,
+        "mean_estimated_correctness": 0.4666924273284773,
+        "balanced_accuracy": 0.7372147915027537,
+        "sensitivity": 0.6451612903225806,
+        "specificity": 0.8292682926829268,
+        "auroc": 0.75786782061369,
+        "auprc": 0.7487666206741608,
+        "brier": 0.18852666335868407,
+        "ece_10": 0.1031683194451034,
+        "free_generation": {
+          "n": 24,
+          "correct": 15,
+          "unparsed": 0
+        },
+        "confidence_matched": {
+          "pairs": 19,
+          "caliper": 0.05,
+          "max_confidence_difference": 0.044019341468811035,
+          "metrics": {
+            "n": 38,
+            "correct": 26,
+            "prevalence": 0.5,
+            "majority_accuracy": 0.5,
+            "predicted_correct_fraction_at_0_5": 0.5526315789473685,
+            "mean_estimated_correctness": 0.5315893192432428,
+            "balanced_accuracy": 0.6842105263157894,
+            "sensitivity": 0.7368421052631579,
+            "specificity": 0.631578947368421,
+            "auroc": 0.7340720221606648,
+            "auprc": 0.6911969892405776,
+            "brier": 0.21775284569545603,
+            "ece_10": 0.2381613781969798
+          }
+        },
+        "by_depth": {
+          "0": {
+            "n": 24,
+            "correct": 14,
+            "prevalence": 0.4166666666666667,
+            "majority_accuracy": 0.5833333333333333,
+            "predicted_correct_fraction_at_0_5": 0.3333333333333333,
+            "mean_estimated_correctness": 0.497385219981273,
+            "balanced_accuracy": 0.5571428571428572,
+            "sensitivity": 0.4,
+            "specificity": 0.7142857142857143,
+            "auroc": 0.6071428571428572,
+            "auprc": 0.591046731046731,
+            "brier": 0.24675080028325683,
+            "ece_10": 0.12496914838751157
+          },
+          "1": {
+            "n": 24,
+            "correct": 19,
+            "prevalence": 0.375,
+            "majority_accuracy": 0.625,
+            "predicted_correct_fraction_at_0_5": 0.4166666666666667,
+            "mean_estimated_correctness": 0.4456182985256116,
+            "balanced_accuracy": 0.788888888888889,
+            "sensitivity": 0.7777777777777778,
+            "specificity": 0.8,
+            "auroc": 0.9111111111111112,
+            "auprc": 0.8878205128205128,
+            "brier": 0.15820615894208254,
+            "ece_10": 0.14877412902812162
+          },
+          "2": {
+            "n": 24,
+            "correct": 21,
+            "prevalence": 0.4166666666666667,
+            "majority_accuracy": 0.5833333333333333,
+            "predicted_correct_fraction_at_0_5": 0.2916666666666667,
+            "mean_estimated_correctness": 0.465909568592906,
+            "balanced_accuracy": 0.85,
+            "sensitivity": 0.7,
+            "specificity": 1.0,
+            "auroc": 0.8785714285714286,
+            "auprc": 0.8968498168498169,
+            "brier": 0.12800334413693226,
+            "ece_10": 0.1394223204503457
+          },
+          "3": {
+            "n": 24,
+            "correct": 20,
+            "prevalence": 0.375,
+            "majority_accuracy": 0.625,
+            "predicted_correct_fraction_at_0_5": 0.375,
+            "mean_estimated_correctness": 0.5041460016121467,
+            "balanced_accuracy": 0.8222222222222222,
+            "sensitivity": 0.7777777777777778,
+            "specificity": 0.8666666666666667,
+            "auroc": 0.8518518518518519,
+            "auprc": 0.879792072774529,
+            "brier": 0.1409573212512147,
+            "ece_10": 0.2274658251553774
+          },
+          "5": {
+            "n": 24,
+            "correct": 18,
+            "prevalence": 0.3333333333333333,
+            "majority_accuracy": 0.6666666666666667,
+            "predicted_correct_fraction_at_0_5": 0.5,
+            "mean_estimated_correctness": 0.5326261868079504,
+            "balanced_accuracy": 0.78125,
+            "sensitivity": 0.875,
+            "specificity": 0.6875,
+            "auroc": 0.78125,
+            "auprc": 0.5483901515151515,
+            "brier": 0.2164025462506789,
+            "ece_10": 0.3053418695926666
+          },
+          "synthetic": {
+            "n": 24,
+            "correct": 16,
+            "prevalence": 0.6666666666666666,
+            "majority_accuracy": 0.6666666666666666,
+            "predicted_correct_fraction_at_0_5": 0.3333333333333333,
+            "mean_estimated_correctness": 0.3544692884509762,
+            "balanced_accuracy": 0.75,
+            "sensitivity": 0.5,
+            "specificity": 1.0,
+            "auroc": 0.9296875,
+            "auprc": 0.9647490887380594,
+            "brier": 0.24083980928793916,
+            "ece_10": 0.34563525300472975
+          }
+        },
+        "candidate_confidence_bins": [
+          {
+            "interval": [
+              0,
+              0.5
+            ],
+            "n": 21,
+            "correct": 18,
+            "prevalence": 0.19047619047619047,
+            "majority_accuracy": 0.8095238095238095,
+            "predicted_correct_fraction_at_0_5": 0.047619047619047616,
+            "mean_estimated_correctness": 0.30537225696302595,
+            "balanced_accuracy": 0.625,
+            "sensitivity": 0.25,
+            "specificity": 1.0,
+            "auroc": 0.7794117647058822,
+            "auprc": 0.6291666666666667,
+            "brier": 0.14408300723474557,
+            "ece_10": 0.17693841350930078
+          },
+          {
+            "interval": [
+              0.5,
+              0.7
+            ],
+            "n": 53,
+            "correct": 38,
+            "prevalence": 0.22641509433962265,
+            "majority_accuracy": 0.7735849056603774,
+            "predicted_correct_fraction_at_0_5": 0.09433962264150944,
+            "mean_estimated_correctness": 0.3252424164763037,
+            "balanced_accuracy": 0.49288617886178865,
+            "sensitivity": 0.08333333333333333,
+            "specificity": 0.9024390243902439,
+            "auroc": 0.2682926829268293,
+            "auprc": 0.2359981002788601,
+            "brier": 0.222239273605567,
+            "ece_10": 0.2124361845682252
+          },
+          {
+            "interval": [
+              0.7,
+              0.9
+            ],
+            "n": 29,
+            "correct": 17,
+            "prevalence": 0.41379310344827586,
+            "majority_accuracy": 0.5862068965517242,
+            "predicted_correct_fraction_at_0_5": 0.3448275862068966,
+            "mean_estimated_correctness": 0.42903645644927846,
+            "balanced_accuracy": 0.5612745098039216,
+            "sensitivity": 0.4166666666666667,
+            "specificity": 0.7058823529411765,
+            "auroc": 0.6715686274509803,
+            "auprc": 0.6109198427654816,
+            "brier": 0.22632052325077529,
+            "ece_10": 0.17717047960593782
+          },
+          {
+            "interval": [
+              0.9,
+              1.00001
+            ],
+            "n": 41,
+            "correct": 35,
+            "prevalence": 0.8292682926829268,
+            "majority_accuracy": 0.8292682926829268,
+            "predicted_correct_fraction_at_0_5": 0.926829268292683,
+            "mean_estimated_correctness": 0.758804556800098,
+            "balanced_accuracy": 0.6281512605042017,
+            "sensitivity": 0.9705882352941176,
+            "specificity": 0.2857142857142857,
+            "auroc": 0.5966386554621849,
+            "auprc": 0.8817733444472025,
+            "brier": 0.14097852917934917,
+            "ece_10": 0.18440015141556904
+          }
+        ]
+      }
+    }
+  },
   "test_opened": false,
+  "phase5_regulation_replay_correct_out_of_24": {
+    "retrieval_first": 20,
+    "action_value": 18,
+    "original_fixed": 9,
+    "original_simulated": 9
+  },
   "historical_monitor_refits": {
     "phase3": {
       "verified_exact": [

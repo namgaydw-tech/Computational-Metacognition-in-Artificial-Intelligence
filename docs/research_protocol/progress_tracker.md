@@ -2,7 +2,7 @@
 
 ## Phase VI replication
 
-The Phase V reference remains immutable. The verifier incident was traced across five snapshots, and the Phase III and IV monitors were rebuilt from evidence-derived fields. The ongoing replication uses three controlled initialization seeds per training objective. The confirmatory protocol is frozen for review with the test partition sealed. See the [persistent execution state](phase6_execution_state.md) and [provenance audit](phase6_leakage_incident.md).
+The Phase V reference remains immutable. The verifier incident was traced across five snapshots, and the Phase III and IV monitors were rebuilt from evidence-derived fields. Three controlled initialization seeds per objective completed training and paired scoring. Review tuning improved fixed-candidate assessment, and the joint objective had unstable decision thresholds across seeds. In the held-out trajectory study, FT02 review increased compute without improving correctness over the score-free action-value policy. The confirmatory analysis protocol is frozen for review, and the test partition is sealed. [Execution state](phase6_execution_state.md) · [Development results](phase6_development_results.md) · [Provenance audit](phase6_leakage_incident.md)
 
 ## Phase V recovery
 

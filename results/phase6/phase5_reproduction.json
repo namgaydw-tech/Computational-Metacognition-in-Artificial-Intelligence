@@ -1,0 +1,14 @@
+{
+  "run_id": "phase6-phase5-nf4-collection-reproduction",
+  "stage": "development reproduction",
+  "model_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "elapsed_seconds": 36.659927400000015,
+  "peak_allocated_bytes": 1390290944,
+  "cases": 432,
+  "candidate_agreement": 432,
+  "disagreements_by_split": {},
+  "maximum_class_probability_change": 0.0,
+  "historical_candidate_sha256": "abd80f6a10d6be39c5dfa2906915a30047b0d93bdff4010d54b8a394baf8f73c",
+  "test_opened": false
+}

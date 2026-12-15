@@ -1,0 +1,35 @@
+{
+  "run_id": "phase6-latency-rehearsal",
+  "test_opened": false,
+  "selection": "first development example in each of eight declared evidence modes",
+  "batch_size": 8,
+  "padded_width": 224,
+  "reasoning": {
+    "serial_median_seconds": 0.11616965000030177,
+    "serial_seconds": [
+      0.11565110000083223,
+      0.11837329999980284,
+      0.11441860000195447,
+      0.11724089999916032,
+      0.12265450000268174,
+      0.11325510000096983,
+      0.11597579999943264,
+      0.1163635000011709
+    ],
+    "batch_seconds": 0.39145469999857596
+  },
+  "review": {
+    "serial_median_seconds": 0.18626829999993788,
+    "serial_seconds": [
+      0.2830275999986043,
+      0.12504050000279676,
+      0.13276180000320892,
+      0.19931480000013835,
+      0.17149939999944763,
+      0.1732217999997374,
+      0.20777060000182246,
+      0.2011504000001878
+    ],
+    "batch_seconds": 0.5322302000022319
+  }
+}
