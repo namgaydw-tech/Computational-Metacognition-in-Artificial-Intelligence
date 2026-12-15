@@ -78,19 +78,20 @@ def open_base():
     return model, tokenizer
 
 
-def encode(tokenizer, prompts):
+def encode(tokenizer, prompts, padding_width=None):
     rendered = [tokenizer.apply_chat_template([{"role": "user", "content": prompt}], tokenize=False,
                                                add_generation_prompt=True) for prompt in prompts]
-    return tokenizer(rendered, add_special_tokens=False, padding=True, return_tensors="pt").to("cuda")
+    padding = {"padding": True} if padding_width is None else {"padding": "max_length", "max_length": padding_width}
+    return tokenizer(rendered, add_special_tokens=False, return_tensors="pt", **padding).to("cuda")
 
 
-def score(model, tokenizer, prompts, labels):
+def score(model, tokenizer, prompts, labels, padding_width=None):
     import torch
 
     tokens = [tokenizer.encode(label, add_special_tokens=False) for label in labels]
     if any(len(ids) != 1 for ids in tokens):
         raise ValueError("This scorer requires one canonical token per label")
-    encoded = encode(tokenizer, prompts)
+    encoded = encode(tokenizer, prompts, padding_width)
     with torch.inference_mode():
         logits = model(**encoded, logits_to_keep=1).logits[:, -1, :].float()[:, [ids[0] for ids in tokens]]
     return logits.cpu(), encoded

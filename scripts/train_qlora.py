@@ -32,6 +32,7 @@ def main() -> None:
     parser.add_argument("--resume-from-checkpoint", type=Path)
     parser.add_argument("--epochs", type=float, default=1.0)
     parser.add_argument("--seed", type=int, default=20261208)
+    parser.add_argument("--seed-initialization", action="store_true")
     args = parser.parse_args()
     contract = {key: value for key, value in vars(args).items()
                 if key not in {"train", "validation", "output", "resume_from_checkpoint"}}
@@ -81,6 +82,7 @@ def main() -> None:
         EarlyStoppingCallback,
         Trainer,
         TrainingArguments,
+        set_seed,
     )
 
     if not torch.cuda.is_available():
@@ -107,6 +109,8 @@ def main() -> None:
         r=8, lora_alpha=16, lora_dropout=0.05, bias="none", task_type="CAUSAL_LM",
         target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
     )
+    if args.seed_initialization:
+        set_seed(args.seed)
     model = get_peft_model(model, lora)
     initial = {name: p.detach().cpu().clone() for name, p in model.named_parameters()
                if p.requires_grad}
@@ -192,7 +196,8 @@ def main() -> None:
         json.dumps({"stage": "qlora_training_pilot", "run_id": args.output.name,
                     "git_commit": source_commit,
                     "model": args.model, "revision": args.revision,
-                    "seed": args.seed, "metrics": train_result.metrics, "validation": validation,
+                    "seed": args.seed, "seeded_adapter_initialization": args.seed_initialization,
+                    "metrics": train_result.metrics, "validation": validation,
                     "optimizer_steps": trainer.state.global_step,
                     "best_checkpoint": trainer.state.best_model_checkpoint,
                     "training_examples": len(tokenized["train"]),

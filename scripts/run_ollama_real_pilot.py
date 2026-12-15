@@ -121,6 +121,8 @@ def literal_text(literal) -> str:
 
 
 def synthetic_examples() -> list[dict]:
+    from verification import ForwardChainer
+
     chosen = {}
     for example in SyntheticGenerator(20261208).generate(100):
         if example.label not in chosen:
@@ -133,7 +135,7 @@ def synthetic_examples() -> list[dict]:
                 "theory_id": example.theory_id,
                 "evidence": " ".join(literal_text(fact) for fact in example.facts) + " " + rule_text,
                 "question": literal_text(example.query), "gold": example.label.title(),
-                "verifier": example.label,
+                "verifier": ForwardChainer(example.facts, example.rules).verify(example.query).status.value,
             }
     return [chosen[label] for label in ("true", "false", "unknown", "conflict")]
 

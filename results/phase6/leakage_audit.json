@@ -1,0 +1,75 @@
+{
+  "run_id": "phase6-historical-synthetic-verifier-audit",
+  "test_opened": false,
+  "cohorts": {
+    "phase2": {
+      "total_records": 13,
+      "synthetic_records": 4,
+      "recomputed_verdict_counts": {
+        "true": 1,
+        "false": 1,
+        "unknown": 1,
+        "conflict": 1
+      },
+      "numerical_changes": 0,
+      "legacy_sha256": "077a775e11e127e89b5a714b08970d1c3b6b21dd010734ee032b2c4d47134995",
+      "independent_verdicts_sha256": "8303c191bde4739eb883d68becaa95595b92397505aebb0048c59599d9a050d8"
+    },
+    "phase3_original": {
+      "total_records": 213,
+      "synthetic_records": 18,
+      "recomputed_verdict_counts": {
+        "true": 6,
+        "false": 6,
+        "unknown": 6
+      },
+      "numerical_changes": 0,
+      "legacy_sha256": "5937cf5ff9877acda13eea20e9a5ebee730b386ec552f953715df212f28e6eeb",
+      "independent_verdicts_sha256": "e78a844380c65b909872ecfcad3be628aa0345ba4c5bff0ef3a610da12ee39aa"
+    },
+    "phase3": {
+      "total_records": 213,
+      "synthetic_records": 18,
+      "recomputed_verdict_counts": {
+        "false": 6,
+        "true": 6,
+        "unknown": 6
+      },
+      "numerical_changes": 0,
+      "legacy_sha256": "2e303ae0dbcd062becbc353929bb6cd425f8f1ad74d95b943190df455df68b68",
+      "independent_verdicts_sha256": "30fb3c3daa168f928d0c343a8e3232150184710d059bd8ad1bee1d289e0084e7",
+      "clean_features_sha256": "bca22a5608fd34a6f18e4f2e91317eb76ca4059b129bd4e82db3701a5d4939f3",
+      "same_feature_records_as_historical_audit": true
+    },
+    "phase4": {
+      "total_records": 108,
+      "synthetic_records": 18,
+      "recomputed_verdict_counts": {
+        "true": 6,
+        "false": 6,
+        "unknown": 6
+      },
+      "numerical_changes": 0,
+      "legacy_sha256": "4aef400e54886228dee3f4c7e7e444989c8a6aa3544fa64e4f460edf0fb611d9",
+      "independent_verdicts_sha256": "c026b43bcd259c42cd655ba502deed97c27bbcc1a86d89371fa28ae808ec9880",
+      "clean_features_sha256": "dbd7e219f5b355a33594fd5ce46228ae80659184ce276c3e5c42d12ef068667b",
+      "same_feature_records_as_historical_audit": true
+    },
+    "phase5": {
+      "total_records": 432,
+      "synthetic_records": 72,
+      "recomputed_verdict_counts": {
+        "true": 24,
+        "false": 24,
+        "unknown": 24
+      },
+      "numerical_changes": 0,
+      "legacy_sha256": "abd80f6a10d6be39c5dfa2906915a30047b0d93bdff4010d54b8a394baf8f73c",
+      "independent_verdicts_sha256": "5e24da3d2beba9858f4898507277006fa124a63c539e95e69c4c7ee9e987e9f3"
+    }
+  },
+  "phase5_unchanged_prompt_count": 432,
+  "phase5_audited_monitor_records": 432,
+  "phase5_monitor_features_sha256": "03a96449c89a1a748cec4432a2a147e737d61d9536ba1f3e62bbbd4d4a17ffb5",
+  "phase5_frozen_answers_sha256": "3bbdd60b43e78dca50a8fefb574b64c49e7b327bfad1ec642beea0e351569324"
+}

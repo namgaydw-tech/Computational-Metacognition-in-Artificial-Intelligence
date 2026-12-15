@@ -1,0 +1,14 @@
+# Phase VI confirmatory readiness
+
+**Decision · The analysis protocol is frozen for review. Confirmatory execution remains blocked.** The canonical-text SHA-256 of the prospective protocol is recorded next to the specification. Phase VI has no authorization to access the sealed partition. [Protocol](phase6_confirmatory_protocol.md) · [Hash record](phase6_confirmatory_protocol.sha256.json)
+
+| Gate | Decision |
+| --- | --- |
+| Leakage remediation | Independent symbolic reconstruction and new model-input projections are available. Historical raw caches are preserved as archives. No active Phase VI scoring path imports the affected annotation. |
+| Defined primary contrast and uncertainty | Fixed common coverage, paired error comparison, equal optional forward and padded-slot shape, independent template resampling, planned multiplicity handling, and a prospective precision calculation are specified. |
+| Checkpoint and policy inventory | Phase V baseline artifacts were reverified. A final executable manifest must bind all selected adapters, the fitted policy, tokenizer and model files, exact prompts, the retrieval corpus, code versions and opaque split identifiers. |
+| Eligible sample | The 960-case target and 120 family minimum come from a paired precision/power calculation. An independently sealed inventory meeting those constraints and the near-duplicate audit remains to be produced. The development cohort cannot fill the confirmatory quota. |
+| Execution rehearsal | Development replay evaluates matched computational envelopes and open-evidence failure modes. The separate confirmatory executor must demonstrate fixed-coverage and failure semantics on rehearsal cases, including serial latency and output completion checks, before access. |
+| Authorization | Require explicit authorization after the above manifest and rehearsal are complete. Positive results are irrelevant to this gate. |
+
+The analysis hash preserves the preread decision rules. It does not certify the existence of an executable final cohort. No request to unseal follows while the sample and rehearsal gates remain open.

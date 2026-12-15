@@ -119,7 +119,10 @@ def main():
         prompt = ("Answer with exactly one word: True, False, or Unknown.\n"
                   f"Evidence: {case['evidence']}\nQuestion: {case['question']}")
         try:
-            verdict = (verify_question(item, question).status.value if item else question.label).title()
+            from verification import ForwardChainer
+
+            verdict = (verify_question(item, question).status.value if item else
+                       ForwardChainer(question.facts, question.rules).verify(question.query).status.value).title()
         except (ValueError, KeyError, TypeError) as error:
             verdict = "Unavailable"
             append(args.out / "verifier_errors.jsonl", {"example_id": sample_id, "error": str(error)})

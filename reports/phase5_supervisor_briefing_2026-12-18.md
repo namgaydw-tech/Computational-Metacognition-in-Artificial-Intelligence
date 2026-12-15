@@ -28,4 +28,8 @@ An external verifier can contribute to a composite metacognitive loop when its o
 2. Where is the explanatory boundary when an SLM, verifier and controller cooperate? Which intervention would justify moving attribution from the composite to the SLM itself?
 3. Should the next experiment prioritize longer feedback trajectories or a stronger short-loop comparison in which the verifier sometimes errs and useful evidence is not always recoverable?
 
-The sealed confirmatory experiment remains pending. The main open empirical requirements are more independent templates, replication across adapter training seeds and matched compute comparisons against repeated reasoning. [Development results](../docs/research_protocol/phase5_development_results.md) · [Confirmatory readiness](../docs/research_protocol/phase5_confirmatory_readiness.md)
+## Phase VI replication
+
+An independent reconstruction from visible facts and rules reproduced the archived synthetic verifier judgments in Phases II–V, including both Phase III snapshots. Refitting the Phase III and IV monitors on the rebuilt features reproduced their model hashes, development metrics and learning curves. This resolves the provenance of those verifier values. The categorical checker still has a full-evidence advantage, which limits what its strong performance tells us about monitoring under incomplete or misleading evidence.
+
+The sealed confirmatory experiment remains pending. The new paired design asks whether training produces review and reasoning specialization on the same theories and across seeds, and whether a reliable review signal helps the system choose an effective intervention under a common compute budget. [Phase VI philosophical argument](../docs/philosophical_foundations/phase6_dissociation_and_attribution.md) · [Verifier audit](../docs/research_protocol/phase6_leakage_incident.md) · [Confirmatory analysis plan](../docs/research_protocol/phase6_confirmatory_protocol.md)

@@ -14,6 +14,7 @@ from data.proofwriter_logic import verify_question
 from data.synthetic import SyntheticGenerator
 from scripts.prepare_proofwriter_manifests import train_partition
 from scripts.run_ollama_real_pilot import MODEL, MODEL_BLOB, infer, literal_text
+from verification import ForwardChainer
 
 LABEL_MAP = {True: "true", False: "false", "Unknown": "unknown"}
 QUOTAS = {"train": 8, "calibration": 3, "development": 2}
@@ -93,7 +94,7 @@ def synthetic_selection(seed: int, excluded: set[str] | None = None) -> list[dic
             "depth": len(example.proof),
             "evidence": " ".join(literal_text(fact) for fact in example.facts) + " " + rule_text,
             "question": literal_text(example.query), "gold": example.label.title(),
-            "verifier": example.label,
+            "verifier": ForwardChainer(example.facts, example.rules).verify(example.query).status.value,
             "explicit_negation": example.query.negated or any(fact.negated for fact in example.facts),
             "evidence_complete": example.label != "unknown",
         })

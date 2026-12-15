@@ -1,5 +1,9 @@
 # Persistent research progress tracker
 
+## Phase VI replication
+
+The Phase V reference remains immutable. The verifier incident was traced across five snapshots, and the Phase III and IV monitors were rebuilt from evidence-derived fields. The ongoing replication uses three controlled initialization seeds per training objective. The confirmatory protocol is frozen for review with the test partition sealed. See the [persistent execution state](phase6_execution_state.md) and [provenance audit](phase6_leakage_incident.md).
+
 ## Phase V recovery
 
 Recovered 432 frozen exact-source NF4 candidates and verified the Phase IV reproduction. FT01-V2, FT02-V2 and FT03 completed 24 optimizer steps each. MC01–MC06 used audited, separate inference and evidence-verification streams. The action-value and integrated controllers were evaluated on real held-out trajectories, with retrieval-first achieving the strongest utility in the new pilot. The confirmatory partition is sealed. See the [execution state](phase5_execution_state.md), [development evidence](phase5_development_results.md), [readiness assessment](phase5_confirmatory_readiness.md) and [supervisor briefing](../../reports/phase5_supervisor_briefing_2026-12-18.md).
