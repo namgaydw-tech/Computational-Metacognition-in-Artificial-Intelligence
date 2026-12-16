@@ -1,5 +1,7 @@
 # Phase VI confirmatory readiness
 
+The authorized follow-up verified the reserved ProofWriter source archive, five OWA held-out files, 100,450 unique locators and 12,143 exact theory hashes, with no exact overlap across the checked partitions. The source pool remains distinct from v1 enrollment. No structural-family inventory or independent custodial attestation is available, so the final execution manifest remains pending. [Independent metadata audit](../../reports/phase6_confirmatory_metadata_audit.md) · [Prospective custody procedure](phase6_confirmatory_custody_proposal.md)
+
 **Closeout decision · NOT READY — REMAINING BLOCKERS.** The live development rehearsal completed the primary matched comparison, checkpoint recovery and missing-output fault injection. The independent metadata-only cohort receipt and confirmatory execution binding remain pending. The v1 protocol remains unchanged and the confirmatory partition remains sealed. [Closeout findings](../../reports/phase6_closeout.md) · [Metadata preflight](../../results/phase6/closeout_inventory.json)
 
 **Decision · The analysis protocol is frozen for review. Confirmatory execution remains blocked.** The canonical-text SHA-256 of the prospective protocol is recorded next to the specification. Phase VI has no authorization to access the sealed partition. [Protocol](phase6_confirmatory_protocol.md) · [Hash record](phase6_confirmatory_protocol.sha256.json)

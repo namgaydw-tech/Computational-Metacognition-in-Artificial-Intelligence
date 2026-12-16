@@ -8,6 +8,17 @@ The dependency chain for current work is visible evidence → normalized reasone
 
 ## Reproducibility
 
+To reproduce the authorized source-pool audit without loading held-out records into the research process, run the isolated-mode worker below. The first command derives hashes for older development replay inputs from their versioned generator. The second command reads existing label-free locators, hashes the reserved files as bytes and writes aggregates. No held-out outcomes are decoded.
+
+~~~powershell
+$env:PYTHONPATH='src'
+python -m scripts.phase6_exposure_fingerprints
+python -I -S scripts/phase6_source_metadata.py
+python -m scripts.phase6_inventory
+~~~
+
+For a genuine receipt, pass the out-of-band receipt digest to the existing inventory command. The receipt pins both sealed dataset and enrolled sample-manifest hashes. Its exclusion file is a mapping with one nonempty fingerprint list per split, using the keys training, calibration, development and rehearsal. The local gate checks digest equality, counts and collisions. Custodian authentication and near-duplicate semantics are separate evidence.
+
 Run these commands from the repository root. Use clean output paths for new rehearsal versions. The frozen run directory rejects alteration to its checkpoint contract and refuses to overwrite a finalized run.
 
 ```powershell

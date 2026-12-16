@@ -1,5 +1,9 @@
 # Persistent research progress tracker
 
+## Authorized confirmatory metadata audit
+
+The aggregate-only source check verified the reserved ProofWriter pool and found no exact theory overlap with the checked exposed partitions. Confirmatory structural independence and a bound enrollment manifest remain open. [Audit](../../reports/phase6_confirmatory_metadata_audit.md) · [Prospective custody procedure](phase6_confirmatory_custody_proposal.md)
+
 ## Phase VI closeout
 
 The development-only live rehearsal completed under the frozen v1 analysis rules with a common mask and matched optional forwards. The independent metadata receipt and final confirmatory binding remain open. The confirmatory partition is sealed. [Closeout decision](../../reports/phase6_closeout.md) · [Technical appendix and commands](../../reports/phase6_closeout_technical_appendix.md)

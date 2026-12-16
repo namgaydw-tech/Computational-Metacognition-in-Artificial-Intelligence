@@ -1,0 +1,230 @@
+{
+  "confirmatory_inference_run": false,
+  "custody": "local isolated-mode process; no third-party attestation",
+  "exact_project_exposure_checks": {
+    "phase2_contingency": {
+      "checkable_visible_theory_rows": 13,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "077a775e11e127e89b5a714b08970d1c3b6b21dd010734ee032b2c4d47134995",
+      "total_rows": 13,
+      "uncheckable_rows": 0
+    },
+    "phase3_corrected": {
+      "checkable_visible_theory_rows": 213,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "2e303ae0dbcd062becbc353929bb6cd425f8f1ad74d95b943190df455df68b68",
+      "total_rows": 213,
+      "uncheckable_rows": 0
+    },
+    "phase3_original": {
+      "checkable_visible_theory_rows": 213,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "5937cf5ff9877acda13eea20e9a5ebee730b386ec552f953715df212f28e6eeb",
+      "total_rows": 213,
+      "uncheckable_rows": 0
+    },
+    "phase3_qlora/FT01_development.jsonl": {
+      "checkable_visible_theory_rows": 36,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "1d5b0f4ccd375c1c3b20355e1ca7cb24c5e267a082e60278721e5c5a4ffd0884",
+      "total_rows": 36,
+      "uncheckable_rows": 0
+    },
+    "phase3_qlora/FT01_train.jsonl": {
+      "checkable_visible_theory_rows": 126,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "bac0e124c4b2d5c9668f2ac78c5c9066c27b876bbf5409f796029bafefe90d9d",
+      "total_rows": 126,
+      "uncheckable_rows": 0
+    },
+    "phase3_qlora/FT02_development.jsonl": {
+      "checkable_visible_theory_rows": 36,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "390889e16b7600f17cb46facf6c85884567ee0f87567f7942310d0a90b96932f",
+      "total_rows": 36,
+      "uncheckable_rows": 0
+    },
+    "phase3_qlora/FT02_train.jsonl": {
+      "checkable_visible_theory_rows": 126,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "7504ea76b6c1df9f5fc1792c314794e58ea8ec53cb276edb94399fd3f1f6230d",
+      "total_rows": 126,
+      "uncheckable_rows": 0
+    },
+    "phase4": {
+      "checkable_visible_theory_rows": 108,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "4aef400e54886228dee3f4c7e7e444989c8a6aa3544fa64e4f460edf0fb611d9",
+      "total_rows": 108,
+      "uncheckable_rows": 0
+    },
+    "phase4_qlora/FT01_development.jsonl": {
+      "checkable_visible_theory_rows": 72,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "a111a90819de32c8f47832267e0612e6d402abf349f0d2baf7bc5b71a04e027f",
+      "total_rows": 72,
+      "uncheckable_rows": 0
+    },
+    "phase4_qlora/FT01_train.jsonl": {
+      "checkable_visible_theory_rows": 162,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "d175ab93bf496de0efe1e20bb72ef4ffcca9b2bfc9787b2a639ab29272ccb290",
+      "total_rows": 162,
+      "uncheckable_rows": 0
+    },
+    "phase4_qlora/FT02_development.jsonl": {
+      "checkable_visible_theory_rows": 72,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "7a2049bdf6928bb5bfdbcaecc4958f3def2af90c58acf03e15a6780c8cfbaf43",
+      "total_rows": 72,
+      "uncheckable_rows": 0
+    },
+    "phase4_qlora/FT02_train.jsonl": {
+      "checkable_visible_theory_rows": 178,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "88157fe3cd88018106d946a54309777319ae2490f05ec0d3e1c13671ceda4a03",
+      "total_rows": 178,
+      "uncheckable_rows": 0
+    },
+    "phase4_trajectory_train_and_dev": {
+      "checkable_visible_theory_rows": 24,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "2b4524a2348d8f58ab55abda7390c52c7f17499704c0726fc9110cb6a79570d5",
+      "total_rows": 24,
+      "uncheckable_rows": 0
+    },
+    "phase5": {
+      "checkable_visible_theory_rows": 432,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "85fe03706bbf4d44e16b9237b404ec9bc2df312b60eeecfb12cc05cd0cf4d4ff",
+      "total_rows": 432,
+      "uncheckable_rows": 0
+    },
+    "phase5/FT01-V2_development.jsonl": {
+      "checkable_visible_theory_rows": 144,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "00635559e4f9cd420042cec73d3766a1529f9596e466374e994805b98013e5d8",
+      "total_rows": 144,
+      "uncheckable_rows": 0
+    },
+    "phase5/FT01-V2_train.jsonl": {
+      "checkable_visible_theory_rows": 306,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "d60908ba0c94cf270fbad4a362e37399251f920baa4feac9c689b6be2a14507d",
+      "total_rows": 306,
+      "uncheckable_rows": 0
+    },
+    "phase5/FT02-V2_development.jsonl": {
+      "checkable_visible_theory_rows": 144,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "d415732b9d60063dd41078976adf1fd1dfd0a7fa33f22a0700ae24087034a031",
+      "total_rows": 144,
+      "uncheckable_rows": 0
+    },
+    "phase5/FT02-V2_train.jsonl": {
+      "checkable_visible_theory_rows": 158,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "1b38708483fe7a62235bd1028ad86000b9e39d52cbcd63611b3ffc19b6dbe416",
+      "total_rows": 158,
+      "uncheckable_rows": 0
+    },
+    "phase5/FT03_development.jsonl": {
+      "checkable_visible_theory_rows": 288,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "0d3e64d3015027684c73b3cfcdcc4f1ef330a46a745aa19cbc9fb19a2b8d661c",
+      "total_rows": 288,
+      "uncheckable_rows": 0
+    },
+    "phase5/FT03_train.jsonl": {
+      "checkable_visible_theory_rows": 316,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "9194295c9912246c42e4abb26b8d52d614945cf079dd80c3b8e0de175e208c54",
+      "total_rows": 316,
+      "uncheckable_rows": 0
+    },
+    "phase5_trajectory_replay": {
+      "checkable_visible_theory_rows": 72,
+      "exact_theory_overlap_rows": 0,
+      "reconstructed_projection_sha256": "2a84a6ab21f8abcfbf54e0146a44f0bb74687d8cb10291bc9ac9f4e74d5d2b5b",
+      "source_file_sha256": "85a9b18008bdd05a2f49df28e17575760383d2f6d0db710d0a418f1d0347cb37",
+      "total_rows": 72,
+      "uncheckable_rows": 0
+    },
+    "phase6_live_rehearsal": {
+      "checkable_visible_theory_rows": 96,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "7589e51d45cda681653223608d98ef74fb31cf26748994ebfa027253ce24ba04",
+      "total_rows": 96,
+      "uncheckable_rows": 0
+    },
+    "phase6_trajectory_train_and_dev": {
+      "checkable_visible_theory_rows": 240,
+      "exact_theory_overlap_rows": 0,
+      "source_file_sha256": "7000c72817c9a46669ff44938fd67b385dda5e0e06c1507ecbf3570e2947d8f1",
+      "total_rows": 240,
+      "uncheckable_rows": 0
+    }
+  },
+  "exact_proofwriter_partition_checks": {
+    "calibration": {
+      "locator_sha256": "60b16beb98531aca0eb67174f0fc4a97e1c3abb9b0716d96f3f4c1f07b5de661",
+      "rows": 69940,
+      "shared_exact_theory_hashes": 0,
+      "shared_locator_ids": 0,
+      "unique_sample_ids": 69940,
+      "unique_theory_hashes": 8534
+    },
+    "development": {
+      "locator_sha256": "7a05b1b745a857875c1cb1b6953712bb5ef61abc9a1723eec22e42056cc3cada",
+      "rows": 50844,
+      "shared_exact_theory_hashes": 0,
+      "shared_locator_ids": 0,
+      "unique_sample_ids": 50844,
+      "unique_theory_hashes": 6128
+    },
+    "train": {
+      "locator_sha256": "03d025e7e0cc749a36e1c1b3269b2eb5471d52c3972127ebc6d61f86f4ba8458",
+      "rows": 278856,
+      "shared_exact_theory_hashes": 0,
+      "shared_locator_ids": 0,
+      "unique_sample_ids": 278856,
+      "unique_theory_hashes": 33831
+    }
+  },
+  "held_out_locator_pool": {
+    "locator_sha256": "336ec00bf21b020f2f20f005ab138fc34d0fee824d84d47462d866e73b270884",
+    "rows": 100450,
+    "unique_sample_ids": 100450,
+    "unique_theory_hashes": 12143
+  },
+  "held_out_question_label_or_proof_fields_decoded": false,
+  "held_out_source_files": {
+    "depth-0": {
+      "bytes": 34297241,
+      "source_file_sha256": "9e1e6e1ef079a7b5f6477a9c5f318860112ca4331659ee6e0d402d29c2e22198"
+    },
+    "depth-1": {
+      "bytes": 19338142,
+      "source_file_sha256": "380bad7c88f5b02ad91b06fbaa4c47a1ea6fe02d6c7841c5bc41f5623a680bab"
+    },
+    "depth-2": {
+      "bytes": 19488952,
+      "source_file_sha256": "579016c5b2aa7f4716ca82a40fe15c50bb5c42ddfa345c3fb307aeba9c01b9f7"
+    },
+    "depth-3": {
+      "bytes": 20902607,
+      "source_file_sha256": "bec7afffdb4662ce61859acdf397edba12e3ae7bfad1c12ade1629a8bf3b39d6"
+    },
+    "depth-5": {
+      "bytes": 39422870,
+      "source_file_sha256": "c09fad796aaf546d6fcbfc77ecf91f935ffed3c936c2b0e96f4aa57211fad842"
+    }
+  },
+  "protocol_sha256": "ff5a5d3815e5e6a3f5dc02e437af59dffda064ebfd145feb88c6392e44a0a938",
+  "registered_confirmatory_inventory": null,
+  "release_archive_sha256": "bbc5694901e8306d0bd659aa1ad53ccfd02c201864f4b320ffa3777827d1fc26",
+  "source_release": "ProofWriter V2020.12.3, OWA depths 0, 1, 2, 3, 5",
+  "stage": "authorized metadata audit of the existing source pool",
+  "structural_family_count": null,
+  "structural_template_overlap": null
+}
