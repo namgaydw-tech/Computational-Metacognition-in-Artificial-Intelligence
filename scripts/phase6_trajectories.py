@@ -18,7 +18,7 @@ WIDTH = 224
 BUDGETS = (0, WIDTH, 2 * WIDTH, 3 * WIDTH)
 
 
-def make_cases():
+def make_cases(*, include_visible_logic=False):
     rows = []
     for family, shape in enumerate((*TRAIN, *DEVELOPMENT)):
         for lexical in range(3):
@@ -62,6 +62,13 @@ def make_cases():
                              "verification_seconds": verify_seconds,
                              "evidence_available": verifier != "Unknown",
                              "document": phrase(found) + "." if found else None, "gold": target})
+                if include_visible_logic:
+                    rows[-1]["visible_logic"] = {
+                        "facts": [(f.predicate, f.entity, f.negated) for f in facts],
+                        "rules": [([(f.predicate, f.entity, f.negated) for f in r.antecedents],
+                                   (r.consequent.predicate, r.consequent.entity, r.consequent.negated)) for r in rules],
+                        "query": (goal.predicate, goal.entity, goal.negated),
+                    }
     return rows
 
 
