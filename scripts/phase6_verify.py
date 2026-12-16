@@ -67,8 +67,8 @@ def main():
     args = parser.parse_args()
     protocol = Path("docs/research_protocol/phase6_confirmatory_protocol.md")
     record = load(protocol.with_suffix(".sha256.json"))
-    actual = hashlib.sha256(protocol.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
-    if actual != record["sha256"] or record["confirmatory_execution_authorized"]:
+    protocol_sha256 = hashlib.sha256(protocol.read_text(encoding="utf-8").encode("utf-8")).hexdigest()
+    if protocol_sha256 != record["sha256"] or record["confirmatory_execution_authorized"]:
         raise ValueError("Protocol freeze or authorization flag violated")
     remediated = {}
     for phase, source in (("phase3", Path("results/phase3_monitors/metrics.json")),
@@ -126,8 +126,8 @@ def main():
         paired = load(OUTPUT / "paired_development.json")
         reference = {"FT00": (62, 62), "FT01-V2": (103, 83), "FT02-V2": (85, 107), "FT03": (100, 108)}
         for name, expected in reference.items():
-            actual = paired["runs"]["historical"]["model_metrics"][name]
-            if (actual["reasoning_correct"], actual["review"]["archived_frozen"]["correct"]) != expected:
+            historical = paired["runs"]["historical"]["model_metrics"][name]
+            if (historical["reasoning_correct"], historical["review"]["archived_frozen"]["correct"]) != expected:
                 raise ValueError(f"Historical paired count differed for {name}")
         frozen = load(OUTPUT / "phase5_reproduction.json")
         if frozen["cases"] != 432 or frozen["candidate_agreement"] != 432 or frozen["test_opened"]:
@@ -137,7 +137,7 @@ def main():
             or any(len(latency[phase]["serial_seconds"]) != 8 for phase in ("reasoning", "review"))):
             raise ValueError("Incomplete development timing rehearsal")
     (OUTPUT / "run_registry.json").write_text(json.dumps({
-        "run_id": "phase6-verification", "protocol_canonical_text_sha256": actual, "test_opened": False,
+        "run_id": "phase6-verification", "protocol_canonical_text_sha256": protocol_sha256, "test_opened": False,
         "phase5_regulation_replay_correct_out_of_24": replay_phase5_regulation(),
         "historical_monitor_refits": remediated, "trained_adapters": training,
     }, indent=2), encoding="utf-8")
