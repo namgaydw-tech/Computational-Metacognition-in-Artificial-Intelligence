@@ -1,0 +1,14 @@
+{
+  "version": "1.1",
+  "status": "adopted prospectively for enrollment under verified custody",
+  "adopted_on": "2026-12-16",
+  "frozen_v1_sha256": "ff5a5d3815e5e6a3f5dc02e437af59dffda064ebfd145feb88c6392e44a0a938",
+  "canonical_text": "UTF-8 with LF line endings",
+  "sha256": {
+    "docs/research_protocol/phase6_structural_supplement_v1_1.md": "2ad4dc8d7fb1065921b2426a80a1d83856fb54e75dbf39a02a8a10a3cd4ecf61",
+    "scripts/phase6_family.py": "47c1877c17c4023f3710e4769b9c8e775eca68a8ab0ebc7cd72d610e943331fd",
+    "scripts/phase6_structure.py": "5e4a5a411dfbe1515777a1583c12879044290c38cf0ae1bc998c69175eeef1be"
+  },
+  "confirmatory_execution_authorized": false,
+  "reserved_structural_access_executed": false
+}

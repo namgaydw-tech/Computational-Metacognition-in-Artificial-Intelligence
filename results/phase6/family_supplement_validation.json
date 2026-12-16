@@ -1,0 +1,26 @@
+{
+  "algorithm_sha256": "47c1877c17c4023f3710e4769b9c8e775eca68a8ab0ebc7cd72d610e943331fd",
+  "baseline_prototype_report_sha256": "5cb92ee42b5344a6626c085c57a05fb19979ff89b94fd2887d3ad6d7f96fc318",
+  "development_rehearsal_skeleton_overlap": 2,
+  "sources": {
+    "development": {
+      "authored_template_ids": 12,
+      "cases": 96,
+      "conservative_skeletons": 2
+    },
+    "rehearsal": {
+      "authored_template_ids": 12,
+      "cases": 96,
+      "conservative_skeletons": 2
+    },
+    "train": {
+      "authored_template_ids": 18,
+      "cases": 144,
+      "conservative_skeletons": 2
+    }
+  },
+  "stage": "excluded development-only fixtures",
+  "test_opened": false,
+  "train_development_skeleton_overlap": 0,
+  "v1_protocol_sha256": "ff5a5d3815e5e6a3f5dc02e437af59dffda064ebfd145feb88c6392e44a0a938"
+}
