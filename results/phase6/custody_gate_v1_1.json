@@ -1,0 +1,19 @@
+{
+  "run_id": "phase6-v1.1-custody-gate",
+  "assessment_date": "2026-12-16",
+  "source_commit_at_assessment": "4fdf11fbe06851b406a3630136d09b594095bfd5",
+  "supplement_sha256": "2ad4dc8d7fb1065921b2426a80a1d83856fb54e75dbf39a02a8a10a3cd4ecf61",
+  "registered_independent_custodian_found": false,
+  "registered_restricted_runner_found": false,
+  "observations": {
+    "proofwriter_directory_inherited_access": ["Authenticated Users: Modify", "Users: ReadAndExecute"],
+    "wsl_distribution_listed": "Ubuntu",
+    "custody_metadata_directory_present": false
+  },
+  "reserved_structures_inspected": false,
+  "confirmatory_inference_run": false,
+  "eligible_cases": null,
+  "eligible_structural_families": null,
+  "enrolled_manifest_sha256": null,
+  "status": "blocked pending verified custody and certified parent input adapter"
+}

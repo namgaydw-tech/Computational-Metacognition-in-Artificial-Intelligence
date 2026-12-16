@@ -1,5 +1,9 @@
 # Persistent research progress tracker
 
+## Phase VI structural supplement and custody
+
+Adopted and hash-pinned the prospective v1.1 enrollment supplement without changing v1. Exposed validation and deterministic fixture enrollment passed. Reserved inspection requires a registered independent custodian or audited restricted environment. [Supplement](phase6_structural_supplement_v1_1.md) · [Custodian execution procedure](phase6_custodian_handoff_v1_1.md) · [Development manuscript](../../reports/phase6_development_manuscript.md)
+
 ## Structural enrollment review
 
 The exact graph prototype was checked on exposed sources and authored fixtures. V1 requires an approved operational definition for family grouping, near-overlap and enrollment before the reserved structural audit. No confirmatory cases were inspected or enrolled. [Structural feasibility and next gate](../../reports/phase6_structural_independence.md)
