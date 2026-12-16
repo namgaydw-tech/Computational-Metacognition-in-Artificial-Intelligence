@@ -1,0 +1,63 @@
+{
+  "exact_graph_overlap_in_exposed_fixtures": {
+    "constructed_development__independently_authored_unit_rehearsal": 0,
+    "constructed_development__live_development_rehearsal": 12,
+    "constructed_development__proofwriter_exposed_dev_fixture": 0,
+    "constructed_development__proofwriter_exposed_train_fixture": 0,
+    "constructed_training__constructed_development": 0,
+    "constructed_training__independently_authored_unit_rehearsal": 0,
+    "constructed_training__live_development_rehearsal": 0,
+    "constructed_training__proofwriter_exposed_dev_fixture": 0,
+    "constructed_training__proofwriter_exposed_train_fixture": 0,
+    "live_development_rehearsal__independently_authored_unit_rehearsal": 0,
+    "live_development_rehearsal__proofwriter_exposed_dev_fixture": 0,
+    "live_development_rehearsal__proofwriter_exposed_train_fixture": 0,
+    "proofwriter_exposed_dev_fixture__independently_authored_unit_rehearsal": 0,
+    "proofwriter_exposed_train_fixture__independently_authored_unit_rehearsal": 0,
+    "proofwriter_exposed_train_fixture__proofwriter_exposed_dev_fixture": 0
+  },
+  "fixture_runner_sha256": "3477723129f8de8d1291a79caa6fe9f7e8023dd629c18e52a6c59f4252c200ef",
+  "implementation_sha256": "5e4a5a411dfbe1515777a1583c12879044290c38cf0ae1bc998c69175eeef1be",
+  "protocol_v1_sha256": "ff5a5d3815e5e6a3f5dc02e437af59dffda064ebfd145feb88c6392e44a0a938",
+  "run_id": "phase6-development-structural-prototype",
+  "scope": "unapproved exact graph prototype; no enrollment family counts",
+  "sources": {
+    "constructed_development": {
+      "canonicalized": 96,
+      "cases": 96,
+      "distinct_exact_graphs": 12,
+      "state_limit_failures": 0
+    },
+    "constructed_training": {
+      "canonicalized": 144,
+      "cases": 144,
+      "distinct_exact_graphs": 12,
+      "state_limit_failures": 0
+    },
+    "independently_authored_unit_rehearsal": {
+      "canonicalized": 8,
+      "cases": 8,
+      "distinct_exact_graphs": 8,
+      "state_limit_failures": 0
+    },
+    "live_development_rehearsal": {
+      "canonicalized": 96,
+      "cases": 96,
+      "distinct_exact_graphs": 12,
+      "state_limit_failures": 0
+    },
+    "proofwriter_exposed_dev_fixture": {
+      "canonicalized": 40,
+      "cases": 40,
+      "distinct_exact_graphs": 40,
+      "state_limit_failures": 0
+    },
+    "proofwriter_exposed_train_fixture": {
+      "canonicalized": 40,
+      "cases": 40,
+      "distinct_exact_graphs": 40,
+      "state_limit_failures": 0
+    }
+  },
+  "test_opened": false
+}
