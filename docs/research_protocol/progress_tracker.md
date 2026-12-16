@@ -1,5 +1,9 @@
 # Persistent research progress tracker
 
+## Phase VII theoretical synthesis
+
+Expanded the philosophical argument and decision-theoretic framework, audited development claims, and drafted the manuscript and 18 December package. The opaque executable handoff uses frozen v1.1 and remains gated on qualified custody and a certified parent-template adapter. [Manuscript](../../reports/phase7_development_manuscript.md) · [Audit](../../reports/phase7_document_audit.md) · [Custodian package](phase7_custodian_package.md)
+
 ## Phase VI structural supplement and custody
 
 Adopted and hash-pinned the prospective v1.1 enrollment supplement without changing v1. Exposed validation and deterministic fixture enrollment passed. Reserved inspection requires a registered independent custodian or audited restricted environment. [Supplement](phase6_structural_supplement_v1_1.md) · [Custodian execution procedure](phase6_custodian_handoff_v1_1.md) · [Development manuscript](../../reports/phase6_development_manuscript.md)

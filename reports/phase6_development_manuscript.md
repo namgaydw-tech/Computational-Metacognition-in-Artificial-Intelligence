@@ -1,5 +1,7 @@
 # Correctness assessment and intervention value in a computational reasoning system
 
+The [Phase VII manuscript](phase7_development_manuscript.md) expands this draft. The Phase VI text remains the development-stage record from which it was developed.
+
 **Development-stage manuscript · internal research draft**
 
 Namgay D Wangchuk · IIT Kanpur, RISE Winter Research Internship
