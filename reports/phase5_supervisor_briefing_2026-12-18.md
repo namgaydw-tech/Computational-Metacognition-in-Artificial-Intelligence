@@ -1,5 +1,7 @@
 # Computational metacognition in artificial intelligence
 
+**Closeout note for discussion.** The prototype combines a Qwen reasoner, an FT02 answer-review adapter, a visible-evidence symbolic verifier, retrieval, and a decision policy that chooses among answering, retrieval, revision and abstention. The question for attribution is which of these components supplies evidence about the candidate and which changes subsequent computation. The live rehearsal matched coverage and optional forwards against repetition. The unresolved scientific question remains the incremental benefit of the monitoring signal over cheaper control strategies. The confirmatory partition is sealed pending an independent metadata inventory and a final execution binding. [Closeout report](phase6_closeout.md) · [Technical appendix](phase6_closeout_technical_appendix.md)
+
 **Discussion brief for Prof. Lalit Saraswat · 18 December 2026**
 
 Namgay D Wangchuk · IIT Kanpur RISE Winter Research Internship 2026

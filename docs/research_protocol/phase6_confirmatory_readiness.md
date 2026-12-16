@@ -1,5 +1,7 @@
 # Phase VI confirmatory readiness
 
+**Closeout decision · NOT READY — REMAINING BLOCKERS.** The live development rehearsal completed the primary matched comparison, checkpoint recovery and missing-output fault injection. The independent metadata-only cohort receipt and confirmatory execution binding remain pending. The v1 protocol remains unchanged and the confirmatory partition remains sealed. [Closeout findings](../../reports/phase6_closeout.md) · [Metadata preflight](../../results/phase6/closeout_inventory.json)
+
 **Decision · The analysis protocol is frozen for review. Confirmatory execution remains blocked.** The canonical-text SHA-256 of the prospective protocol is recorded next to the specification. Phase VI has no authorization to access the sealed partition. [Protocol](phase6_confirmatory_protocol.md) · [Hash record](phase6_confirmatory_protocol.sha256.json)
 
 | Gate | Decision |

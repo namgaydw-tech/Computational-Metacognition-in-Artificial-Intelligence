@@ -1,0 +1,78 @@
+{
+  "checkpoint_sha256": "c53ebe0aeee9ad1ad78481a88437a828fe2075b462ca8f755c5f7f687a48873a",
+  "commit_at_execution": "31e29fd724d1b964af538ba225ec6d697d46fcd5",
+  "contract_sha256": "08e5682411e9167e798201877f0a69794c6d33a1e539f4e6ec23211a2dbbb592",
+  "coverage": 0.7916666666666666,
+  "elapsed_seconds_this_process": 55.67176949999998,
+  "eligible": 76,
+  "error_counts": {
+    "intact": 27,
+    "repeat": 32
+  },
+  "evaluation_sha256": "7b5fea0adc082d23be14ee30af2c774da9456ec7f75759e52b688cbaac7ee74c",
+  "failures": {},
+  "figure_sha256": "3900970f6fbaf18c9b78595b4377e980286731c49536926af5fc768ea8c6c275",
+  "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "injection": false,
+  "monitoring": {
+    "calibrated_initial_correctness": {
+      "auprc": 0.7888661995741721,
+      "auroc": 0.6916666666666667,
+      "balanced_accuracy": 0.5,
+      "brier": 0.25344104633488557,
+      "correct": 40,
+      "ece_10": 0.09974947528883907,
+      "majority_accuracy": 0.5263157894736842,
+      "mean_estimated_correctness": 0.6256332499013965,
+      "n": 76,
+      "predicted_correct_fraction_at_0_5": 1.0,
+      "prevalence": 0.5263157894736842,
+      "sensitivity": 1.0,
+      "specificity": 0.0
+    },
+    "ft02_correctness": {
+      "auprc": 0.7992559777050251,
+      "auroc": 0.7222222222222223,
+      "balanced_accuracy": 0.5625,
+      "brier": 0.3171937722760425,
+      "correct": 41,
+      "ece_10": 0.33212752880430524,
+      "majority_accuracy": 0.5263157894736842,
+      "mean_estimated_correctness": 0.19418826066937886,
+      "n": 76,
+      "predicted_correct_fraction_at_0_5": 0.06578947368421052,
+      "prevalence": 0.5263157894736842,
+      "sensitivity": 0.125,
+      "specificity": 1.0
+    }
+  },
+  "optional_forwards_each": 95,
+  "optional_serial_component_latency_seconds": {
+    "intact": 25.871209500000077,
+    "repeat": 20.08708990000048
+  },
+  "optional_unpadded_input_tokens": {
+    "intact": 15097,
+    "repeat": 13491
+  },
+  "output_tokens_constrained": 0,
+  "padded_input_positions_each": 21280,
+  "paired_exact_sign_flip_p": 0.125,
+  "paired_family_bootstrap_ci95": [
+    -0.08974358974358974,
+    -0.04878048780487805
+  ],
+  "peak_allocated_bytes": 3242569728,
+  "realized_label_coverage": {
+    "intact": 0.7916666666666666,
+    "repeat": 0.7916666666666666
+  },
+  "resumed_cases": 12,
+  "revision_calls": 14,
+  "risk_difference_intact_minus_repeat": -0.06578947368421051,
+  "run_id": "phase6-closeout-live",
+  "search_calls": 5,
+  "test_opened": false,
+  "total": 96,
+  "verification_calls": 76
+}

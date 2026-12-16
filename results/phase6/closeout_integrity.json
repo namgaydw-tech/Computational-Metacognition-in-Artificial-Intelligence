@@ -1,0 +1,48 @@
+{
+  "artifact_hashes": {
+    "checkpoints/qwen-phase5/FT02-V2/adapter_config.json": "32071b1ca61085479f374e8ff96cd26e34e1fbe1199b82afbca9f40db97064ac",
+    "checkpoints/qwen-phase5/FT02-V2/adapter_model.safetensors": "d83f17e3e54c7cf91a517dbe4163e674d72fee1e621458f92019384935b0d80d",
+    "data/cache/models/Qwen2.5-1.5B-Instruct/config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+    "data/cache/models/Qwen2.5-1.5B-Instruct/generation_config.json": "e558847a8b4402616f1273797b015104dc266fe4b520056fca88823ba8f8ebe6",
+    "data/cache/models/Qwen2.5-1.5B-Instruct/merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+    "data/cache/models/Qwen2.5-1.5B-Instruct/tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "data/cache/models/Qwen2.5-1.5B-Instruct/tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+    "data/cache/models/Qwen2.5-1.5B-Instruct/vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910",
+    "results/runs/phase6_closeout/corpus.jsonl": "41f76e3c0929bd9a2eeec94f0563d79dbedb2972aee33d070a409a5619973e6b",
+    "results/runs/phase6_closeout/inputs.jsonl": "7589e51d45cda681653223608d98ef74fb31cf26748994ebfa027253ce24ba04",
+    "scripts/phase5_data.py": "96498649f2b48d1ff97fb226a268d6118fefa35b8f254bc0136c4507a23fec55",
+    "scripts/phase5_exact.py": "8d37f205224b5f62c6e88c8cd384ed7e0ea7f62a3bae8e782c77d8dc20ab58ed",
+    "scripts/phase6_closeout.py": "250ccab40a8e331f21e52f2b691a0adf1c900cb05d52de650784bf9eed330799",
+    "scripts/phase6_trajectories.py": "127d39805d1053c02a8755246f5442883bc12ba92d7b1bb74b004344d8cd73b7"
+  },
+  "independent_invocations_equal_before_terminal_failure_injection": true,
+  "independently_recounted_errors": {
+    "faults": {
+      "intact": 28,
+      "repeat": 33
+    },
+    "live": {
+      "intact": 27,
+      "repeat": 32
+    }
+  },
+  "injected_absences": {
+    "intact": 1,
+    "repeat": 1
+  },
+  "inventory_sha256": "7962ccc8acb30aafcdae32a1eee204323cf79250fe1a0040fa951616cd72e52c",
+  "policy_and_calibrator_sha256": {
+    "checkpoints/phase3_monitors/MC02_calibrated_confidence.joblib": "e341d29f89d6a874cdbabdb109f0d0d586c269cc73638c8902dae93910d464e2",
+    "checkpoints/phase6/action_values.joblib": "6a8cf703aade5338583fbc13b062901b62b3be8598b192ff8fa29049a9093ac0"
+  },
+  "protocol_sha256": "ff5a5d3815e5e6a3f5dc02e437af59dffda064ebfd145feb88c6392e44a0a938",
+  "rehearsal_contract_sha256": "08e5682411e9167e798201877f0a69794c6d33a1e539f4e6ec23211a2dbbb592",
+  "resumed_decisions": 12,
+  "run_id": "phase6-closeout-final-integrity",
+  "source_checkpoint_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "test_opened": false,
+  "verified_reports": {
+    "faults": "e7cddbc5f284f38ceb2f6bc32b338b2da9da695585c8a255383422b4b5c69b71",
+    "live": "591d6642d56940384d5e61ea65a248951d22ea944c28fd132cd234f15c50d90f"
+  }
+}

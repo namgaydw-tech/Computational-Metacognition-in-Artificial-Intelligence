@@ -1,5 +1,9 @@
 # Persistent research progress tracker
 
+## Phase VI closeout
+
+The development-only live rehearsal completed under the frozen v1 analysis rules with a common mask and matched optional forwards. The independent metadata receipt and final confirmatory binding remain open. The confirmatory partition is sealed. [Closeout decision](../../reports/phase6_closeout.md) · [Technical appendix and commands](../../reports/phase6_closeout_technical_appendix.md)
+
 ## Phase VI replication
 
 The Phase V reference remains immutable. The verifier incident was traced across five snapshots, and the Phase III and IV monitors were rebuilt from evidence-derived fields. Three controlled initialization seeds per objective completed training and paired scoring. Review tuning improved fixed-candidate assessment, and the joint objective had unstable decision thresholds across seeds. In the held-out trajectory study, FT02 review increased compute without improving correctness over the score-free action-value policy. The confirmatory analysis protocol is frozen for review, and the test partition is sealed. [Execution state](phase6_execution_state.md) · [Development results](phase6_development_results.md) · [Provenance audit](phase6_leakage_incident.md)

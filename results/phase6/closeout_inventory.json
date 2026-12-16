@@ -1,0 +1,17 @@
+{
+  "blocker": "Independent opaque receipt, exposure inventory and out-of-band receipt hash required",
+  "files_present": {
+    "exclusions": false,
+    "receipt": false
+  },
+  "inventory": null,
+  "maximum_family_size": 8,
+  "planned_candidates": 960,
+  "planned_effective_covered_count": 451.8,
+  "planned_families": 120,
+  "planned_target_coverage": 0.8,
+  "protocol_sha256": "ff5a5d3815e5e6a3f5dc02e437af59dffda064ebfd145feb88c6392e44a0a938",
+  "run_id": "phase6-metadata-only-inventory",
+  "status": "blocked",
+  "test_opened": false
+}
