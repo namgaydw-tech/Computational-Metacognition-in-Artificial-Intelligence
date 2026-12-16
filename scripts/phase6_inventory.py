@@ -14,7 +14,8 @@ HEX_DIGEST = re.compile(r"[0-9a-f]{64}")
 
 
 def audit(receipt, exclusions):
-    expected = {"dataset_release", "normalization_version", "sealed_manifest_sha256", "protocol_sha256",
+    expected = {"dataset_release", "normalization_version", "sealed_dataset_sha256", "sealed_manifest_sha256",
+                "protocol_sha256",
                 "exclusion_sha256", "exclusion_partitions", "independent_custodian", "structural_audit",
                 "near_duplicate_audit", "cases"}
     if set(receipt) != expected or receipt["protocol_sha256"] != protocol_hash():
@@ -25,25 +26,33 @@ def audit(receipt, exclusions):
         raise ValueError("Missing custodian or provenance")
     if (set(receipt["exclusion_partitions"]) != SOURCES
         or receipt["structural_audit"] is not True or receipt["near_duplicate_audit"] is not True
-        or any(not HEX_DIGEST.fullmatch(receipt[k]) for k in ("sealed_manifest_sha256", "exclusion_sha256"))):
+        or any(not HEX_DIGEST.fullmatch(receipt[k]) for k in
+               ("sealed_dataset_sha256", "sealed_manifest_sha256", "exclusion_sha256"))):
         raise ValueError("Missing attested independence, deduplication or manifest binding")
-    if not exclusions:
-        raise ValueError("Empty exclusion inventory")
+    if not isinstance(exclusions, dict) or set(exclusions) != SOURCES or any(
+        not isinstance(rows, list) or not rows for rows in exclusions.values()
+    ):
+        raise ValueError("Exclusion inventory must enumerate every exposed partition")
     rows = receipt["cases"]
-    for row in [*rows, *exclusions]:
+    for row in [*rows, *(row for group in exclusions.values() for row in group)]:
         if set(row) != FINGERPRINTS or any(not HEX_DIGEST.fullmatch(value) for value in row.values()):
             raise ValueError("Only opaque sample, theory, template and instance digests are accepted")
+    overlaps = {split: {} for split in sorted(exclusions)}
     for kind in FINGERPRINTS:
         identifiers = {row[kind] for row in rows}
         if kind != "template" and len(identifiers) != len(rows):
             raise ValueError(f"Repeated {kind} fingerprint")
-        if identifiers & {row[kind] for row in exclusions}:
-            raise ValueError(f"Exposed-partition {kind} overlap")
+        for split, exposure in exclusions.items():
+            overlaps[split][kind] = len(identifiers & {row[kind] for row in exposure})
+            if overlaps[split][kind]:
+                raise ValueError(f"Exposed-partition {kind} overlap in {split}")
     templates = Counter(row["template"] for row in rows)
     if len(rows) < 960 or len(templates) < 120 or max(templates.values()) > 8:
         raise ValueError("Inventory does not satisfy the frozen enrollment plan")
     return {"candidates": len(rows), "structural_families": len(templates),
-            "maximum_family_size": max(templates.values()), "sealed_manifest_sha256": receipt["sealed_manifest_sha256"]}
+            "maximum_family_size": max(templates.values()), "overlap_counts": overlaps,
+            "sealed_dataset_sha256": receipt["sealed_dataset_sha256"],
+            "sealed_manifest_sha256": receipt["sealed_manifest_sha256"]}
 
 
 def main():

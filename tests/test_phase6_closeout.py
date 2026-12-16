@@ -24,13 +24,17 @@ def test_metadata_inventory_rejects_template_overlap_even_with_distinct_samples(
              for i in range(960)]
     receipt = {
         "dataset_release": "test fixture", "normalization_version": "fixture-v1",
-        "sealed_manifest_sha256": digest("fixture"), "protocol_sha256": protocol_hash(),
+        "sealed_dataset_sha256": digest("dataset"), "sealed_manifest_sha256": digest("fixture"),
+        "protocol_sha256": protocol_hash(),
         "exclusion_sha256": digest("others"), "exclusion_partitions": [
             "training", "calibration", "development", "rehearsal",
         ], "independent_custodian": "fixture", "structural_audit": True, "near_duplicate_audit": True,
         "cases": cases,
     }
     excluded = {k: digest(f"prior-{k}") for k in cases[0]}
-    assert audit(receipt, [excluded])["structural_families"] == 120
+    inventory = {split: [excluded] for split in receipt["exclusion_partitions"]}
+    assert audit(receipt, inventory)["structural_families"] == 120
+    with pytest.raises(ValueError, match="every exposed partition"):
+        audit(receipt, {"training": [excluded]})
     with pytest.raises(ValueError, match="template overlap"):
-        audit(receipt, [dict(excluded, template=cases[0]["template"])])
+        audit(receipt, dict(inventory, rehearsal=[dict(excluded, template=cases[0]["template"])]))
