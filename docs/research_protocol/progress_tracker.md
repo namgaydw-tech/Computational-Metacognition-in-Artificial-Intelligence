@@ -1,5 +1,9 @@
 # Persistent research progress tracker
 
+## Structural enrollment review
+
+The exact graph prototype was checked on exposed sources and authored fixtures. V1 requires an approved operational definition for family grouping, near-overlap and enrollment before the reserved structural audit. No confirmatory cases were inspected or enrolled. [Structural feasibility and next gate](../../reports/phase6_structural_independence.md)
+
 ## Authorized confirmatory metadata audit
 
 The aggregate-only source check verified the reserved ProofWriter pool and found no exact theory overlap with the checked exposed partitions. Confirmatory structural independence and a bound enrollment manifest remain open. [Audit](../../reports/phase6_confirmatory_metadata_audit.md) · [Prospective custody procedure](phase6_confirmatory_custody_proposal.md)
