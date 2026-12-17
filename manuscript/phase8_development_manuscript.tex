@@ -1,0 +1,139 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,float,graphicx}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/phase8/}}
+\setlength{\parskip}{0.45em}
+\setlength{\parindent}{0pt}
+\hypersetup{pdftitle={Computational Metacognition in Artificial Intelligence},pdfauthor={Namgay D Wangchuk}}
+\input{results}
+
+\title{\textbf{Computational Metacognition in Artificial Intelligence}\\[0.5em]
+\large Integrating Philosophical Theories of Cognition with Empirical Reasoning Systems}
+\author{Namgay D Wangchuk\\IIT Kanpur, RISE Winter Research Internship 2026\\
+Supervisor: Prof.\ Lalit Saraswat}
+\date{Phase VIII development-stage manuscript}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Under what conditions does assessing the reliability of a conclusion help a computational system decide whether to answer, retrieve evidence, revise, or abstain? We connect philosophical accounts of cognitive computation to the distinct empirical questions of assessment, monitoring, and regulation. A finite decision example shows that a better forecast of current correctness can yield lower attainable decision value when it omits information about intervention outcomes. Across \numberTheories{} shared development theories and three seeds per training objective, the paired relative specialization effect was \specializationEffect{} percentage points. In a \replayCount-case development replay, integrated review and a score-free refit each answered \integratedCorrect{} cases correctly. The score-free refit consumed fewer optional padded input positions and had higher mean utility under the recorded cost schedule. Signal perturbations changed policy choices. These results motivate separate tests of forecast quality, causal dependence, and practical control value. Independent confirmatory execution is pending custody and parent-template certification.
+\end{abstract}
+
+\section{Cognition, monitoring, and regulation}
+
+We use \emph{first-order cognition} in a restricted functional sense: a reasoning process transforms a question and its available evidence into a conclusion. A computational explanation specifies the relevant states and transformations and gives evidence that the system realizes them. \emph{Correctness assessment} targets the conclusion and can operate on a candidate made by any source. \emph{Monitoring} supplies information about the reasoning activity of a specified system. \emph{Regulation} uses information to influence what that system does next. We use \emph{functional computational metacognition} for a composite with demonstrated pathways in both directions. We assess whether that loop improves decisions as a separate empirical question.
+
+Flavell distinguishes knowledge about cognition, experiences, task goals, and strategies in a developmental account \cite{flavell}. Our correctness estimates and action variables operationalize selected functional roles. Flavell's category of conscious experience has no observable counterpart here. Nelson and Narens distinguish information flow from object level to meta level and control in the reverse direction \cite{nelson}. We inherit that distinction from metamemory. Our extension specifies candidate provenance, intervenes on a particular signal in a realized policy, and compares the utility of the resulting control choices.
+
+\subsection{Four accounts and their consequences for the study}
+
+\textbf{Pylyshyn.} Computation is an empirical hypothesis about cognitive processing. Strong equivalence concerns underlying processing, beyond agreement on the input-output function \cite{pylyshyn80,pylyshyn84}. In this study the semantic labels, evidence, and review targets specify proposed representational roles. A correct label, a plausible critique, or a successful revision leaves the model's procedure underdetermined. Our behavioral controls help identify roles at the interface. They do not test Pylyshyn's cognitive-impenetrability criterion or show that the model implements a psychological reasoning algorithm.
+
+\textbf{Piccinini.} Concrete computation depends on an organized functional mechanism operating on suitable vehicles according to rules \cite{piccinini}. This motivates identifying the reasoner, reviewer, verifier, and controller, and tracing which scores, labels, and evidence move between them. These interfaces are inspectable at the software level. They do not establish a complete account of the physical realization or a neuron-level decomposition of the review function. Piccinini's characterization of concrete computation and Pylyshyn's account of cognitive explanation answer different questions about mechanism and explanatory adequacy.
+
+\textbf{Chalmers.} A computational description must map to a causal organization that supports the relevant transitions under counterfactual variation \cite{chalmers}. Our fixed-policy score substitutions probe a specific causal dependency because the replay holds other inputs fixed while changing the score given to the controller. They cover part of the implemented composite and do not establish its entire mapping, cognition in general, or any claim about experience. The refit comparison has a different purpose. It estimates what happens when the fitted control package is replaced.
+
+\textbf{van Gelder.} The nature hypothesis concerns what cognitive agents are, while the knowledge hypothesis concerns the explanatory role of dynamics \cite{vangelder}. Within our engineered system a dynamical description could track how budget, evidence, insistence on a conclusion, and opportunities for correction evolve together. The bounded trials have insufficient history and temporal coupling to test such an explanation. A discrete implementation alone settles neither the explanatory priority of dynamics nor the nature of cognition.
+
+\subsection{System boundary and contribution}
+
+An external verifier that simply supplies a replacement label may improve accuracy by solving the object-level problem. When its discrepancy with the reasoner's output is fed to a policy that changes later reasoning, it can help realize monitoring at the composite boundary. Neither case establishes privileged access by the model to its internal computation. Judging one's own previously emitted candidate is informative about transfer across candidate sources and leaves the route to that judgment open.
+
+The monitoring-control distinction and the value of computation both precede this work \cite{nelson,russell}. The contribution here is a concrete functional attribution criterion for this composite, a decision example specific to correctness forecasting and evidence acquisition, and an empirical decomposition into assessment skill, causal dependence of choices, and incremental decision value. The experiment is a development study of these operational criteria. It does not arbitrate the four philosophical accounts.
+
+\section{A correctness forecast and a decision signal}
+\label{sec:formal}
+
+Let \(H\) be a candidate, \(L\) its predictive label distribution, and \(c=\max_y L(y)\) its maximum class probability. With \(Y_0=\mathbf{1}\{H\text{ is correct}\}\), write \(p(S)\) for an estimate of \(\Pr(Y_0=1\mid S)\) from available observations \(S\). Calibration is \(\mathbb E[Y_0\mid p]=p\) almost surely. Brier loss measures squared forecast error. AUROC measures ranking. A feasible decision maximizes expected terminal reward minus cost for an action \(a\):
+\begin{equation}
+ Q(s,a)=\mathbb E[R(Y_a,a)-K_a\mid S=s],
+ \qquad \pi^*(s)\in\operatorname*{arg\,max}_{a\in\mathcal A(s)} Q(s,a).
+\end{equation}
+Here \(Y_a\) is terminal correctness under action \(a\), \(K_a\) is its cost, and \(\mathcal A(s)\) is the feasible set given the observed state, including budget. Payoffs for abstention are specified by \(R\). The actual controller is fitted and may fail to attain this optimum.
+
+Consider two equally likely states. Immediate answering has correctness probability \(0.60\) in either. Retrieval costs \(0.10\), raises correctness to \(0.90\) in the first state, and leaves it at \(0.60\) in the second. With reward one for success and zero for failure, retrieval has net values \(0.80,0.50\), while answering yields \(0.60\) in both. The calibrated score \(M=0.60\) has expected Brier loss \(0.2400\). A score \(N\) that reports \(0.59\) and \(0.61\) in the two states has loss \(0.2401\). With only \(M\), the optimal policy retrieves in both states for \(0.65\); with \(N\), a policy that knows the encoding retrieves only in the first state for \(0.70\). The score-quality ordering and the optimal utility ordering therefore disagree. Appendix~\ref{app:math} gives the proof and its assumptions.
+
+\section{Development design and data integrity}
+
+The frozen reasoner emits a constrained True, False, or Unknown label from visible facts and rules. Unknown is an open-world verdict. Abstention is a decision to withhold a verdict. The review prompt gives visible evidence and a candidate and asks for Correct or Incorrect. The verifier can read admissible evidence and the controller can request BM25 retrieval after it chooses search. Fit and evaluation use separate ledgers from inference inputs. Gold labels, offline action outcomes, withheld evidence, and proof annotations stay in the scoring path. Post-retrieval evidence is available to the chosen branch after the retrieval decision.
+
+The public source is ProofWriter OWA V2020.12.3 \cite{tafjord}. Authored logical tasks supplement benchmark examples. Generated trajectories are split by theory and design template before examples are scored. The three-way label task and fixed-candidate review share \numberTheories{} development theories. The frozen model produced the archived review candidates. Regulation uses a different constructed replay with 144 fit and 96 development trajectories. Its exposed original design groups cover modes including diagnostic, redundant, misleading, and unavailable evidence. Under the later, more conservative v1.1 criteria these development scenarios reduce to two unsigned skeletons, both represented in the live rehearsal. The original grouping is therefore a limited basis for uncertainty.
+
+The base is Qwen2.5-1.5B-Instruct at the \href{https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306}{pinned upstream revision}. QLoRA trains low-rank adapters while the NF4-quantized base is frozen \cite{dettmers}. The three objectives are reasoning (FT01-V2), correctness review (FT02-V2), and joint training (FT03). Phase VI varied initialization and trainer seeds together. Each of nine runs completed 24 optimizer steps, used the inherited validation procedure, and reloaded with matching adapter tensors and zero drift on the recorded reload probe. The 14 saved adapters span two Phase IV pilots, three Phase V development runs, and these nine seed runs. Configuration, data hashes, device metadata, checkpoints, probes, and losses are identified in the reproducibility supplement.
+
+A legacy synthetic verifier feature used reference labels. The remediation independently reconstructed that feature from admissible evidence. Across 130 archived synthetic entries there were zero numeric changes, and the historical Phase III and IV monitor features reproduced exactly. Those results establish numerical continuity under the corrected construction. The historical occurrence remains a provenance defect. The Phase V exact NF4 collection reproduction agreed on all 432 recorded candidates and their maximum label probabilities. Public model pretraining exposure remains unknown.
+
+\section{Reasoning, correctness assessment, and calibration}
+\label{sec:assessment}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Correct counts (reasoning/review)} & \multicolumn{2}{c}{Mean accuracy} & Review \\
+Objective & 20261218 & 20261219 & 20261220 & Reasoning & Review & AUROC\\
+\midrule
+\seedResults
+\bottomrule
+\end{tabular}
+\caption{Each task has \numberTheories{} development theories per block. Reasoning and review means give equal weight to seed blocks. Frozen results repeat the same baseline. Review uses archived frozen candidates.}
+\label{tab:seed}
+\end{table}
+
+Table~\ref{tab:seed} and Figure~\ref{fig:training} show relative specialization. The interaction adds the reasoning-only edge on reasoning to the review-only edge on review. The exploratory estimate is \(+\specializationEffect\) percentage points, with a crossed-bootstrap 95\% interval \specializationInterval{}. The reasoning-only edge on reasoning spans zero. The interaction can coexist with limited evidence for a reasoning-only advantage. Three seed blocks give limited information about training variance. Two joint seeds label every shared candidate Correct at the fixed threshold although ranking still carries information. Joint training led on mean reasoning accuracy. Threshold miscalibration, response priors, and objective interference remain possible explanations.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{training.pdf}
+\caption{Development task accuracy and paired contrasts. Dots and squares represent seed-block accuracies; short lines mark means. Contrast intervals resample theories and seed blocks in a crossed bootstrap.}
+\label{fig:training}
+\end{figure}
+
+The fixed candidates were correct in \(62/144=43.1\%\) of cases, yielding a \(56.9\%\) always-Incorrect baseline. Review-only achieves balanced accuracy and AUROC of \sharedReview{} on the frozen candidate pool and \ownReview{} on its own candidates. Candidate difficulty and prevalence vary by source. The comparison measures transfer across candidate distributions and leaves the origin of the assessment signal open.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Phase V monitor & Brier loss & AUROC & ECE (10 bins)\\
+\midrule
+\monitorResults
+\bottomrule
+\end{tabular}
+\caption{Correctness estimation on the Phase V development cohort with 144 theories. MC01 treats maximum label probability as a raw score for comparison. MC05 and MC06 can use full visible-evidence verifier information.}
+\label{tab:monitor}
+\end{table}
+
+In the distinct Phase V development analysis, calibration lowered Brier loss from \(0.266\) to \(0.189\) with unchanged AUROC, and the internal logistic model lowered Brier loss further to \(0.169\) (Table~\ref{tab:monitor}). A paired theory bootstrap for the internal model's AUROC difference from calibrated confidence spans zero. Verifier-only ranking reached ceiling on this cohort, limiting its usefulness for establishing incremental benefit from internal signals. Across settings the review score and maximum predicted label probability have different targets.
+
+\section{Regulation and causal controls}
+
+In the primary setting, integrated review and the score-free refit each answer \scoreFreeCorrect{} of \replayCount{} correctly at full coverage. The score-free refit uses \scoreFreePositions{} optional padded input positions compared with \integratedPositions{} and has higher mean utility (\(0.311\) versus \(0.283\)). Equal observed accuracy on this cohort gives no estimate of population equivalence. Unconditional revision obtains \revisionCorrect{} correct at \revisionPositions{} optional padded positions and mean utility \(0.378\), the highest among the primary rows shown. Integrated review exceeds seeded matched repetition (56 correct, utility \(0.139\)). Greedy matched repetition obtains 62 (utility \(0.264\)). The matched arms use 116 optional case-level forwards and 25,984 padded positions each. Unpadded tokens, verifier and retrieval work, and latency differ, so these matches define specific resource dimensions.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{regulation.pdf}
+\caption{Primary-cost development replay with a per-case cap of 448 optional padded positions. The selected arms have full coverage. Mean utility uses the archived reward and cost schedule. Panel B reports aggregate optional padded input positions over cases.}
+\label{fig:regulation}
+\end{figure}
+
+With the controller fixed, replacing its review input by \(0.5\) changes \constantActions{} choices with \constantCorrect{} correct. Inverting the score changes \invertedActions{} with \invertedCorrect{} correct. Within-evidence-stratum shuffling averages utility \shuffleUtility{} compared with \integratedUtility{} intact. These interventions show causal sensitivity of the implemented choice rule on tested cases. The score-free refit changes both the available signal and fitted rule. Together they give grounds to question the score's practical benefit in this environment, while leaving open whether another policy or intervention distribution could use it. The score ranks initial correctness better than the raw confidence score here, but it ranks retrieval and revision corrections less well. Only four retrieval corrections are observed.
+
+Separate offline and live rehearsals implement a shared confidence-eligibility mask (76 of 96 development cases). On that mask the offline replay recorded 26 versus 33 errors and the live rehearsal recorded 27 versus 32. In each rehearsal both arms used 95 optional case-level forwards and 21,280 padded positions. The exact two-sided family sign-flip test gives \(p=0.125\) for each under four original design groups. This resolution and the coarse development structure support feasibility and an observed effect direction. They cannot establish independent confirmatory evidence. The live checkpoint resumed after 12 cases. The separate injected-fault exercise increased the error count by one per arm with the same denominator.
+
+\section{Implications and limitations}
+
+The results support a restricted behavioral claim: the adapted reviewer learns aspects of correctness assessment on a fixed candidate distribution, and its output can participate in a realized feedback pathway. They challenge the idea that improving this score automatically yields a better decision about retrieval or revision. The mathematical example gives one way this can happen. The empirical comparisons do not identify that explanation uniquely. Visible evidence may make the review signal redundant, the training data may emphasize candidate plausibility over recoverability, or the fitted action model may fail to exploit useful variation. Longer feedback sequences, matched candidate-source comparisons, and held-out decision environments could distinguish these possibilities.
+
+Accuracy here measures the semantic conclusion. It cannot establish valid internal proofs, privileged introspective access, genuine understanding, or subjective experience. Narrow model scale, fixed prompts, small seed and family counts, public benchmark exposure, and the selected operational costs constrain generalization. The counterexample establishes a logical possibility under stated utility and information assumptions. It does not say that a less calibrated forecast is generally the better decision signal.
+
+The confirmatory protocol and structural supplement are frozen. Independent custody and a certified parent-template input adapter are prerequisites. The enrolled cohort would require 960 unique-theory cases from at least 120 eligible independent families, with at most eight per family. No enrolled sample or signed execution binding exists. The reserved partition remains sealed for this phase.
+
+\appendix
+\input{mathematical_appendix}
+\input{experimental_appendix}
+\input{references}
+\end{document}

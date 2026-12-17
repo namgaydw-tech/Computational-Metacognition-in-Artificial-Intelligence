@@ -1,0 +1,3 @@
+mode,eligible,total,integrated_errors,repeat_errors,risk_difference,forwards_each,padded_positions_each,p_two_sided
+Offline replay,76,96,26,33,-0.09210526315789473,95,21280,0.125
+Live,76,96,27,32,-0.06578947368421051,95,21280,0.125

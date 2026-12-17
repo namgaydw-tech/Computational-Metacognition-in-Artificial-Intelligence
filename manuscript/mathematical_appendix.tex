@@ -1,0 +1,25 @@
+\section{Decision value and information}
+\label{app:math}
+
+\subsection{Exact two-state counterexample}
+
+Let \(U\in\{u_1,u_2\}\) be equiprobable. The conditional distribution of \(Y_0\) is Bernoulli with mean \(3/5\) in both states. A joint realization consistent with the marginal action outcomes uses a uniform variable \(Z\) independent of \(U\): set \(Y_0=\mathbf{1}\{Z\leq 3/5\}\), \(Y_{\text{retrieve}}=\mathbf{1}\{Z\leq q(U)\}\), with \(q(u_1)=9/10\) and \(q(u_2)=3/5\). The argument requires only the marginals. The policy observes exclusively one score. Both actions are always feasible and score acquisition has equal cost.
+
+For any deterministic score \(f(U)\), conditional squared-loss decomposition gives
+\[
+\mathbb E[(Y_0-f(U))^2]
+ = \tfrac{3}{5}\tfrac{2}{5}+\mathbb E[(\tfrac35-f(U))^2].
+\]
+Thus \(M=3/5\) minimizes Brier loss. Score \(N\in\{59/100,61/100\}\), taking a distinct value in each state, adds exactly \(1/10000\). The best policy with \(M\) has only constant actions, or random mixtures of them. Its value is the greater of \(3/5\) and \((4/5+1/2)/2=13/20\). A policy using \(N\) can invert the encoding and act statewise, yielding \((4/5+3/5)/2=7/10\). The resulting gain of \(1/20\) comes from the state tag, although \(N\) is miscalibrated for \(Y_0\). A score with the original calibration and a separate state tag would preserve both properties.
+
+\subsection{When an observation is sufficient for the action choice}
+
+Let \(U\) and the action set be finite, with nonempty feasible sets \(\mathcal A(u)\). Write \(v(u,a)=\mathbb E[R(Y_a,a)-K_a\mid U=u]\) for feasible actions. Let \(T=g(U)\) be the policy's observation. Require any action used on an observation cell to be feasible in every positive-probability state in that cell. A \(T\)-measurable policy matches the full-state optimum if and only if each positive-probability cell contains an action common to all the maximizing sets:
+\[
+ \bigcap_{\substack{u:g(u)=t\\\Pr(U=u)>0}}
+ \operatorname*{arg\,max}_{a\in\mathcal A(u)} v(u,a) \ne\varnothing
+ \qquad\text{for each }t\text{ with }\Pr(T=t)>0.
+\]
+Choosing a common maximizer in each cell proves sufficiency. For necessity, statewise regret is nonnegative. Zero expected regret forces every action used with positive probability to maximize in every positive-probability state in its cell. The same reasoning applies to random policies. For example, answering versus abstaining can have a choice determined by correctness if all other payoffs, costs, and feasible actions are fixed. Retrieval can introduce additional state-dependent values.
+
+If a finer observation recovers a coarser one, each feasible coarse rule is also implementable by the fine observer, under the same budgets, costs, and action definitions. Inclusion of the policy classes yields the weak value ordering. This is a special nested-information argument related to Blackwell's comparison of experiments \cite{blackwell}. It differs from ordering two forecasts by loss for a single event. Additional effort spent acquiring a signal must enter the value calculation. A learned policy also has approximation and estimation error, so the optimum under a more informative observation does not guarantee an empirical gain.

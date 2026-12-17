@@ -1,0 +1,113 @@
+\documentclass[12pt]{article}
+\usepackage[paperwidth=254mm,paperheight=142.875mm,margin=13mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\input{results}
+\definecolor{navy}{HTML}{183144}
+\definecolor{teal}{HTML}{006F67}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.8em}
+\newcommand{\topic}[2]{\newpage{\color{teal}\sffamily\bfseries #1}\par
+  \vspace{1mm}{\color{navy}\LARGE\sffamily\bfseries #2}\par\smallskip}
+\newcommand{\prompt}[1]{\vfill{\color{teal}\large\sffamily #1}\par}
+\hypersetup{pdftitle={Computational Metacognition | Supervisor Discussion},pdfauthor={Namgay D Wangchuk}}
+
+\begin{document}
+{\color{teal}\sffamily\bfseries IIT KANPUR \enspace / \enspace RISE WINTER RESEARCH INTERNSHIP}
+\vspace{15mm}
+
+{\color{navy}\sffamily\bfseries\Huge Computational Metacognition\\[2mm] in Artificial Intelligence}
+
+{\Large Integrating philosophical theories of cognition with empirical reasoning systems}
+\vfill
+{\large Namgay D Wangchuk \hfill Supervisor: Prof.\ Lalit Saraswat}
+
+18 December 2026 \enspace / \enspace Development-stage research
+
+\topic{RESEARCH QUESTION}{When does assessing a conclusion improve the next decision?}
+\large
+\textbf{First-order cognition} produces a conclusion from the question and evidence.
+
+\textbf{Correctness assessment} estimates whether that conclusion is right.
+
+\textbf{Monitoring and control} connect information about a reasoning process to changes in its next action.
+
+\prompt{A system can estimate an answer's reliability and still have little information about whether retrieval will help.}
+
+\topic{SYSTEM BOUNDARY}{What makes a verifier part of a feedback loop?}
+\large
+In the composite, the reasoner produces a candidate. A reviewer or verifier supplies information. A controller may then answer, retrieve, revise, or abstain.
+
+An independent solver can improve the answer through replacement. Its discrepancy can serve a monitoring role when it is tied to the reasoner's performance and affects further reasoning.
+
+\prompt{What additional evidence would justify attributing monitoring to the model itself?}
+
+\topic{FORMAL RESULT}{Better correctness forecasting can yield lower decision value}
+\large
+Two equally likely states have current correctness \(0.60\). Retrieval raises accuracy to \(0.90\) in one state, leaves the other at \(0.60\), and costs \(0.10\).
+
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Policy's observation & Brier loss & Best attainable utility\\
+\midrule
+Constant \(0.60\) & \(0.2400\) & \(0.65\)\\
+State-specific \(0.59\) and \(0.61\) & \(0.2401\) & \(0.70\)\\
+\bottomrule
+\end{tabular}
+
+\prompt{The second score carries state information about recoverability.}
+
+\topic{PHILOSOPHICAL FOUNDATIONS}{Four accounts put different demands on the explanation}
+\large
+\textbf{Pylyshyn} asks what underlying process explains performance.
+
+\textbf{Piccinini} asks which organized components and vehicles realize a computational function.
+
+\textbf{Chalmers} asks whether the implementation supports the relevant counterfactual transitions.
+
+\textbf{van Gelder} asks what temporal organization explains. Here we observe a bounded decision.
+
+\prompt{Flavell and Nelson--Narens supply the psychological roles. This project tests selected functional relations.}
+
+\topic{TASKS AND DATA}{What did the trained models actually learn?}
+\large
+Across three seeds and \numberTheories{} development theories, reasoning-only and review-only adapted differently. The exploratory relative specialization effect was \(+\specializationEffect\) percentage points.
+
+Review-only averaged \reviewOnlyAccuracy{} on fixed candidates. Joint training led in mean reasoning accuracy but two seeds said Correct for every shared candidate at the fixed threshold.
+
+\prompt{Assessment of an emitted candidate leaves the route to the judgment open.}
+
+\topic{POLICY COMPARISONS}{A sensitive controller can add little practical value}
+\large
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Policy & Correct /\replayCount & Optional padded positions\\
+\midrule
+Integrated review & \integratedCorrect & \integratedPositions\\
+Score-free refit & \scoreFreeCorrect & \scoreFreePositions\\
+Unconditional revision & \revisionCorrect & \revisionPositions\\
+\bottomrule
+\end{tabular}
+
+Fixing the score to \(0.5\) changed \constantActions{} choices with \constantCorrect{} correct. Unconditional revision obtained the highest mean utility among the shown policies.
+
+\prompt{The controls reveal a gap between sensitivity to a score and useful decisions.}
+
+\topic{RESEARCH STATUS}{Which questions remain open?}
+\large
+The main replay, offline common-coverage rehearsal, and live rehearsal are distinct development exercises. The rehearsals establish execution feasibility under their recorded matching dimensions.
+
+Open questions include transfer across candidate sources, action-specific recoverability, and stability across several rounds of feedback.
+
+\prompt{Confirmatory execution awaits independent custody and a certified parent-template adapter.}
+
+\topic{DISCUSSION}{When should monitoring be attributed to the system?}
+\large
+What evidence would distinguish a model's access to its own reasoning from the composite's access to evidence and outputs?
+
+Would a model of action-specific recoverability explain when feedback improves decisions?
+
+\prompt{Core reading: Pylyshyn, Piccinini, Chalmers, van Gelder, Flavell, and Nelson--Narens. Full references are in the manuscript.}
+\end{document}

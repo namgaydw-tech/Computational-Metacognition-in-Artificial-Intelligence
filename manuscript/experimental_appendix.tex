@@ -1,0 +1,39 @@
+\section{Experimental tables and reproducibility}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Paired contrast & Effect (pp) & Exploratory 95\% interval (pp)\\
+\midrule
+\pairedResults
+\bottomrule
+\end{tabular}
+\caption{Paired crossed-bootstrap contrasts from the Phase VI development analysis. Specialist edges are oriented in favor of the specialist for the named task.}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Policy & Correct /96 & Coverage (\%) & Padded slots & Forwards & Utility\\
+\midrule
+\policyResults
+\bottomrule
+\end{tabular}
+\caption{All single-policy rows at the primary cost and 448-position per-case cap. Slots and case-level forwards count optional work. The shuffled result, reported in the text, averages multiple permutations.}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{lrrr}
+\toprule
+Target & Positive events & Review score AUROC & Confidence AUROC\\
+\midrule
+\actionResults
+\bottomrule
+\end{tabular}
+\caption{Action diagnostics across the 96 trajectories. Direct refers to initial correctness; retrieved and revised refer to corrections under the respective branch.}
+\end{table}
+
+The executable asset builder reads archived aggregates and produces the editable table macros, flat CSV tables, and vector figures. The full regulation budgets and candidate-source cells are available in those tables. The Phase VIII reproducibility supplement links original aggregate registries, run logs, data manifests and digests, training configurations, and verification commands. Inference-level development records and weights remain in local storage. Results here describe the original archived runs.
