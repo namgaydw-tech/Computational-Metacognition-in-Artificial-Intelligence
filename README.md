@@ -4,6 +4,14 @@ Research repository for the IIT Kanpur RISE Winter Research Internship 2026.
 
 The project asks whether an artificial system can estimate the reliability of its own first-order reasoning and use that estimate to choose among `ANSWER`, `RETRIEVE`, `REVISE`, and `ABSTAIN`. The operational target is **functional computational metacognition**—not consciousness, subjective awareness, or genuine understanding.
 
+## Public distribution and local artifacts
+
+The source, aggregate results, figures and manuscript are in Git. The Phase II item-level ProofWriter pilot ledgers, local model weights, derived data and run logs are stored separately. The Phase II summary remains in the repository.
+
+Restore the original Phase II ledgers to `results/phase2_ollama_pilot/` from the private research archive before running the historical leakage audit or exact Phase III reconstruction. Collecting a new pilot does not reproduce the original ledgers. The standard software tests can run from a fresh checkout. The real-release ingestion test requires the separately acquired upstream development file.
+
+Model revision, training lineage and local artifact checks are in the [reproducibility appendix](docs/research_protocol/phase8_reproducibility.md). Historical commit identifiers embedded in run records describe the original execution history. Confirmatory cases remain in independent custody scope under the [frozen handoff](docs/research_protocol/phase8_independent_custodian_handoff.md).
+
 ## Current scope
 
 The Phase VIII development package includes the [manuscript PDF](output/pdf/phase8_development_manuscript.pdf), [editable source and supplements](manuscript/README.md), [supervisor discussion](reports/phase8_supervisor_discussion_2026-12-18.md), and [completion report](reports/phase8_completion.md). Confirmatory execution remains a separate stage awaiting [verified custody and a certified parent-template adapter](docs/research_protocol/phase8_independent_custodian_handoff.md).

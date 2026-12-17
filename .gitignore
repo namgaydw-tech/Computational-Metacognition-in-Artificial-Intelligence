@@ -14,4 +14,4 @@ results/runs/
 *.safetensors
 *.bin
 .env
-
+/results/phase2_ollama_pilot/*.jsonl
