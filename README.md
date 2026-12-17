@@ -6,7 +6,9 @@ The project asks whether an artificial system can estimate the reliability of it
 
 ## Current scope
 
-This initial research slice provides:
+The Phase VIII development package includes the [manuscript PDF](output/pdf/phase8_development_manuscript.pdf), [editable source and supplements](manuscript/README.md), [supervisor discussion](reports/phase8_supervisor_discussion_2026-12-18.md), and [completion report](reports/phase8_completion.md). Confirmatory execution remains a separate stage awaiting [verified custody and a certified parent-template adapter](docs/research_protocol/phase8_independent_custodian_handoff.md).
+
+The repository also contains:
 
 - a research charter, protocol, traceability matrix, risk register, and decision log;
 - a critical philosophical foundation and theory-to-mechanism mapping;
@@ -18,7 +20,7 @@ This initial research slice provides:
 - metacognitive features and a trainable logistic correctness estimator;
 - CPU-compatible unit tests and a deterministic pilot command.
 
-The original nine-slide presentation was not present in the supplied attachment or empty upstream repository. This is recorded as blocker `R-001`; no claim is made that slide-specific details beyond the execution prompt were recovered.
+The [proposal reconciliation](docs/research_protocol/proposal_reconciliation.md) uses the researcher's nine-slide transcription. The original PPTX remained unavailable.
 
 ## Quick start (CPU)
 
